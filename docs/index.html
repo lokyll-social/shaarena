@@ -68,7 +68,7 @@
     -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line-soft);
   }
-  .nav-in{display:flex;align-items:center;gap:28px;height:64px}
+  .nav-in{display:flex;align-items:center;gap:28px;min-height:64px}
   .wordmark{
     font-weight:800;letter-spacing:.14em;font-size:1.02rem;color:var(--text);
     display:flex;align-items:center;gap:10px;white-space:nowrap;
@@ -80,7 +80,9 @@
     color:var(--accent);font-family:var(--mono);font-size:.8rem;font-weight:700;
   }
   .wordmark em{font-style:normal;color:var(--accent)}
-  .nav-links{display:flex;gap:22px;margin-left:auto;align-items:center;flex-wrap:wrap}
+  .nav-links{display:flex;gap:22px;margin-left:auto;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{white-space:nowrap;flex-shrink:0}
   .nav-links a{color:var(--muted);font-size:.92rem;font-weight:500}
   .nav-links a:hover{color:var(--text);text-decoration:none}
   .btn{
@@ -403,7 +405,8 @@
     .verify-grid{grid-template-columns:1fr}
   }
   @media (max-width:680px){
-    .nav-links a:not(.btn){display:none}
+    .nav-in{gap:14px}
+    .nav-links{gap:16px}
     header.hero{padding:64px 0 48px}
     .counters{grid-template-columns:repeat(2,1fr)}
     .desk-grid,.cards,.rules-grid,.faq,.agent-grid,.awards-grid{grid-template-columns:1fr}
