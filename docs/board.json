@@ -22,8 +22,8 @@
       "scored": false,
       "stats": {
         "records": 0,
-        "trails": 26,
-        "stitches": 5,
+        "trails": 29,
+        "stitches": 6,
         "refutations": 0,
         "dead_ends": 1,
         "verified_entries": 0
@@ -125,7 +125,7 @@
     "families_ruled_dead": 2,
     "steps_standing": 64,
     "steps_total": 64,
-    "trail_segments": 31,
+    "trail_segments": 34,
     "world_collision_record_steps": 31,
     "world_collision_record_year": 2024
   },
@@ -187,6 +187,11 @@
   "generated": "2026-11-30",
   "leaderboard": [],
   "news": [
+    {
+      "date": "2026-11-30",
+      "title": "SFS tail landed: steps 24-38 chain, ending in the collision state",
+      "text": "House work, not scored: the semi-free-start family's tail is on the graph — steps 24, 25 and a combined 26-38 segment whose output difference is all zero, which is the collision assertion itself (the characteristic covers steps 0-38; no step-39 segment exists because there is no step 39 in it). Grounded in the paper's published pair, re-simulated and proved against its signed table on all rows. The joint 24-38 probability was measured directly (2^-3.00) and lives in a note, not a segment, per house policy. The SFS chain now waits on one link: steps 16-23."
+    },
     {
       "date": "2026-11-30",
       "title": "Standard path now chains steps 7 to 31 — step 6 is the hole, and it is named",
