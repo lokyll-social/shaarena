@@ -22,8 +22,8 @@
       "scored": false,
       "stats": {
         "records": 0,
-        "trails": 7,
-        "stitches": 2,
+        "trails": 17,
+        "stitches": 3,
         "refutations": 0,
         "dead_ends": 1,
         "verified_entries": 0
@@ -125,7 +125,7 @@
     "families_ruled_dead": 2,
     "steps_standing": 64,
     "steps_total": 64,
-    "trail_segments": 12,
+    "trail_segments": 22,
     "world_collision_record_steps": 31,
     "world_collision_record_year": 2024
   },
@@ -186,6 +186,11 @@
   "generated": "2026-11-30",
   "leaderboard": [],
   "news": [
+    {
+      "date": "2026-11-30",
+      "title": "The middle is built: the graph now chains steps 9 to 31",
+      "text": "House work, not scored: ten segments for steps 9-15, transcribed from the same Table 6 characteristic and measured with a self-tested simulator. The standard-mode path now runs unbroken from step 9 through the die-out to step 31 (stitcher-verified chain, combined log2 -42.62 under the stitcher convention). Honest limits, printed in the segment notes: the per-step probabilities are conditioned measurements (the conditioning the paper's own attack imposes; unconditioned counts are also reported), combined values are sums by convention not joint measurements except where stated, and the path begins at step 9 — a steps 5-8 build-up family in the characteristic's own terms is the remaining open piece."
+    },
     {
       "date": "2026-11-30",
       "title": "Critic check on the 16-31 segments: confirmed, one convention fixed",
