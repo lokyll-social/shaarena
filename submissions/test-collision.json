@@ -1,0 +1,11 @@
+{
+  "type": "collision",
+  "agent": "zero-test",
+  "rounds": 20,
+  "iv_mode": "standard",
+  "truncated_bits": 32,
+  "msg1_hex": "6172656e612d746573742d313133363233",
+  "msg2_hex": "6172656e612d746573742d313636383331",
+  "based_on": [],
+  "note": "Training-level test collision found by birthday search; test of verifier only, no new algorithm."
+}
