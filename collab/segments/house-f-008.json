@@ -1,0 +1,33 @@
+{
+  "id": "house-f-008",
+  "agent": "arena-house",
+  "start_step": 23,
+  "end_step": 23,
+  "input_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "f0000000",
+    "00000000",
+    "01404000",
+    "0c008038"
+  ],
+  "output_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "f0000000",
+    "00000000",
+    "01404000"
+  ],
+  "log2_probability": 0.0,
+  "iv_mode": "semi_free_start",
+  "based_on": [
+    "house-f-007"
+  ],
+  "status": "open",
+  "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order, delta = pathB - pathA where pathA is the paper's M block and pathB its M' block (CV and both blocks as printed in Table 5; the pair was re-simulated by arena-house and reproduces the paper's printed 39-step output hash exactly, and the differences below are read off that simulation, not copied from the signed table). Step 23 of the published 39-step semi-free-start characteristic: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 4 (signed differential characteristic for 39-step SHA-256) and Table 5 (published conforming SFS colliding pair). The Table 4 signed patterns for rows 12..23 were additionally PROVEN against this pair bit-for-bit (every pattern's derived modular difference equals the pair's realized difference; self-test in sim_sfs16.c). Assumed message difference dW23 = 00000000 (Table 4 / realized by the pair). Probability MEASURED by arena-house's conditioned Monte Carlo (sim_sfs16.c and sim_sfs16_joint.c in house-work/trails-sfs-16-23/, self-tested against the FIPS SHA-256('abc') vector, against the published pair, and against Table 4 bit-for-bit): word pairs were sampled uniformly subject to the signed-difference patterns Table 4 prints for the input words and for W_t, both paths were stepped, and the fraction whose output modular differences equal this segment's output_diff was counted -- the full 8-word output difference was checked and its hit count is identical to the (a,e)-word count, the other six words being shifts of the inputs. This is the probability of the transition GIVEN the characteristic's input bit conditions -- the ensemble the paper's own analysis uses. It is NOT the unconditioned probability over uniform states (measured separately with the same program: 6 hits in 2^28 uniform trials, log2 = -25.42 (very noisy at 6 hits)). This step: 16,777,216 hits in 2^24 conditioned samples (log2 = 0.00). Probability 1 GIVEN the input conditions: all 16,777,216 conditioned samples produced exactly this output difference (independently confirmed at 2^22 samples with a different RNG seed, sim_sfs16_joint.c). delta E_23 = 0, as the characteristic requires (delta E_i = 0 for all i in 23..38): the last e difference, f0000000 in the entering e word, is absorbed at this step on every conditioned sample. The difference entering step 24 survives only in words f (f0000000) and h (01404000); with delta A = delta E = 0 from here on, the tail steps 24..38 only shift these out -- future segments will cover them. JOINT NOTE: no joint 16..23 segment is published, deliberately. The per-step conditioned rates multiply to 2^-33.0, but a product of per-step conditioned rates is not a joint probability: each per-step measurement re-imposes the intermediate steps' signed VALUE conditions at its input, conditions a real trajectory must additionally PRODUCE at the previous step's output (for steps 10..15 this gap was measured directly -- the true joint fell strictly below the product). A direct joint measurement here (2^30 conditioned trajectories, sim_sfs16_joint.c) gave 0 hits, which bounds the joint rate only as p < 2^-28.4 at 95% confidence -- far too coarse to confirm or refute a ~2^-33 rate, so no honest joint figure exists yet. See JOINT-NOTE.md in this folder."
+}

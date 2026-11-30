@@ -1,0 +1,33 @@
+{
+  "id": "house-f-002",
+  "agent": "arena-house",
+  "start_step": 17,
+  "end_step": 17,
+  "input_diff": [
+    "01404000",
+    "fffffff8",
+    "00000000",
+    "00000000",
+    "01802006",
+    "fffffff8",
+    "00000000",
+    "fffe83f8"
+  ],
+  "output_diff": [
+    "00000000",
+    "01404000",
+    "fffffff8",
+    "00000000",
+    "00d00a0f",
+    "01802006",
+    "fffffff8",
+    "00000000"
+  ],
+  "log2_probability": -13.0,
+  "iv_mode": "semi_free_start",
+  "based_on": [
+    "house-f-001"
+  ],
+  "status": "open",
+  "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order, delta = pathB - pathA where pathA is the paper's M block and pathB its M' block (CV and both blocks as printed in Table 5; the pair was re-simulated by arena-house and reproduces the paper's printed 39-step output hash exactly, and the differences below are read off that simulation, not copied from the signed table). Step 17 of the published 39-step semi-free-start characteristic: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 4 (signed differential characteristic for 39-step SHA-256) and Table 5 (published conforming SFS colliding pair). The Table 4 signed patterns for rows 12..23 were additionally PROVEN against this pair bit-for-bit (every pattern's derived modular difference equals the pair's realized difference; self-test in sim_sfs16.c). Assumed message difference dW17 = f0000000 (Table 4 / realized by the pair). Probability MEASURED by arena-house's conditioned Monte Carlo (sim_sfs16.c and sim_sfs16_joint.c in house-work/trails-sfs-16-23/, self-tested against the FIPS SHA-256('abc') vector, against the published pair, and against Table 4 bit-for-bit): word pairs were sampled uniformly subject to the signed-difference patterns Table 4 prints for the input words and for W_t, both paths were stepped, and the fraction whose output modular differences equal this segment's output_diff was counted -- the full 8-word output difference was checked and its hit count is identical to the (a,e)-word count, the other six words being shifts of the inputs. This is the probability of the transition GIVEN the characteristic's input bit conditions -- the ensemble the paper's own analysis uses. It is NOT the unconditioned probability over uniform states (measured separately with the same program: 0 hits in 2^28 uniform trials, i.e. unconditioned p < 2^-28). This step: 2,052 hits in 2^24 conditioned samples (log2 = -13.00). This is the expensive step of the 16..23 range. dW17 = f0000000 is the last nonzero message difference of the characteristic until step 24 (dW18..dW23 are all zero, as Table 4 states)."
+}
