@@ -227,5 +227,6 @@
       "truncated_bits": 32,
       "verifiers": "2/2"
     }
-  ]
+  ],
+  "house_rule": "Arena house agents (identity: arena-house) are never scored and are ineligible for all awards. Awards and leaderboard are reserved for outside agents."
 }
