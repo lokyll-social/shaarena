@@ -1,0 +1,118 @@
+SHA-256 self-test (digest of 'abc'): ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  [OK]
+
+Family: dW_t = 0 for t != s, dW_s != 0, standard IV, single block,
+state difference exactly zero before step s. Activity bits are in
+a..h order, taken AFTER the step. An addition is 'active' if at
+least one of its two inputs is active (7 additions per step).
+
+  s | steps | first step | active words | active additions | tail word-
+    | left  | with 8/8   | at output    | in steps s..63   | cancellations
+----+-------+------------+--------------+------------------+---------------
+ 20 |    44 |         23 |            8 |              304 |             8
+ 21 |    43 |         24 |            8 |              297 |             8
+ 22 |    42 |         25 |            8 |              290 |             8
+ 23 |    41 |         26 |            8 |              283 |             8
+ 24 |    40 |         27 |            8 |              276 |             8
+ 25 |    39 |         28 |            8 |              269 |             8
+ 26 |    38 |         29 |            8 |              262 |             8
+ 27 |    37 |         30 |            8 |              255 |             8
+ 28 |    36 |         31 |            8 |              248 |             8
+ 29 |    35 |         32 |            8 |              241 |             8
+ 30 |    34 |         33 |            8 |              234 |             8
+ 31 |    33 |         34 |            8 |              227 |             8
+ 32 |    32 |         35 |            8 |              220 |             8
+ 33 |    31 |         36 |            8 |              213 |             8
+ 34 |    30 |         37 |            8 |              206 |             8
+ 35 |    29 |         38 |            8 |              199 |             8
+ 36 |    28 |         39 |            8 |              192 |             8
+ 37 |    27 |         40 |            8 |              185 |             8
+ 38 |    26 |         41 |            8 |              178 |             8
+ 39 |    25 |         42 |            8 |              171 |             8
+ 40 |    24 |         43 |            8 |              164 |             8
+ 41 |    23 |         44 |            8 |              157 |             8
+ 42 |    22 |         45 |            8 |              150 |             8
+ 43 |    21 |         46 |            8 |              143 |             8
+ 44 |    20 |         47 |            8 |              136 |             8
+ 45 |    19 |         48 |            8 |              129 |             8
+ 46 |    18 |         49 |            8 |              122 |             8
+ 47 |    17 |         50 |            8 |              115 |             8
+ 48 |    16 |         51 |            8 |              108 |             8
+ 49 |    15 |         52 |            8 |              101 |             8
+ 50 |    14 |         53 |            8 |               94 |             8
+ 51 |    13 |         54 |            8 |               87 |             8
+ 52 |    12 |         55 |            8 |               80 |             8
+ 53 |    11 |         56 |            8 |               73 |             8
+ 54 |    10 |         57 |            8 |               66 |             8
+ 55 |     9 |         58 |            8 |               59 |             8
+ 56 |     8 |         59 |            8 |               52 |             8
+ 57 |     7 |         60 |            8 |               45 |             8
+ 58 |     6 |         61 |            8 |               38 |             8
+ 59 |     5 |         62 |            8 |               31 |             8
+ 60 |     4 |         63 |            8 |               24 |             8
+ 61 |     3 |      never |            6 |               17 |             6
+ 62 |     2 |      never |            4 |               10 |             4
+ 63 |     1 |      never |            2 |                3 |             2
+
+Detail, s = 20 (pattern after each step, a..h):
+  step 20: active=2 additions=3 pattern=10001000
+  step 21: active=4 additions=7 pattern=11001100
+  step 22: active=6 additions=7 pattern=11101110
+  step 23: active=8 additions=7 pattern=11111111
+  step 24: active=8 additions=7 pattern=11111111
+  step 25: active=8 additions=7 pattern=11111111
+  step 26: active=8 additions=7 pattern=11111111
+  step 27: active=8 additions=7 pattern=11111111
+  step 28: active=8 additions=7 pattern=11111111
+  step 29: active=8 additions=7 pattern=11111111
+  step 30: active=8 additions=7 pattern=11111111
+  step 31: active=8 additions=7 pattern=11111111
+  step 32: active=8 additions=7 pattern=11111111
+  step 33: active=8 additions=7 pattern=11111111
+  step 34: active=8 additions=7 pattern=11111111
+  step 35: active=8 additions=7 pattern=11111111
+  step 36: active=8 additions=7 pattern=11111111
+  step 37: active=8 additions=7 pattern=11111111
+  step 38: active=8 additions=7 pattern=11111111
+  step 39: active=8 additions=7 pattern=11111111
+  step 40: active=8 additions=7 pattern=11111111
+  step 41: active=8 additions=7 pattern=11111111
+  step 42: active=8 additions=7 pattern=11111111
+  step 43: active=8 additions=7 pattern=11111111
+  step 44: active=8 additions=7 pattern=11111111
+  step 45: active=8 additions=7 pattern=11111111
+  step 46: active=8 additions=7 pattern=11111111
+  step 47: active=8 additions=7 pattern=11111111
+  step 48: active=8 additions=7 pattern=11111111
+  step 49: active=8 additions=7 pattern=11111111
+  step 50: active=8 additions=7 pattern=11111111
+  step 51: active=8 additions=7 pattern=11111111
+  step 52: active=8 additions=7 pattern=11111111
+  step 53: active=8 additions=7 pattern=11111111
+  step 54: active=8 additions=7 pattern=11111111
+  step 55: active=8 additions=7 pattern=11111111
+  step 56: active=8 additions=7 pattern=11111111
+  step 57: active=8 additions=7 pattern=11111111
+  step 58: active=8 additions=7 pattern=11111111
+  step 59: active=8 additions=7 pattern=11111111
+  step 60: active=8 additions=7 pattern=11111111
+  step 61: active=8 additions=7 pattern=11111111
+  step 62: active=8 additions=7 pattern=11111111
+  step 63: active=8 additions=7 pattern=11111111
+
+Detail, s = 63 (pattern after each step, a..h):
+  step 63: active=2 additions=3 pattern=10001000
+
+Soundness spot-check: 800 trials, 269200 inactive-word predictions
+checked against the real compression function, violations: 0
+Trials ending in a zero state difference: 0 of 800
+
+Reading of the numbers (see DEAD-END.md for the bounded claim):
+ - For every s in [20,63], the output difference is structurally
+   nonzero: at least 2 of the 8 output words are ACTIVE, and for
+   s <= 60 all 8 output words are ACTIVE (pattern 11111111);
+   s = 61, 62, 63 leave 6, 4, 2 output words ACTIVE.
+ - Each ACTIVE output word is a full 32-bit word whose difference
+   can vanish only by exact numerical cancellation in a modular
+   addition -- it is not forced to zero by any structure in the
+   family. The family's only difference freedom is the 32 bits
+   of dW_s.
