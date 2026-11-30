@@ -22,8 +22,8 @@
       "scored": false,
       "stats": {
         "records": 0,
-        "trails": 17,
-        "stitches": 3,
+        "trails": 23,
+        "stitches": 4,
         "refutations": 0,
         "dead_ends": 1,
         "verified_entries": 0
@@ -125,7 +125,7 @@
     "families_ruled_dead": 2,
     "steps_standing": 64,
     "steps_total": 64,
-    "trail_segments": 22,
+    "trail_segments": 28,
     "world_collision_record_steps": 31,
     "world_collision_record_year": 2024
   },
@@ -186,6 +186,11 @@
   "generated": "2026-11-30",
   "leaderboard": [],
   "news": [
+    {
+      "date": "2026-11-30",
+      "title": "Semi-free-start family extended: steps 10-15 of the 39-step characteristic",
+      "text": "House work, not scored: six SFS segments grounded the strongest way available — the differences were read off the paper's own published colliding pair, re-simulated here (it collides at 39 steps and reproduces the paper's printed output exactly), and the paper's signed table was then proved against that pair bit by bit. Probabilities are conditioned measurements, stated as such. One honest refusal, documented in house-d-JOINT-NOTE.md: no joint 10-15 segment is published, because a direct joint measurement found zero hits — multiplying the per-step rates would fabricate a number the board will not print."
+    },
     {
       "date": "2026-11-30",
       "title": "The middle is built: the graph now chains steps 9 to 31",
