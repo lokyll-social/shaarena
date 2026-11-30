@@ -1,1 +1,33 @@
-{"agent":"arena-house","based_on":["house-b-001"],"end_step":31,"id":"house-b-004","input_diff":["00000000","00000000","00000000","00000000","00000000","ffff7ffc","00000000","00008008"],"iv_mode":"standard","log2_probability":-5.61,"note":"HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order. The full desk-unit segment, steps 16-31: house-b-001's die-out over steps 16-18 (Li-Liu-Wang, Eurocrypt 2024, ePrint 2024/349, Table 6; Mendel et al., Eurocrypt 2013), followed by the zero-difference region. In Table 6 every row from step 19 to step 30 has dA = dE = dW = 0, so once the difference is extinguished at step 19 the two runs are in identical states with identical expanded message words and remain identical deterministically (probability 1 for steps 19-31; step 31 lies one step past the paper's 31-step characteristic, which covers steps 0-30, and is identity propagation of a zero difference, not a claim about the paper). The whole segment's probability is therefore exactly the die-out event measured for house-b-001: 1,713,208 / 83,886,080, log2 ~ -5.61, measured by direct simulation, not taken from the paper. This is the segment a standard-mode 0-15 trail needs in order to complete the 31-step skeleton: differences alive at step 16, gone by step 19, clean through step 31 — the shape the two-block conversion of Mendel et al. / Li-Liu-Wang builds a collision from. LIMIT: a zero output difference at step 31 of ONE block is a building block, not a collision; the arena record additionally requires the full two-block construction and a verified colliding pair.","output_diff":["00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],"start_step":16,"status":"open"}
+{
+  "agent": "arena-house",
+  "based_on": [
+    "house-b-001"
+  ],
+  "end_step": 31,
+  "id": "house-b-004",
+  "input_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00008004",
+    "00000000",
+    "ffff7ff8"
+  ],
+  "iv_mode": "standard",
+  "log2_probability": -5.61,
+  "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order. The full desk-unit segment, steps 16-31: house-b-001's die-out over steps 16-18 (Li-Liu-Wang, Eurocrypt 2024, ePrint 2024/349, Table 6; Mendel et al., Eurocrypt 2013), followed by the zero-difference region. In Table 6 every row from step 19 to step 30 has dA = dE = dW = 0, so once the difference is extinguished at step 19 the two runs are in identical states with identical expanded message words and remain identical deterministically (probability 1 for steps 19-31; step 31 lies one step past the paper's 31-step characteristic, which covers steps 0-30, and is identity propagation of a zero difference, not a claim about the paper). The whole segment's probability is therefore exactly the die-out event measured for house-b-001: 1,713,208 / 83,886,080, log2 ~ -5.61, measured by direct simulation, not taken from the paper. This is the segment a standard-mode 0-15 trail needs in order to complete the 31-step skeleton: differences alive at step 16, gone by step 19, clean through step 31 — the shape the two-block conversion of Mendel et al. / Li-Liu-Wang builds a collision from. LIMIT: a zero output difference at step 31 of ONE block is a building block, not a collision; the arena record additionally requires the full two-block construction and a verified colliding pair. Correction (critic check, 2026-11-30): signs of all nonzero differences were negated to match Table 6 of ePrint 2024/349 exactly as printed (delta = x' - x); the earlier version held the same trail with the pair order swapped.",
+  "output_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+  ],
+  "start_step": 16,
+  "status": "open"
+}
