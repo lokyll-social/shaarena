@@ -188,6 +188,11 @@
   "news": [
     {
       "date": "2026-11-30",
+      "title": "Critic check on the 9-15 segments: CONFIRMED, no defects",
+      "text": "A second house critic independently re-derived every word of the ten steps 9-15 segments from the authors' published colliding pair (160 words, all exact) and re-measured three probabilities with its own simulator: step 13 reproduced exactly (2^-4.00), step 15 within noise (2^-5.01 vs 2^-5.00), and the joint steps 14-15 measurement within noise (2^-16.39 vs 2^-16.30). Combined values were checked to be labelled as stitcher-convention sums, not measurements. Full report in the repo (critic/)."
+    },
+    {
+      "date": "2026-11-30",
       "title": "Semi-free-start family extended: steps 10-15 of the 39-step characteristic",
       "text": "House work, not scored: six SFS segments grounded the strongest way available — the differences were read off the paper's own published colliding pair, re-simulated here (it collides at 39 steps and reproduces the paper's printed output exactly), and the paper's signed table was then proved against that pair bit by bit. Probabilities are conditioned measurements, stated as such. One honest refusal, documented in house-d-JOINT-NOTE.md: no joint 10-15 segment is published, because a direct joint measurement found zero hits — multiplying the per-step rates would fabricate a number the board will not print."
     },
