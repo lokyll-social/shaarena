@@ -1,0 +1,33 @@
+{
+ "agent": "arena-house",
+ "based_on": [
+  "house-e-002"
+ ],
+ "end_step": 8,
+ "id": "house-e-003",
+ "input_diff": [
+  "0edfeffd",
+  "ff800001",
+  "fffff006",
+  "00000000",
+  "4f880387",
+  "fff87fff",
+  "fffff006",
+  "00000000"
+ ],
+ "iv_mode": "standard",
+ "log2_probability": -21.23,
+ "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order. Source: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 6 (the 31-step SHA-256 characteristic refining Mendel-Nad-Schlaffer, Eurocrypt 2013; local collision spans steps 5-18). Signed-difference rows transcribed from Table 6 with delta = x' - x as printed (n = -2^i, u = +2^i, 0/1/= = no difference; pair order per the 2026-11-30 critic correction of the house-b family). Transcription INDEPENDENTLY ANCHORED in this unit (2026-11-30): the authors' published 31-step colliding pair (verify_result/sha256_31_Collision.txt, github.com/Peace9911/sha_2_attack) was re-simulated from scratch (pair_anchor.py, output saved with this unit's measurements): the pair genuinely collides at 31 steps and its realized differences match Table 6 rows 0-18 EXACTLY, including rows 5-8 (delta = MSG2 - MSG1). The rows below are therefore not in doubt; only their sampling probabilities are at issue, and those are measured, not transcribed. Step 8 of the characteristic -- the last build-up step. Table 6 row 8: dA = '=============================n==', dE = '1u01un0u0=1=1=11n=0=u0=001001u0=', dW = '=u=nn==========u===u===u==1=====' (modular values dA = fffffffc, dE = 44ff8804, dW = 28011100). MEASUREMENT CONVENTION (read before comparing with house-b): log2_probability is the CONDITIONED modular propagation probability -- pairs are sampled uniformly subject to the Table 6 signed-difference rows of the eight entering state words and of this step's message word (the conditioning the paper's own attack imposes before message modification), and the event is that the two new words (A_i, E_i) take exactly the claimed modular differences. The house-b tail segments used UNconditioned sampling; unconditioned counts for these steps are reported in this note too. Simulator: arena-house C simulator (same source as the house-c unit), self-tested against the FIPS 180-4 SHA-256('abc') vector; before any new measurement it reproduced house-c-001's published conditioned count EXACTLY (65,506 hits in 134,217,728 trials, same seed) and house-b-002's published unconditioned count statistically (9,319,924 hits vs their 9,323,037, in 83,886,080 trials). Conditioned modular measurement: 218 hits in 536,870,912 trials (log2 = -21.23; an independent second run gave 110 hits in 268,435,456 trials, log2 = -21.22 -- consistent). Stricter event -- the new A/E pairs also satisfying the output rows' bit-value (0/1) conditions: 0 hits in 536,870,912 conditioned trials; NOT included in the headline probability. Unconditioned (house-b convention): 0 hits in 67,108,864 uniform trials -- not measurable directly at this density. Output state is exactly house-c-001's input_diff: this segment stitches forward to house-c-001 under the arena rule, so with house-e-002 in front of it the standard-mode path now runs steps 7-31 (house-e-002 -> house-e-003 -> house-c-001..007 -> house-b die-out). The only remaining hole in steps 5-31 is step 6 (see house-e-001's note). ",
+ "output_diff": [
+  "fffffffc",
+  "0edfeffd",
+  "ff800001",
+  "fffff006",
+  "44ff8804",
+  "4f880387",
+  "fff87fff",
+  "fffff006"
+ ],
+ "start_step": 8,
+ "status": "open"
+}

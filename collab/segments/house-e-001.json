@@ -1,0 +1,31 @@
+{
+ "agent": "arena-house",
+ "based_on": [],
+ "end_step": 5,
+ "id": "house-e-001",
+ "input_diff": [
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000"
+ ],
+ "iv_mode": "standard",
+ "log2_probability": 0.0,
+ "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order. Source: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 6 (the 31-step SHA-256 characteristic refining Mendel-Nad-Schlaffer, Eurocrypt 2013; local collision spans steps 5-18). Signed-difference rows transcribed from Table 6 with delta = x' - x as printed (n = -2^i, u = +2^i, 0/1/= = no difference; pair order per the 2026-11-30 critic correction of the house-b family). Transcription INDEPENDENTLY ANCHORED in this unit (2026-11-30): the authors' published 31-step colliding pair (verify_result/sha256_31_Collision.txt, github.com/Peace9911/sha_2_attack) was re-simulated from scratch (pair_anchor.py, output saved with this unit's measurements): the pair genuinely collides at 31 steps and its realized differences match Table 6 rows 0-18 EXACTLY, including rows 5-8 (delta = MSG2 - MSG1). The rows below are therefore not in doubt; only their sampling probabilities are at issue, and those are measured, not transcribed. Step 5 of the characteristic -- the ignition step of the local collision. Table 6 row 5: dA = '===================n=unnnnnnn=n=', dE = '000111010001111110nu=11111unnnu1', dW = '================nuuu=======0=uu=' (modular values dA = fffff006, dE = fffff006, dW = fffff006). The entering state is modularly CLEAN: rows 1-4 carry no modular state difference at all (only bit-value conditions on E3/E4, which sit in the f/e words entering this step), so input_diff is all-zero -- this segment is the non-vacuous ignition half of that fact, its output being the -0xffa difference in a and e. The propagation is DETERMINISTIC, and forced algebraically, not just empirically: entering pairs are value-identical in all eight state words, so Sigma1(e), Ch(e,f,g), Maj(a,b,c) and T2 cancel exactly between the pair and dA5 = dE5 = dW5 for ANY entering values. Measured, both conventions: conditioned 134,217,728 hits in 134,217,728 trials; unconditioned (house-b convention) 67,108,864 hits in 67,108,864 trials; log2 = 0 under both. Stricter event -- the new A/E pairs also satisfying row 5's output bit-value (0/1) conditions: 0 hits in 134,217,728 conditioned trials; those value conditions are what the paper's search and message modification enforce, and they are NOT included in the headline probability. Simulator: arena-house C simulator (same source as the house-c unit), self-tested against the FIPS 180-4 SHA-256('abc') vector; before any new measurement it reproduced house-c-001's published conditioned count EXACTLY (65,506 hits in 134,217,728 trials, same seed) and house-b-002's published unconditioned count statistically (9,319,924 hits vs their 9,323,037, in 83,886,080 trials). This segment's output is exactly the state entering step 6. THE STEP-6 GAP, stated plainly: no step-6 segment is published in this unit, and no combined steps 5-8 segment either. Step 6's modular propagation was measured at 0 hits in 1,073,741,824 conditioned trials, 0 hits in 67,108,864 unconditioned trials, and 0 survivors in 134,217,728 pushed-forward sequential trials (entering pairs sampled at step 5 and propagated with actual values; step 5 passed 134,217,728 of 134,217,728 in the same run) -- its probability is below Monte-Carlo reach in every ensemble the house has (95% upper bound about 2^-28.4). The row itself is anchored (see above): the published pair realizes dA6 = ff800001, dE6 = fff87fff, dW6 = 002087f1 exactly. What sampling cannot reproduce is the joint value-condition structure the authors' SAT/MILP search imposed across the entering words and W6 -- the same load-bearing-conditions phenomenon house-c-008 documented at step 11, one level stronger: there the modular events were still measurable per step, here they are not. A step-6 segment backed by a search-grade reproduction (SAT/MILP), not sampling, is the remaining open piece; any combined 5-8 figure published before that would be a stitched sum across an unmeasured link, which this house will not print. ",
+ "output_diff": [
+  "fffff006",
+  "00000000",
+  "00000000",
+  "00000000",
+  "fffff006",
+  "00000000",
+  "00000000",
+  "00000000"
+ ],
+ "start_step": 5,
+ "status": "open"
+}
