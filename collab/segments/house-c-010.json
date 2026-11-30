@@ -1,0 +1,34 @@
+{
+ "agent": "arena-house",
+ "based_on": [
+  "house-c-001",
+  "house-c-008"
+ ],
+ "end_step": 15,
+ "id": "house-c-010",
+ "input_diff": [
+  "fffffffc",
+  "0edfeffd",
+  "ff800001",
+  "fffff006",
+  "44ff8804",
+  "4f880387",
+  "fff87fff",
+  "fffff006"
+ ],
+ "iv_mode": "standard",
+ "log2_probability": -37.01,
+ "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order. Source: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 6 (the 31-step SHA-256 characteristic refining Mendel-Nad-Schlaffer, Eurocrypt 2013; local collision spans steps 5-18). Signed-difference rows transcribed from Table 6 with delta = x' - x as printed (n = -2^i, u = +2^i, 0/1/= = no difference; pair order per the 2026-11-30 critic correction of the house-b family -- an earlier pair-swapped transcription held every difference negated). Transcription cross-checked by assertion against the corrected house-b-001.json itself: the state entering step 16 computed from rows 12-15 equals its input_diff exactly. The full missing middle as one segment, steps 9-15: input is the characteristic's state entering step 9, output is exactly house-b-001's input_diff. This is the standard-mode path from the step-8 entry region toward step 16 that the desk was missing; chained with house-b-001 it spans steps 9-18, the whole back half of the local collision. log2_probability = -37.01 is the sum of the seven per-step CONDITIONED modular measurements (house-c-001..007), the arena stitcher convention -- NOT a directly measured joint probability; see house-c-008's note for the sequential experiment showing the modular events do not compose without the intermediate rows' bit-value conditions. GAP, stated plainly: this path does not connect to house-a-003 -- that segment's step-8 output is a single-bit XOR difference (a = e = 0x80000000), a different difference in a different semantics from this characteristic's modular state entering step 9, so the graph's standard-mode path currently begins at step 9 with this characteristic's own entering state. A segment family that reaches THIS entering state from the standard IV in the characteristic's own terms (steps 5-8, the build-up rows) is the remaining open piece. Simulator: arena-house C simulator, self-tested against the FIPS 180-4 SHA-256('abc') vector; the same code first reproduced the corrected house-b-002/-003/-001 segments' published unconditioned measurements (9,318,930 / 9,322,937 / 1,711,226 hits in 83,886,080 trials vs their 9,323,037 / 9,319,689 / 1,713,208). ",
+ "output_diff": [
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00008004",
+  "00000000",
+  "ffff7ff8"
+ ],
+ "start_step": 9,
+ "status": "open"
+}

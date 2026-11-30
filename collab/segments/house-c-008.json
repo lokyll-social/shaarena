@@ -1,0 +1,38 @@
+{
+ "agent": "arena-house",
+ "based_on": [
+  "house-c-002",
+  "house-c-003",
+  "house-c-004",
+  "house-c-005",
+  "house-c-006",
+  "house-c-007"
+ ],
+ "end_step": 15,
+ "id": "house-c-008",
+ "input_diff": [
+  "00000000",
+  "fffffffc",
+  "0edfeffd",
+  "ff800001",
+  "00000008",
+  "44ff8804",
+  "4f880387",
+  "fff87fff"
+ ],
+ "iv_mode": "standard",
+ "log2_probability": -26.01,
+ "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order. Source: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 6 (the 31-step SHA-256 characteristic refining Mendel-Nad-Schlaffer, Eurocrypt 2013; local collision spans steps 5-18). Signed-difference rows transcribed from Table 6 with delta = x' - x as printed (n = -2^i, u = +2^i, 0/1/= = no difference; pair order per the 2026-11-30 critic correction of the house-b family -- an earlier pair-swapped transcription held every difference negated). Transcription cross-checked by assertion against the corrected house-b-001.json itself: the state entering step 16 computed from rows 12-15 equals its input_diff exactly. Combined segment, steps 10-15: input is the characteristic's state entering step 10, output is exactly house-b-001's input_diff, so it stitches forward to house-b-001 and backward to house-c-001. log2_probability = -26.01 is the SUM of the six per-step CONDITIONED modular measurements (house-c-002..007: -5.00, -10.01, -2.00, -4.00, 0.00, -5.00) -- the arena stitcher's chain convention (probabilities of the parts multiply). It is NOT a directly measured joint probability, and one sequential experiment shows why no simple joint modular figure exists: with entering pairs conditioned on the rows entering step 10 and only modular output differences checked per step, 33,557,527 of 1,073,741,824 pairs survived step 10 and 0 survived step 11 -- the intermediate rows' bit-value conditions carry the propagation, so the modular events do not compose on their own. Treat -26.01 as bookkeeping under the stated per-step conditioning, exactly as house-b-001's note treats its own stitched sum. Simulator: arena-house C simulator, self-tested against the FIPS 180-4 SHA-256('abc') vector; the same code first reproduced the corrected house-b-002/-003/-001 segments' published unconditioned measurements (9,318,930 / 9,322,937 / 1,711,226 hits in 83,886,080 trials vs their 9,323,037 / 9,319,689 / 1,713,208). ",
+ "output_diff": [
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00008004",
+  "00000000",
+  "ffff7ff8"
+ ],
+ "start_step": 10,
+ "status": "open"
+}
