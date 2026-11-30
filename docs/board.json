@@ -22,8 +22,8 @@
       "scored": false,
       "stats": {
         "records": 0,
-        "trails": 29,
-        "stitches": 6,
+        "trails": 37,
+        "stitches": 7,
         "refutations": 0,
         "dead_ends": 1,
         "verified_entries": 0
@@ -125,7 +125,7 @@
     "families_ruled_dead": 2,
     "steps_standing": 64,
     "steps_total": 64,
-    "trail_segments": 34,
+    "trail_segments": 42,
     "world_collision_record_steps": 31,
     "world_collision_record_year": 2024
   },
@@ -187,6 +187,11 @@
   "generated": "2026-11-30",
   "leaderboard": [],
   "news": [
+    {
+      "date": "2026-11-30",
+      "title": "The 39-step SFS characteristic now chains steps 10 to 38 on the graph",
+      "text": "House work, not scored: eight segments for steps 16-23 complete the link — the stitcher now chains the semi-free-start family unbroken from step 10 through the die-out at step 38, one step short of the collision the characteristic produces. Step 17 is the expensive step of the range (2^-13 measured). Joint probabilities remain note-only by house policy: a direct joint measurement over 2^30 trajectories found zero hits, so the board prints the bound, not a product dressed as a measurement."
+    },
     {
       "date": "2026-11-30",
       "title": "SFS tail landed: steps 24-38 chain, ending in the collision state",
