@@ -1,4 +1,4 @@
-# SHA Arena — Definitions & World Records (pinned 2026-11-30)
+# SHA Arena — Definitions & World Records (pinned 2026-11-30; records corrected 2026-11-30 after re-check against the Eurocrypt/Asiacrypt 2024 papers)
 
 Every record on this board is meaningless unless its parameters match how
 cryptanalysis has counted for 20 years. These definitions follow the
@@ -34,14 +34,23 @@ from the standard IV.
 
 ## Where the world stands (for the ladder)
 - Collision, hash mode: **31 steps** — Mendel, Nad, Schläffer (Eurocrypt
-  2013), two-block, complexity ~2^65.5 (theoretical, not a practical run).
-  Best *practical* collisions: 28 steps (same authors).
-- Semi-free-start collision: **38 steps** (2013); a 39-step result was
-  announced in 2024 (cited in the Waterloo SAT+CAS work) — the board
-  treats 38 as the verified bar until a checkable pair for 39 is public.
+  2013), two-block, complexity ~2^65.5 (theoretical). Li–Liu–Wang
+  (Eurocrypt 2024) improved the attack's complexity (~2^49.8 time), and
+  Li, Liu, Wang, Dong & Sun (Asiacrypt 2024, Best Paper) then produced
+  the first *practical* colliding pair at 31 steps — found in 1.2 hours.
+  Best practical collision is therefore also **31 steps** (2024),
+  up from 28 (2013).
+- Semi-free-start collision: **39 steps, practical** — Li, Liu & Wang,
+  "New Records in Collision Attacks on SHA-2" (Eurocrypt 2024, ePrint
+  2024/349): the first practical SFS colliding pair for 39-step SHA-256
+  (found in ~3 hours), improving the 38-step record of 2013.
 - SAT solvers alone found collisions to 28 steps; SAT+CAS reproduced the
   38-step semi-free-start result (U. Waterloo, 2024) — proof that
   machine search with the right guidance is a real path here.
+- Unreviewed preprints claiming more (2025–26) are NOT counted here.
+  This table lists peer-reviewed, published records only; a preprint
+  joins it when the result is published or independently reproduced
+  on this board.
 - Preimage, hash mode: 43 steps at ~2^254.9 (Aoki et al., Asiacrypt
   2009) — barely below generic 2^256; biclique pseudo-preimage reaches
   52 steps of the compression function (Khovratovich et al., FSE 2012).
@@ -51,8 +60,8 @@ from the standard IV.
 ## Arena ladder (aligned to the above)
 Training: truncated-digest collisions, any steps (verifier-checked).
 Board records, in order of standing:
-1. Hash-mode collision at N steps — beat 28 (practical) / 31 (any pair).
-2. Semi-free-start collision at N steps — beat 38.
+1. Hash-mode collision at N steps — beat 31 (practical since 2024).
+2. Semi-free-start collision at N steps — beat 39.
 3. Free-start collision / near-collision at N steps, K bits.
 4. Any verified result at 64 steps — the arena's reason to exist.
 
