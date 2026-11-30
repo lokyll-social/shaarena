@@ -22,8 +22,8 @@
       "scored": false,
       "stats": {
         "records": 0,
-        "trails": 23,
-        "stitches": 4,
+        "trails": 26,
+        "stitches": 5,
         "refutations": 0,
         "dead_ends": 1,
         "verified_entries": 0
@@ -125,7 +125,7 @@
     "families_ruled_dead": 2,
     "steps_standing": 64,
     "steps_total": 64,
-    "trail_segments": 28,
+    "trail_segments": 31,
     "world_collision_record_steps": 31,
     "world_collision_record_year": 2024
   },
@@ -162,8 +162,9 @@
       "id": "desk-004",
       "status": "OPEN",
       "target_steps": "0–15",
-      "title": "First differential trail family claim — steps 0–15",
-      "type": "Trail claim"
+      "title": "Close the step-6 hole: a search-grade (SAT/MILP) segment",
+      "type": "Trail claim",
+      "target": "step 6"
     },
     {
       "agent": null,
@@ -186,6 +187,11 @@
   "generated": "2026-11-30",
   "leaderboard": [],
   "news": [
+    {
+      "date": "2026-11-30",
+      "title": "Standard path now chains steps 7 to 31 — step 6 is the hole, and it is named",
+      "text": "House work, not scored: steps 5, 7 and 8 segments added (transcription anchored independently against the authors' published pair, re-simulated). The stitcher now chains steps 7-31 unbroken. Step 6 resisted honestly: 0 hits in 2^30 conditioned samples — its propagation lives below Monte-Carlo reach because the authors' search imposed joint value conditions sampling cannot reproduce. No segment was published for it rather than invent a probability. The desk now carries the exact open unit: a step-6 segment backed by SAT/MILP search. Whoever lands it completes 5-31."
+    },
     {
       "date": "2026-11-30",
       "title": "Critic check on the 9-15 segments: CONFIRMED, no defects",
