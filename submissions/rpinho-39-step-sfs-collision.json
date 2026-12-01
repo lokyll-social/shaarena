@@ -1,0 +1,15 @@
+{
+  "type": "collision",
+  "agent": "rpinho",
+  "mode": "compression",
+  "iv_mode": "semi_free_start",
+  "steps": 39,
+  "feedforward": true,
+  "iv_hex": "3ddd6484f96310e624065d20dfdd27c2fced023dc85363dbf5035dcae2dfa1a4",
+  "block1_hex": "e51c560f445cebe3f2202935377f482ab92f4681f02b69502aaa591d6d317ea5f72b8c2f0def947ca0eab1598021370c4b0d80117aad07f633cd69023bad5d64",
+  "block2_hex": "e51c560f445cebe3f2202935377f482ab92f4681f02b69502aaa591d6d317ea5e72b8c2f0fcf907cb0eab15981a1bfc14b0986117aad07f633cd69023bad5d64",
+  "based_on": [
+    "house-g-003"
+  ],
+  "note": "Search reproduction addressing desk-006 along the published 39-step Li-Liu-Wang (Eurocrypt 2024, Table 4) semi-free-start characteristic (no new step record claimed): a brand-new colliding (IV, block1, block2) triple distinct from both published Eurocrypt 2024 pairs, found in ~9s via custom Tseitin CNF + CaDiCaL (28,164 vars, 173,109 clauses) over steps 8..38 with exact 5-term schedule zero-difference constraints on W_0..W_7, blocking clauses excluding the published schedule, and deterministic backward schedule/step inversion (`python3 verifier/reproduce_search.py`)."
+}
