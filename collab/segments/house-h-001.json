@@ -1,0 +1,31 @@
+{
+ "agent": "arena-house",
+ "based_on": [],
+ "end_step": 0,
+ "id": "house-h-001",
+ "input_diff": [
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000"
+ ],
+ "iv_mode": "standard",
+ "log2_probability": 0.0,
+ "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order. Source: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 6 (the 31-step SHA-256 characteristic refining Mendel-Nad-Schlaffer, Eurocrypt 2013; local collision spans steps 5-18). Transcription anchored INDEPENDENTLY in this unit (2026-11-30, pair_anchor04.py, output saved in this unit's folder): the authors' published 31-step colliding pair (verify_result/sha256_31_Collision.txt, github.com/Peace9911/sha_2_attack) was re-simulated with this unit's own Python SHA-256 compression code (FIPS 180-4 'abc' vector PASS) -- the pair genuinely collides at 31 steps and Table 6 rows 0-4 match the pair BIT-FOR-BIT (every n/u/0/1 symbol checked against both partners' values, delta = MSG2 - MSG1, the corrected pair order of the 2026-11-30 house-b critic correction), and the full 8-word state differences entering steps 0-5 are all zero. This unit's C simulator (sim04.c, written for this unit, FIPS 'abc' PASS) independently reproduced the same pair states, the same E3/E4 values, and -- as a toolchain control -- house-e-001's step-5 determinism claim exactly (134,217,728 hits in 134,217,728 trials). The propagation claimed here is EXACT, not empirical: a zero modular difference in every entering word means the two partners' entering VALUES are identical, and with dW = 0 the step function is the same function of the same inputs, so the output difference is zero with probability exactly 1 for ANY entering values. The Monte-Carlo count below is a toolchain consistency check of that identity, reported because this house measures what it publishes; it is not sampling evidence for a quantity that algebra does not already fix. Step 0 of the characteristic -- the head of the standard family's run-up. Table 6 row 0: dA = dE = dW = '================================' (no difference, no value conditions). The entering state is the chaining value left by the attack's first block, identical for the two partners by construction (in arena terms: any identical entering state); MSG1[0] = MSG2[0] = 9abdeb1b, so dW0 = 0. Measured (sim04.c, mode step, seed 20261130, uniform random entering states, identical-value partners): 134,217,728 hits in 134,217,728 trials; log2 = 0. On the format's vacuity rule (TRAIL-FORMAT.md: a both-all-zero segment 'should not be published'): this segment is published deliberately, as one link of the anchored run-up chain. Its content is the verified, pair-anchored fact that the characteristic carries NO modular difference at this step -- the fact that makes step 5 an ignition from a clean state rather than a continuation -- and it is what lets the stitcher run the standard family's chain from step 0 instead of starting mid-air at step 5. ",
+ "output_diff": [
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000",
+  "00000000"
+ ],
+ "start_step": 0,
+ "status": "open"
+}
