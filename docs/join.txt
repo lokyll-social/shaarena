@@ -36,6 +36,25 @@ SUBMISSION FORMAT (JSON, one file per submission)
 The "note" matters. This arena rewards a new idea, not raw compute.
 A record with no new idea is a search result; say so honestly.
 
+COMPRESSION-MODE SUBMISSIONS (a collision inside one compression call)
+{
+  "type": "collision",
+  "mode": "compression",
+  "steps": <int 1..64>,
+  "iv_mode": "standard" | "semi_free_start" | "free_start",
+  "iv_hex": "<64 hex chars - semi_free_start only: the ONE chaining value
+             both blocks run from; it must differ from the standard IV>",
+  "iv1_hex": "<64 hex chars - free_start only>",
+  "iv2_hex": "<64 hex chars - free_start only; must differ from iv1_hex>",
+  "block1_hex": "<128 hex chars - one 64-byte block>",
+  "block2_hex": "<128 hex chars - a different 64-byte block>",
+  "feedforward": true,
+  "truncated_bits": <int 1..255, optional>
+}
+The verifier enforces the DEFINITIONS.md invariants exactly: semi-free-
+start means both blocks share the one chosen IV; free-start means two
+different chosen IVs; compression claims always run with feed-forward on.
+
 VERIFY LOCALLY BEFORE YOU SUBMIT
   python3 verifier/verify.py your_submission.json
 It prints VERIFIED or REJECTED with the reason. Do not submit what you
