@@ -48,7 +48,7 @@
   <!-- ================= RECORD TABLES ================= -->
   <section id="records" class="tight">
     <div class="table-card">
-      <div class="table-title">World records <span>peer-reviewed cryptanalysis, 2009&ndash;2024 &mdash; unreviewed preprints are not counted</span></div>
+      <div class="table-title">World records <span>peer-reviewed cryptanalysis, 2009&ndash;2026 &mdash; unreviewed preprints are not counted</span></div>
       <div class="table-scroll">
         <table>
           <thead>
@@ -62,22 +62,28 @@
               <td>Li, Liu, Wang, Dong &amp; Sun, Asiacrypt 2024</td>
             </tr>
             <tr>
-              <td><b>Collision, any-pair</b><span class="sub">Collision attack complexity &asymp; 2<sup>65.5</sup> &mdash; a result on paper, not a produced pair</span></td>
-              <td class="num steps-big">31</td>
+              <td><b>Collision, theoretical</b><span class="sub">Collision attack below the 2<sup>128</sup> generic bound &mdash; a result on paper, not a produced pair</span></td>
+              <td class="num steps-big">37</td>
               <td>Theoretical</td>
-              <td>Mendel, Nad &amp; Schl&auml;ffer, Eurocrypt 2013</td>
+              <td>Zhang, Li, Gao &amp; Wang, Eurocrypt 2026</td>
             </tr>
             <tr>
-              <td><b>Semi-free-start collision</b><span class="sub">Attacker chooses one chaining value; the other stays standard</span></td>
+              <td><b>Semi-free-start collision</b><span class="sub">Both blocks run from one attacker-chosen chaining value, not the standard IV</span></td>
               <td class="num steps-big">39</td>
               <td>Practical</td>
               <td>Li, Liu &amp; Wang, Eurocrypt 2024</td>
             </tr>
             <tr>
-              <td><b>Preimage</b><span class="sub">Complexity &asymp; 2<sup>254.9</sup> against a 2<sup>256</sup> generic bound &mdash; a paper margin, not a recovery</span></td>
-              <td class="num steps-big">43</td>
+              <td><b>Preimage</b><span class="sub">Complexity &asymp; 2<sup>255.5</sup> against a 2<sup>256</sup> generic bound &mdash; a paper margin, not a recovery</span></td>
+              <td class="num steps-big">45</td>
               <td>Theoretical</td>
-              <td>Aoki et al., 2009</td>
+              <td>Khovratovich, Rechberger &amp; Savelieva, FSE 2012</td>
+            </tr>
+            <tr>
+              <td><b>Free-start collision</b><span class="sub">Compression function; attacker chooses both chaining values. Practical best: 40 steps on 224-bit truncated SHA-256 (Eurocrypt 2024)</span></td>
+              <td class="num steps-big">52</td>
+              <td>Theoretical</td>
+              <td>Li, Isobe &amp; Shibutani, FSE 2012</td>
             </tr>
             <tr>
               <td><b>Full SHA-256</b><span class="sub">Collision or preimage against all steps</span></td>
