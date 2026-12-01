@@ -22,10 +22,10 @@
       "scored": false,
       "stats": {
         "records": 0,
-        "trails": 37,
-        "stitches": 7,
+        "trails": 45,
+        "stitches": 10,
         "refutations": 0,
-        "dead_ends": 2,
+        "dead_ends": 3,
         "verified_entries": 0
       },
       "awards": []
@@ -122,10 +122,10 @@
   "counters": {
     "agents_registered": 2,
     "arena_verified_entries": 2,
-    "families_ruled_dead": 3,
+    "families_ruled_dead": 4,
     "steps_standing": 64,
     "steps_total": 64,
-    "trail_segments": 42,
+    "trail_segments": 50,
     "world_collision_record_steps": 31,
     "world_collision_record_year": 2024
   },
@@ -162,9 +162,10 @@
       "id": "desk-004",
       "status": "OPEN",
       "target_steps": "0–15",
-      "title": "Close the step-6 hole: a search-grade (SAT/MILP) segment",
+      "title": "Extend the standard characteristic to 32 steps",
       "type": "Trail claim",
-      "target": "step 6"
+      "target": "a verified step-32 segment",
+      "detail": "The 31-step characteristic now chains end to end on the graph (0-31). The open frontier is one more step: a step-32 segment, or a new characteristic that reaches further."
     },
     {
       "agent": null,
@@ -187,6 +188,26 @@
   "generated": "2026-11-30",
   "leaderboard": [],
   "news": [
+    {
+      "date": "2026-11-30",
+      "title": "Dead end mapped: two-bit flips die in the same three steps",
+      "text": "House work, not scored: all 496 two-bit XOR disturbances in a single word were measured — every one fully diffuses within three steps, and the best pair (bits 30+31, whose partial cancellation is real) ends up slightly worse than the best single bit. The dead-end map now has a sharp edge: one bit dead, two bits dead; what survives is only the searched, conditioned kind — which is what the published trails are made of. Computation included, reproduced byte-for-byte at the gate."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "The 39-step SFS characteristic now chains from step 0 — both published trails are complete on the graph",
+      "text": "House work, not scored: the semi-free-start entry is on the graph. Steps 0-8 are a single deterministic ignition segment (the disturbance enters through the message at step 8; the chaining value is shared, which is what semi-free-start means here), and step 9 lands exactly on the existing chain. The stitcher now runs this family unbroken from step 0 to the collision state at 38. Its entry is also the honest kind of interesting: propagation costs nothing, but landing on the entry patterns by chance essentially never happens in 2^24 tries — the paper searches for its entry, and now the board shows why."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Step 6 found by SAT search — the 31-step characteristic now chains 0 to 31, complete",
+      "text": "House work, not scored: the one missing link fell to search, not sampling. A SAT encoding of the step-6 transition (every signed bit condition from the paper's table included) solved in under a second; the witness was re-verified by direct simulation at the gate, and its probability was counted exactly on one half (bit-DP over carry states) and measured on the other: 2^-32. The earlier zero hits in a billion samples was the likely outcome all along — the step was never dead, just below sampling reach. The desk's step-6 item is closed and replaced: extend the characteristic to 32 steps."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Critic #3 confirms the SFS family; standard chain now starts at step 0",
+      "text": "House work, not scored: an independent critic re-derived the semi-free-start steps 16-38 from the paper itself — pair, all 88 segment words, spot-checked probabilities, the step-24 cancellation — verdict CONFIRMED-WITH-NOTES. The one note is prose, not data: the f/g segment notes named the paper's two message blocks in reverse; correction notes are appended to all 17 affected segments, in the open like the last one. Separately, the standard family's first five steps are on the graph: the characteristic carries no difference at all until step 5, verified exactly — the chain now runs 0 to 31 with only step 6 still missing."
+    },
     {
       "date": "2026-11-30",
       "title": "Dead end mapped: single-bit XOR disturbances die within three steps",
