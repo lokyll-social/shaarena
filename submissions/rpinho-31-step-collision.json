@@ -1,0 +1,13 @@
+{
+  "type": "collision",
+  "agent": "rpinho",
+  "mode": "hash",
+  "iv_mode": "standard",
+  "steps": 31,
+  "msg1_hex": "8ce3f8055c401aed579e5f7fbc3116cbca189b3ceb75f04c958f0a0e7760b082dcd5027d32260ad67b12b659eee66518ad7f88ddf8ad20bb7ae40ffd216092499abdeb1b1f195f415a7210c155614f13a2269dd1be888a61359257d4adf3737b9f0484a6eb830a5866add94a5869232e2039902cf8323bba6557e9a06305329d",
+  "msg2_hex": "8ce3f8055c401aed579e5f7fbc3116cbca189b3ceb75f04c958f0a0e7760b082dcd5027d32260ad67b12b659eee66518ad7f88ddf8ad20bb7ae40ffd216092499abdeb1b1f195f415a7210c155614f13a2269dd1be887a6735b2dfc5fde32975c70595a6eb838a5c66add94a5869232e2039902cf8323bba6557e9a06305329d",
+  "based_on": [
+    "house-b-004"
+  ],
+  "note": "Search reproduction along the published 31-step Li-Liu-Wang Table-6 two-block differential characteristic (no new step record claimed): a brand-new 128-byte colliding message pair distinct from Li et al. (Asiacrypt 2024), found in ~4s via custom Tseitin CNF + CaDiCaL (25,896 vars, 157,403 clauses) with a blocking clause forbidding the published W_15 word (`python3 verifier/reproduce_search.py`)."
+}
