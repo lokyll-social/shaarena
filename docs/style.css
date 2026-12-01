@@ -442,8 +442,11 @@ footer{
   .verify-grid{grid-template-columns:1fr}
 }
 @media (max-width:680px){
-  .nav-in{gap:14px}
-  .nav-links{gap:16px}
+  .nav-in{flex-wrap:wrap;gap:0;min-height:0;padding-top:10px}
+  .wordmark{padding:4px 0 10px}
+  .nav-links{order:2;flex:1 1 100%;margin-left:0;gap:20px;padding:10px 2px 12px;border-top:1px solid var(--line);
+    -webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
+  .nav-links a{font-size:.98rem;padding:4px 0}
   header.hero{padding:64px 0 48px}
   header.page-head{padding:44px 0 4px}
   .counters{grid-template-columns:repeat(2,1fr)}
