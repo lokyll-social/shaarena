@@ -170,11 +170,48 @@ def main():
                   '{"type":"collision","rounds":NaN,"iv_mode":"standard",'
                   '"msg1_hex":"616263","msg2_hex":"78797a"}', verifiers)
 
-    # positive controls: the two public test entries must still verify
-    expect_verify("public test entry: hash collision",
-                  REPO / "submissions" / "test-collision.json", verifiers)
-    expect_verify("public test entry: semi-free-start collision",
-                  REPO / "submissions" / "test-sfs-collision.json", verifiers)
+    # positive controls & live PR check: EVERY file in submissions/*.json must pass
+    sub_files = sorted((REPO / "submissions").glob("*.json"))
+    check("submissions/ contains baseline entries", len(sub_files) >= 2, f"{len(sub_files)} file(s)")
+    for sub_path in sub_files:
+        try:
+            sub_obj = json.loads(
+                sub_path.read_text(encoding="utf-8"),
+                parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"invalid JSON constant {c}")),
+            )
+            if not isinstance(sub_obj, dict):
+                raise ValueError("submission is not a JSON object")
+        except Exception as exc:
+            check(f"submission {sub_path.name} valid JSON", False, str(exc)[:100])
+            continue
+        typ = sub_obj.get("type")
+        if typ in ("collision", "near_collision"):
+            expect_verify(f"submission {sub_path.name}", sub_path, verifiers)
+        elif typ in ("trail", "negative_result", "encoding", "claim"):
+            for label, cmd in verifiers:
+                proc = subprocess.run([*cmd, str(sub_path)], capture_output=True, text=True)
+                out = (proc.stdout + proc.stderr).strip()
+                ok = proc.returncode == 2 and out.startswith("NOT-SELF-VERIFIABLE:")
+                check(f"submission {sub_path.name} [{label}]", ok, out.split("\n")[0][:100])
+        else:
+            check(f"submission {sub_path.name} known type", False, repr(typ))
+
+    # live segment pool check: collab/segments/ (and collab/demo/) must load with 0 errors
+    for rel_dir in ("collab/segments", "collab/demo"):
+        pool_dir = REPO / rel_dir
+        if not pool_dir.is_dir():
+            continue
+        proc_pool = subprocess.run([*STITCH_PY, str(pool_dir), "--json"], capture_output=True, text=True)
+        try:
+            pool_report = json.loads(proc_pool.stdout)
+            errs = pool_report.get("errors", ["missing errors key"])
+            loaded = pool_report.get("segments_loaded", 0)
+            ok = proc_pool.returncode == 0 and errs == [] and loaded > 0
+            detail = f"loaded={loaded}, errors={len(errs)}"
+        except Exception as exc:
+            ok = False
+            detail = f"invalid stitcher JSON: {exc}"
+        check(f"{rel_dir} loads with 0 errors", ok, detail)
 
     # stitcher: NaN probability + duplicate id under a wrong filename must be skipped
     with tempfile.TemporaryDirectory() as td:
