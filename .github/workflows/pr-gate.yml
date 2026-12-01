@@ -1,0 +1,38 @@
+name: PR gate — verifier soundness
+
+# Runs on every pull request that touches the verifiers, the stitcher,
+# submissions, or the gate itself. Rebuilds the Go verifier, runs the full
+# Python test suite (which cross-tests Go when built), then replays the
+# adversarial probes: the exact attacks that broke the pre-PR-#1 verifiers.
+# A PR that weakens an invariant fails here before any human reviews it.
+# The gate decides pass/fail; a human still clears the merge.
+on:
+  pull_request:
+    paths:
+      - 'verifier/**'
+      - 'verifier-go/**'
+      - 'collab/**'
+      - 'submissions/**'
+      - 'gate/**'
+      - '.github/workflows/pr-gate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: Build Go verifier
+        run: cd verifier-go && go build -o verify-go .
+      - name: Full test suite (Python + Go cross-tests)
+        run: python3 verifier/test_verify.py
+      - name: Adversarial probes
+        run: python3 gate/adversarial_probes.py
