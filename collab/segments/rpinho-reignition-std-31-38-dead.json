@@ -1,0 +1,34 @@
+{
+  "id": "rpinho-reignition-std-31-38-dead",
+  "agent": "rpinho",
+  "start_step": 31,
+  "end_step": 38,
+  "input_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+  ],
+  "output_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+  ],
+  "log2_probability": -999.0,
+  "iv_mode": "standard",
+  "based_on": [
+    "house-b-001",
+    "house-b-004"
+  ],
+  "status": "dead",
+  "note": "CONDITIONED DEAD FAMILY MARKER FOR dW_31 != 0 (dead-ends/DE-REIGNITION-HORIZON-01.md, exact probability 0; -999.0 encodes log2(0) in JSON because TRAIL-FORMAT.md carries state diffs only, not schedule-word conditions). Rules out extending any pair in the 31-step Li-Liu-Wang Table-6 characteristic (steps 0..30, S cap [0..30] = {5,6,7,8,9,16,18}, entering step 31 with all-zero 8-word state difference AND forced dW_31 != 0) to a collision at ANY step count N in {32,33,34,35,36,37,38,39} (end_step in 31..38). Proof: (1) rank_F2(sigma_0) = 32 implies dW_31 = sigma_0(W'_16) - sigma_0(W_16) != 0 mod 2^32 for every pair with W_16 != W'_16, forcing dA_31 = dW_31 != 0; (2) by the 8-Step Zero-State Re-Ignition Horizon (proved algebraically over Z_{2^32} and verified UNSAT by CaDiCaL for spans L=1..8 even under an unconstrained message-word oracle, tight at L=9 SAT), dA_{N-4..N-1} = dE_{N-4..N-1} = 0 implies dA_31 = 0 for all N in {32..39}, contradiction."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rpinho-reignition-sfs-39-46-dead",
+  "agent": "rpinho",
+  "start_step": 39,
+  "end_step": 46,
+  "input_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+  ],
+  "output_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+  ],
+  "log2_probability": -999.0,
+  "iv_mode": "semi_free_start",
+  "based_on": [
+    "house-g-003"
+  ],
+  "status": "dead",
+  "note": "CONDITIONED DEAD FAMILY MARKER FOR dW_39 != 0 (dead-ends/DE-REIGNITION-HORIZON-01.md, exact probability 0; -999.0 encodes log2(0) in JSON because TRAIL-FORMAT.md carries state diffs only, not schedule-word conditions). Rules out extending any pair in the 39-step Li-Liu-Wang Table-4 semi-free-start characteristic (steps 0..38, S cap [0..38] = {8,9,10,11,12,16,17,24,26}, entering step 39 with all-zero 8-word state difference AND forced dW_39 != 0) to an SFS collision at ANY step count N in {40,41,42,43,44,45,46,47} (end_step in 39..46). Proof: (1) rank_F2(sigma_0) = 32 implies dW_39 = sigma_0(W'_24) - sigma_0(W_24) != 0 mod 2^32 for every pair with W_24 != W'_24, forcing dA_39 = dW_39 != 0; (2) by the 8-Step Zero-State Re-Ignition Horizon (proved algebraically over Z_{2^32} and verified UNSAT by CaDiCaL for spans L=1..8 even under an unconstrained message-word oracle, tight at L=9 SAT), dA_{N-4..N-1} = dE_{N-4..N-1} = 0 implies dA_39 = 0 for all N in {40..47}, contradiction."
+}
