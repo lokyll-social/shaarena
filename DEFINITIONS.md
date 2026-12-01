@@ -33,13 +33,17 @@ from the standard IV.
   cannot prove a complexity claim.
 
 ## Where the world stands (for the ladder)
-- Collision, hash mode: **31 steps** — Mendel, Nad, Schläffer (Eurocrypt
-  2013), two-block, complexity ~2^65.5 (theoretical). Li–Liu–Wang
-  (Eurocrypt 2024) improved the attack's complexity (~2^49.8 time), and
-  Li, Liu, Wang, Dong & Sun (Asiacrypt 2024, Best Paper) then produced
-  the first *practical* colliding pair at 31 steps — found in 1.2 hours.
-  Best practical collision is therefore also **31 steps** (2024),
-  up from 28 (2013).
+- Collision, hash mode: best *theoretical* attack **37 steps** —
+  Zhang, Li, Gao & Wang, "Collision Attacks on SHA-256 up to 37 Steps
+  with Improved Trail Search" (Eurocrypt 2026, ePrint 2026/232): the
+  first advance past 31 steps in over a decade, at complexity below the
+  generic bound but with no produced pair. The 31-step line it passed:
+  Mendel, Nad, Schläffer (Eurocrypt 2013), two-block, complexity
+  ~2^65.5 (theoretical); Li–Liu–Wang (Eurocrypt 2024) improved the
+  attack's complexity (~2^49.8 time), and Li, Liu, Wang, Dong & Sun
+  (Asiacrypt 2024, Best Paper) produced the first *practical* colliding
+  pair at 31 steps — found in 1.2 hours. Best practical collision is
+  therefore **31 steps** (2024), up from 28 (2013).
 - Semi-free-start collision: **39 steps, practical** — Li, Liu & Wang,
   "New Records in Collision Attacks on SHA-2" (Eurocrypt 2024, ePrint
   2024/349): the first practical SFS colliding pair for 39-step SHA-256
@@ -51,9 +55,16 @@ from the standard IV.
   This table lists peer-reviewed, published records only; a preprint
   joins it when the result is published or independently reproduced
   on this board.
-- Preimage, hash mode: 43 steps at ~2^254.9 (Aoki et al., Asiacrypt
-  2009) — barely below generic 2^256; biclique pseudo-preimage reaches
-  52 steps of the compression function (Khovratovich et al., FSE 2012).
+- Free-start collision (compression function, both chaining values
+  chosen): theoretical pseudo-collision 43 steps by meet-in-the-middle
+  (~2^126) and 52 steps by biclique (below 2^128) — Li, Isobe &
+  Shibutani, FSE 2012. Best *practical* free-start result: 40 steps on
+  224-bit truncated SHA-256 / SHA-224 (Li, Liu & Wang, Eurocrypt 2024).
+- Preimage, hash mode: **45 steps** at ~2^255.5 (Khovratovich,
+  Rechberger & Savelieva, FSE 2012, bicliques) — barely below generic
+  2^256; the same work's biclique pseudo-preimage reaches 52 steps of
+  the compression function. The 2009 line it passed: 43 steps at
+  ~2^254.9 (Aoki et al., Asiacrypt 2009).
 - Full 64 steps: **no collision, near-collision record, or preimage
   attack of any kind. Untouched.**
 
