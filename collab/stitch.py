@@ -34,6 +34,7 @@ are reported in the errors list and skipped, never fatal.
 
 import itertools
 import json
+import math
 import os
 import sys
 
@@ -64,21 +65,33 @@ def load_segments(directory):
     normalised input_diff / output_diff tuples added as *_norm keys."""
     segments = []
     errors = []
+    seen_ids = {}
     for name in sorted(os.listdir(directory)):
         if not name.endswith(".json"):
             continue
         path = os.path.join(directory, name)
         try:
             with open(path, "r", encoding="utf-8") as fh:
-                raw = json.load(fh)
+                raw = json.load(
+                    fh,
+                    parse_constant=lambda c: (_ for _ in ()).throw(
+                        ValueError(f"invalid JSON constant {c}")
+                    ),
+                )
         except Exception as exc:  # unreadable / bad JSON: skip, report
             errors.append({"file": name, "error": f"unreadable JSON: {exc}"})
             continue
         try:
             seg = validate_segment(raw)
+            expected_name = f"{seg['id']}.json"
+            if name != expected_name:
+                raise ValueError(f"file name {name!r} must match '<id>.json' ({expected_name!r})")
+            if seg["id"] in seen_ids:
+                raise ValueError(f"duplicate segment id {seg['id']!r} (already in {seen_ids[seg['id']]!r})")
         except ValueError as exc:
             errors.append({"file": name, "error": str(exc)})
             continue
+        seen_ids[seg["id"]] = name
         seg["_file"] = name
         segments.append(seg)
     return segments, errors
@@ -103,8 +116,8 @@ def validate_segment(raw):
     if not (0 <= raw["start_step"] <= raw["end_step"] <= 63):
         raise ValueError("need 0 <= start_step <= end_step <= 63")
     prob = raw["log2_probability"]
-    if not isinstance(prob, (int, float)) or isinstance(prob, bool):
-        raise ValueError("log2_probability must be a number")
+    if not isinstance(prob, (int, float)) or isinstance(prob, bool) or not math.isfinite(prob):
+        raise ValueError("log2_probability must be a finite number")
     if prob > 0:
         raise ValueError("log2_probability must be <= 0")
     if raw["iv_mode"] not in VALID_IV_MODES:

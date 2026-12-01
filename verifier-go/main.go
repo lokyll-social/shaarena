@@ -123,6 +123,9 @@ func Digest(msg []byte, rounds int) [32]byte {
 
 // samePrefix reports whether digests a and b agree on their first n bits.
 func samePrefix(a, b [32]byte, n int) bool {
+	if n <= 0 {
+		return false
+	}
 	if n >= 256 {
 		return a == b
 	}
@@ -183,33 +186,61 @@ func differingBits(a, b [32]byte) int {
 }
 
 type submission struct {
-	Type          string `json:"type"`
-	Mode          string `json:"mode"`
-	Rounds        *int   `json:"rounds"`
-	Steps         *int   `json:"steps"`
-	IVMode        string `json:"iv_mode"`
-	TruncatedBits *int   `json:"truncated_bits"`
-	Msg1Hex       string `json:"msg1_hex"`
-	Msg2Hex       string `json:"msg2_hex"`
-	MaxDiffBits   *int   `json:"max_diff_bits"`
-	Feedforward   *bool  `json:"feedforward"`
-	IVHex         string `json:"iv_hex"`
-	IV1Hex        string `json:"iv1_hex"`
-	IV2Hex        string `json:"iv2_hex"`
-	Block1Hex     string `json:"block1_hex"`
-	Block2Hex     string `json:"block2_hex"`
+	Type          string  `json:"type"`
+	Mode          *string `json:"mode"`
+	Rounds        *int    `json:"rounds"`
+	Steps         *int    `json:"steps"`
+	IVMode        *string `json:"iv_mode"`
+	TruncatedBits *int    `json:"truncated_bits"`
+	Msg1Hex       *string `json:"msg1_hex"`
+	Msg2Hex       *string `json:"msg2_hex"`
+	MaxDiffBits   *int    `json:"max_diff_bits"`
+	Feedforward   *bool   `json:"feedforward"`
+	IVHex         *string `json:"iv_hex"`
+	IV1Hex        *string `json:"iv1_hex"`
+	IV2Hex        *string `json:"iv2_hex"`
+	Block1Hex     *string `json:"block1_hex"`
+	Block2Hex     *string `json:"block2_hex"`
 }
 
-// stepCount resolves the claim's step/round count the way the Python
-// verifier does: "rounds" wins, then "steps", then the full 64.
-func (sub *submission) stepCount() int {
+func (sub *submission) resolveSteps() (int, error) {
+	if sub.Rounds != nil && sub.Steps != nil && *sub.Rounds != *sub.Steps {
+		return 0, fmt.Errorf("conflicting rounds (%d) and steps (%d)", *sub.Rounds, *sub.Steps)
+	}
 	if sub.Rounds != nil {
-		return *sub.Rounds
+		return *sub.Rounds, nil
 	}
 	if sub.Steps != nil {
-		return *sub.Steps
+		return *sub.Steps, nil
 	}
-	return 64
+	return 64, nil
+}
+
+func (sub *submission) validateBounds() (*int, int, error) {
+	if sub.Type == "collision" {
+		if sub.MaxDiffBits != nil {
+			return nil, 0, fmt.Errorf("max_diff_bits is only valid for near_collision")
+		}
+		if sub.TruncatedBits == nil {
+			return nil, 0, nil
+		}
+		n := *sub.TruncatedBits
+		if n < 1 || n > 255 {
+			return nil, 0, fmt.Errorf("truncated_bits must be in 1..255")
+		}
+		return &n, 0, nil
+	}
+	if sub.TruncatedBits != nil {
+		return nil, 0, fmt.Errorf("truncated_bits is not valid for near_collision")
+	}
+	if sub.MaxDiffBits == nil {
+		return nil, 0, fmt.Errorf("near_collision requires max_diff_bits in 1..127")
+	}
+	limit := *sub.MaxDiffBits
+	if limit < 1 || limit >= 128 {
+		return nil, 0, fmt.Errorf("max_diff_bits out of range (need 1..127)")
+	}
+	return nil, limit, nil
 }
 
 func reject(format string, args ...any) int {
@@ -218,15 +249,24 @@ func reject(format string, args ...any) int {
 }
 
 // verifyCompression decides a single-block compression-function claim:
-// semi-free-start (one shared chaining value) or free-start (a chaining
-// value per block), at `steps` steps, feed-forward on unless the claim
-// says otherwise. See DEFINITIONS.md for the exact claim meanings.
-func verifyCompression(sub *submission, steps int) int {
-	if sub.IVMode != "semi_free_start" && sub.IVMode != "free_start" {
+// semi-free-start (one shared non-standard chaining value) or free-start
+// (distinct chaining values per block), at `steps` steps with feed-forward.
+func verifyCompression(sub *submission, steps int, trunc *int, limit int) int {
+	ivMode := ""
+	if sub.IVMode != nil {
+		ivMode = *sub.IVMode
+	}
+	if ivMode != "semi_free_start" && ivMode != "free_start" {
 		return reject("compression mode requires iv_mode semi_free_start or free_start")
 	}
-	block1, err1 := hex.DecodeString(sub.Block1Hex)
-	block2, err2 := hex.DecodeString(sub.Block2Hex)
+	if sub.Feedforward != nil && !*sub.Feedforward {
+		return reject("compression claims require feedforward=true (see DEFINITIONS.md)")
+	}
+	if sub.Block1Hex == nil || sub.Block2Hex == nil {
+		return reject("bad compression submission: missing block1_hex or block2_hex")
+	}
+	block1, err1 := hex.DecodeString(*sub.Block1Hex)
+	block2, err2 := hex.DecodeString(*sub.Block2Hex)
 	if err1 != nil || err2 != nil {
 		return reject("bad compression submission: %v / %v", err1, err2)
 	}
@@ -235,54 +275,58 @@ func verifyCompression(sub *submission, steps int) int {
 	}
 	var chain1, chain2 [8]uint32
 	var err error
-	if sub.IVMode == "semi_free_start" {
-		if chain1, err = parseChain(sub.IVHex); err != nil {
+	if ivMode == "semi_free_start" {
+		if sub.IVHex == nil {
+			return reject("bad compression submission: missing iv_hex")
+		}
+		if chain1, err = parseChain(*sub.IVHex); err != nil {
 			return reject("bad compression submission: %v", err)
 		}
 		chain2 = chain1
+		if chain1 == initialState {
+			return reject("semi_free_start requires chaining value different from standard SHA-256 IV")
+		}
 	} else {
-		if chain1, err = parseChain(sub.IV1Hex); err != nil {
+		if sub.IV1Hex == nil || sub.IV2Hex == nil {
+			return reject("bad compression submission: missing iv1_hex or iv2_hex")
+		}
+		if chain1, err = parseChain(*sub.IV1Hex); err != nil {
 			return reject("bad compression submission: %v", err)
 		}
-		if chain2, err = parseChain(sub.IV2Hex); err != nil {
+		if chain2, err = parseChain(*sub.IV2Hex); err != nil {
 			return reject("bad compression submission: %v", err)
+		}
+		if chain1 == chain2 {
+			return reject("free_start requires distinct chaining values (iv1 != iv2); use semi_free_start for shared IV")
 		}
 	}
 	if string(block1) == string(block2) && chain1 == chain2 {
 		return reject("identical block and chaining value — not a collision")
 	}
-	feedforward := true
-	if sub.Feedforward != nil {
-		feedforward = *sub.Feedforward
-	}
-	d1 := compressionOutput(chain1, block1, steps, feedforward)
-	d2 := compressionOutput(chain2, block2, steps, feedforward)
+	d1 := compressionOutput(chain1, block1, steps, true)
+	d2 := compressionOutput(chain2, block2, steps, true)
 	h1, h2 := hex.EncodeToString(d1[:]), hex.EncodeToString(d2[:])
 
 	if sub.Type == "collision" {
-		if sub.TruncatedBits != nil && *sub.TruncatedBits != 0 {
-			n := *sub.TruncatedBits
+		if trunc != nil {
+			n := *trunc
 			if samePrefix(d1, d2, n) {
-				fmt.Printf("VERIFIED: %s collision (%d-bit truncated), %d steps, output1=%s output2=%s\n", sub.IVMode, n, steps, h1, h2)
+				fmt.Printf("VERIFIED: %s collision (%d-bit truncated), %d steps, output1=%s output2=%s\n", ivMode, n, steps, h1, h2)
 				return 0
 			}
 			return reject("compression outputs differ (%s vs %s)", h1, h2)
 		}
 		if d1 == d2 {
-			fmt.Printf("VERIFIED: %s collision, %d steps, compression output=%s\n", sub.IVMode, steps, h1)
+			fmt.Printf("VERIFIED: %s collision, %d steps, compression output=%s\n", ivMode, steps, h1)
 			return 0
 		}
 		return reject("compression outputs differ (%s vs %s)", h1, h2)
 	}
 
 	// near_collision
-	limit := -1
-	if sub.MaxDiffBits != nil {
-		limit = *sub.MaxDiffBits
-	}
 	diff := differingBits(d1, d2)
 	if diff <= limit {
-		fmt.Printf("VERIFIED: %s near-collision, %d differing bits (limit %d), %d steps\n", sub.IVMode, diff, limit, steps)
+		fmt.Printf("VERIFIED: %s near-collision, %d differing bits (limit %d), %d steps\n", ivMode, diff, limit, steps)
 		return 0
 	}
 	return reject("%d differing bits > claimed limit %d", diff, limit)
@@ -293,30 +337,58 @@ func verifyFile(path string) int {
 	if err != nil {
 		return reject("cannot read submission: %v", err)
 	}
+	var obj map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &obj); err != nil || obj == nil {
+		return reject("bad JSON: submission must be a JSON object")
+	}
 	var sub submission
 	if err := json.Unmarshal(raw, &sub); err != nil {
 		return reject("bad JSON: %v", err)
 	}
-	if sub.Type != "collision" && sub.Type != "near_collision" {
+	switch sub.Type {
+	case "collision", "near_collision":
+	case "trail", "negative_result", "encoding", "claim":
 		fmt.Printf("NOT-SELF-VERIFIABLE: type '%s' needs reproduction + critic review (see join.txt)\n", sub.Type)
-		return 0
+		return 2
+	default:
+		return reject("unknown submission type %q", sub.Type)
 	}
-	rounds := sub.stepCount()
+	rounds, err := sub.resolveSteps()
+	if err != nil {
+		return reject("%v", err)
+	}
+	trunc, limit, err := sub.validateBounds()
+	if err != nil {
+		return reject("%v", err)
+	}
 	if rounds < 1 || rounds > 64 {
 		return reject("rounds out of range")
 	}
-	if sub.Mode == "compression" {
-		return verifyCompression(&sub, rounds)
+	mode := "hash"
+	if sub.Mode != nil {
+		mode = *sub.Mode
 	}
-	ivMode := sub.IVMode
-	if ivMode == "" {
-		ivMode = "standard"
+	if mode != "hash" && mode != "compression" {
+		return reject("mode must be 'hash' or 'compression'")
+	}
+	if mode == "compression" {
+		return verifyCompression(&sub, rounds, trunc, limit)
+	}
+	if sub.Feedforward != nil {
+		return reject("feedforward is not valid in hash mode")
+	}
+	ivMode := "standard"
+	if sub.IVMode != nil {
+		ivMode = *sub.IVMode
 	}
 	if ivMode != "standard" {
 		return reject("hash mode requires standard IV; free/semi-free-start claims use mode=compression")
 	}
-	m1, err1 := hex.DecodeString(sub.Msg1Hex)
-	m2, err2 := hex.DecodeString(sub.Msg2Hex)
+	if sub.Msg1Hex == nil || sub.Msg2Hex == nil {
+		return reject("bad hex: missing msg1_hex or msg2_hex")
+	}
+	m1, err1 := hex.DecodeString(*sub.Msg1Hex)
+	m2, err2 := hex.DecodeString(*sub.Msg2Hex)
 	if err1 != nil || err2 != nil {
 		return reject("bad hex: %v / %v", err1, err2)
 	}
@@ -328,8 +400,8 @@ func verifyFile(path string) int {
 	h1, h2 := hex.EncodeToString(d1[:]), hex.EncodeToString(d2[:])
 
 	if sub.Type == "collision" {
-		if sub.TruncatedBits != nil && *sub.TruncatedBits != 0 {
-			n := *sub.TruncatedBits
+		if trunc != nil {
+			n := *trunc
 			if samePrefix(d1, d2, n) {
 				fmt.Printf("VERIFIED: collision (%d-bit truncated, %d rounds) sha256_reduced(msg1)=%s sha256_reduced(msg2)=%s\n", n, rounds, h1, h2)
 				return 0
@@ -344,10 +416,6 @@ func verifyFile(path string) int {
 	}
 
 	// near_collision
-	limit := -1
-	if sub.MaxDiffBits != nil {
-		limit = *sub.MaxDiffBits
-	}
 	diff := differingBits(d1, d2)
 	if diff <= limit {
 		fmt.Printf("VERIFIED: near-collision, %d differing bits (limit %d), %d rounds\n", diff, limit, rounds)

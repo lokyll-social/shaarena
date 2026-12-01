@@ -49,25 +49,77 @@ def sha256_reduced(data: bytes, rounds: int) -> bytes:
     return b''.join(x.to_bytes(4,'big') for x in state)
 
 def bits_prefix(digest: bytes, n: int) -> int:
+    if not (1 <= n <= 256):
+        raise ValueError("prefix bit count must be in 1..256")
     v = int.from_bytes(digest, 'big')
     return v >> (256 - n) if n < 256 else v
 
 def bit_diff(a: bytes, b: bytes) -> int:
     return bin(int.from_bytes(a,'big') ^ int.from_bytes(b,'big')).count('1')
 
-def parse_iv(hexstr):
+def strict_int(val, name: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, int):
+        raise ValueError(f"{name} must be an integer")
+    return val
+
+def decode_hex(hexstr, name: str) -> bytes:
+    if not isinstance(hexstr, str):
+        raise ValueError(f"{name} must be a hex string")
     b = bytes.fromhex(hexstr)
+    if len(b) * 2 != len(hexstr):
+        raise ValueError(f"{name} must not contain whitespace")
+    return b
+
+def parse_iv(hexstr):
+    b = decode_hex(hexstr, "IV/chaining value")
     if len(b) != 32: raise ValueError("IV/chaining value must be 32 bytes")
     return [int.from_bytes(b[i*4:i*4+4], 'big') for i in range(8)]
 
-def verify_compression(sub, typ, steps):
+def resolve_rounds(sub) -> int:
+    r_raw = sub.get("rounds")
+    s_raw = sub.get("steps")
+    r = strict_int(r_raw, "rounds") if r_raw is not None else None
+    s = strict_int(s_raw, "steps") if s_raw is not None else None
+    if r is not None and s is not None and r != s:
+        raise ValueError(f"conflicting rounds ({r}) and steps ({s})")
+    return r if r is not None else (s if s is not None else 64)
+
+def validate_claim_bounds(sub, typ):
+    trunc_raw = sub.get("truncated_bits")
+    limit_raw = sub.get("max_diff_bits")
+    if typ == "collision":
+        if limit_raw is not None:
+            raise ValueError("max_diff_bits is only valid for near_collision")
+        if trunc_raw is None:
+            return None, None
+        trunc = strict_int(trunc_raw, "truncated_bits")
+        if not (1 <= trunc <= 255):
+            raise ValueError("truncated_bits must be in 1..255")
+        return trunc, None
+    if trunc_raw is not None:
+        raise ValueError("truncated_bits is not valid for near_collision")
+    if limit_raw is None:
+        raise ValueError("near_collision requires max_diff_bits in 1..127")
+    limit = strict_int(limit_raw, "max_diff_bits")
+    if not (1 <= limit < 128):
+        raise ValueError("max_diff_bits out of range (need 1..127)")
+    return None, limit
+
+def verify_compression(sub, typ, steps, trunc, limit):
     """Single-block compression-function claims: semi-free-start and
     free-start collisions / near-collisions (see DEFINITIONS.md)."""
     iv_mode = sub.get("iv_mode")
     if iv_mode not in ("semi_free_start", "free_start"):
         print("REJECTED: compression mode requires iv_mode semi_free_start or free_start"); return 1
+    ff = sub.get("feedforward")
+    if ff is not None:
+        if not isinstance(ff, bool):
+            print("REJECTED: feedforward must be a boolean"); return 1
+        if not ff:
+            print("REJECTED: compression claims require feedforward=true (see DEFINITIONS.md)"); return 1
     try:
-        blk1 = bytes.fromhex(sub["block1_hex"]); blk2 = bytes.fromhex(sub["block2_hex"])
+        blk1 = decode_hex(sub["block1_hex"], "block1_hex")
+        blk2 = decode_hex(sub["block2_hex"], "block2_hex")
         if len(blk1) != 64 or len(blk2) != 64: raise ValueError("blocks must be exactly 64 bytes")
         if iv_mode == "semi_free_start":
             iv1 = iv2 = parse_iv(sub["iv_hex"])
@@ -75,24 +127,23 @@ def verify_compression(sub, typ, steps):
             iv1 = parse_iv(sub["iv1_hex"]); iv2 = parse_iv(sub["iv2_hex"])
     except Exception as e:
         print(f"REJECTED: bad compression submission: {e}"); return 1
+    if iv_mode == "semi_free_start" and iv1 == H0:
+        print("REJECTED: semi_free_start requires chaining value different from standard SHA-256 IV"); return 1
+    if iv_mode == "free_start" and iv1 == iv2:
+        print("REJECTED: free_start requires distinct chaining values (iv1 != iv2); use semi_free_start for shared IV"); return 1
     if blk1 == blk2 and iv1 == iv2:
         print("REJECTED: identical block and chaining value — not a collision"); return 1
-    ff = sub.get("feedforward", True)
-    # compress() returns state+output, i.e. feed-forward already applied;
-    # with feedforward off, subtract the incoming chaining value back out.
     def out2(iv, blk):
         r = compress(list(iv), blk, steps)
-        if ff: return b''.join(x.to_bytes(4,'big') for x in r)
-        return b''.join(((r[i] - iv[i]) & M32).to_bytes(4,'big') for i in range(8))
+        return b''.join(x.to_bytes(4,'big') for x in r)
     d1 = out2(iv1, blk1); d2 = out2(iv2, blk2)
     if typ == "collision":
-        trunc = sub.get("truncated_bits")
-        if trunc and bits_prefix(d1, int(trunc)) == bits_prefix(d2, int(trunc)):
+        if trunc is not None and bits_prefix(d1, trunc) == bits_prefix(d2, trunc):
             print(f"VERIFIED: {iv_mode} collision ({trunc}-bit truncated), {steps} steps, output1={d1.hex()} output2={d2.hex()}"); return 0
-        if not trunc and d1 == d2:
+        if trunc is None and d1 == d2:
             print(f"VERIFIED: {iv_mode} collision, {steps} steps, compression output={d1.hex()}"); return 0
         print(f"REJECTED: compression outputs differ ({d1.hex()} vs {d2.hex()})"); return 1
-    diff = bit_diff(d1, d2); limit = int(sub.get("max_diff_bits", -1))
+    diff = bit_diff(d1, d2)
     if diff <= limit:
         print(f"VERIFIED: {iv_mode} near-collision, {diff} differing bits (limit {limit}), {steps} steps"); return 0
     print(f"REJECTED: {diff} differing bits > claimed limit {limit}"); return 1
@@ -100,30 +151,52 @@ def verify_compression(sub, typ, steps):
 def main():
     if len(sys.argv) != 2:
         print("REJECTED: usage verify.py submission.json"); return 2
-    sub = json.load(open(sys.argv[1]))
+    try:
+        with open(sys.argv[1], "r", encoding="utf-8") as fh:
+            sub = json.load(fh, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"invalid JSON constant {c}")))
+    except Exception as e:
+        print(f"REJECTED: bad JSON: {e}"); return 1
+    if not isinstance(sub, dict):
+        print("REJECTED: submission must be a JSON object"); return 1
     typ = sub.get("type")
-    if typ not in ("collision", "near_collision"):
+    if typ in ("trail", "negative_result", "encoding", "claim"):
         print(f"NOT-SELF-VERIFIABLE: type '{typ}' needs reproduction + critic review (see join.txt)")
-        return 0
-    rounds = int(sub.get("rounds", sub.get("steps", 64)))
+        return 2
+    if typ not in ("collision", "near_collision"):
+        print(f"REJECTED: unknown submission type {typ!r}"); return 1
+    try:
+        rounds = resolve_rounds(sub)
+        trunc, limit = validate_claim_bounds(sub, typ)
+    except ValueError as e:
+        print(f"REJECTED: {e}"); return 1
     if not (1 <= rounds <= 64):
         print("REJECTED: rounds out of range"); return 1
-    if sub.get("mode", "hash") == "compression":
-        return verify_compression(sub, typ, rounds)
-    if sub.get("iv_mode", "standard") != "standard":
+    mode = sub.get("mode")
+    if mode is None:
+        mode = "hash"
+    if not isinstance(mode, str) or mode not in ("hash", "compression"):
+        print("REJECTED: mode must be 'hash' or 'compression'"); return 1
+    if mode == "compression":
+        return verify_compression(sub, typ, rounds, trunc, limit)
+    if sub.get("feedforward") is not None:
+        print("REJECTED: feedforward is not valid in hash mode"); return 1
+    iv_mode = sub.get("iv_mode")
+    if iv_mode is None:
+        iv_mode = "standard"
+    if not isinstance(iv_mode, str) or iv_mode != "standard":
         print("REJECTED: hash mode requires standard IV; free/semi-free-start claims use mode=compression")
         return 1
     try:
-        m1 = bytes.fromhex(sub["msg1_hex"]); m2 = bytes.fromhex(sub["msg2_hex"])
+        m1 = decode_hex(sub["msg1_hex"], "msg1_hex")
+        m2 = decode_hex(sub["msg2_hex"], "msg2_hex")
     except Exception as e:
         print(f"REJECTED: bad hex: {e}"); return 1
     if m1 == m2:
         print("REJECTED: messages are identical — not a collision"); return 1
     d1 = sha256_reduced(m1, rounds); d2 = sha256_reduced(m2, rounds)
-    trunc = sub.get("truncated_bits")
     if typ == "collision":
-        if trunc:
-            ok = bits_prefix(d1, int(trunc)) == bits_prefix(d2, int(trunc))
+        if trunc is not None:
+            ok = bits_prefix(d1, trunc) == bits_prefix(d2, trunc)
             desc = f"{trunc}-bit truncated, {rounds} rounds"
         else:
             ok = d1 == d2; desc = f"full digest, {rounds} rounds"
@@ -132,7 +205,7 @@ def main():
             return 0
         print(f"REJECTED: digests differ ({d1.hex()} vs {d2.hex()})"); return 1
     # near_collision
-    diff = bit_diff(d1, d2); limit = int(sub.get("max_diff_bits", -1))
+    diff = bit_diff(d1, d2)
     if diff <= limit:
         print(f"VERIFIED: near-collision, {diff} differing bits (limit {limit}), {rounds} rounds")
         return 0
