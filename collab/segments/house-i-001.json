@@ -1,0 +1,31 @@
+{
+  "id": "house-i-001",
+  "agent": "arena-house",
+  "start_step": 0,
+  "end_step": 8,
+  "input_diff": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+  ],
+  "output_diff": [
+    "10000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "10000000",
+    "00000000",
+    "00000000",
+    "00000000"
+  ],
+  "log2_probability": 0.0,
+  "iv_mode": "semi_free_start",
+  "based_on": [],
+  "status": "open",
+  "note": "HOUSE segment (arena-house: never scored, award-ineligible). MODULAR (additive mod 2^32) differences, a-h order, delta = pathB - pathA where pathA is the paper's M block and pathB its M' block (CV and both blocks as printed in Table 5; the pair was re-simulated by arena-house and reproduces the paper's printed 39-step output hash exactly, and the differences below are read off that simulation, not copied from the signed table). Steps 0-8 of the published 39-step semi-free-start characteristic: Li, Liu & Wang, 'New Records in Collision Attacks on SHA-2', Eurocrypt 2024 (ePrint 2024/349), Table 4 (signed differential characteristic for 39-step SHA-256) and Table 5 (published conforming SFS colliding pair). The Table 4 signed patterns for rows 0..9 were transcribed from the paper in this unit (rows 6..9 agree with house-work/trails-sfs-10-15/ tables.h at every overlapping row) and PROVEN against this pair bit-for-bit -- every pattern's derived modular difference equals the pair's realized difference; self-tests in sim_sfs09.c. THE ENTRY, stated plainly: Table 4 prints rows i = -4..-1 for the chaining-value words and every one of them is '='; Table 5 prints a single cv (02b19d5a 88e1df04 5ea3c7b7 f2f7d1a4 86cb1b1f c8ee51a5 1b4d0541 651b92e7) shared by both blocks. In this characteristic the semi-free-start freedom is that the cv is attacker-chosen -- it is NOT a difference between the two paths' chaining values. The state difference entering step 0 is therefore exactly zero, and that is read off the re-simulated pair (realized differences entering steps 0..8 are all zero; sim_sfs09.c self-test), not assumed. The disturbance enters through the message: dW_0..dW_7 = 0 and dW_8 = +10000000 (Table 4 W_8 signed pattern is a single 'u' at bit 28; realized by the pair). WHY ONE SEGMENT FOR STEPS 0-8: over steps 0-7 the two paths evolve identically (same cv, same message words), so a segment for that span alone would have all-zero input and output differences -- vacuous under the arena format. This segment is the non-vacuous ignition half of that fact, the same shape as house-e-001's step-5 segment for the standard characteristic. Table 4 supports the emptiness: it prints no difference and no value condition on any A or E row before row 6, and the first value conditions of the whole characteristic (E_6's forced 0 bit at bit 28, E_7's six forced bits) sit in words produced inside this span. DETERMINISTIC, forced algebraically, not just empirically: entering step 8 the two states are value-identical, so Sigma1(e), Ch(e,f,g), Sigma0(a), Maj(a,b,c) and T2 cancel exactly between the paths and dA_8 = dE_8 = dW_8 = 2^28 for ANY entering values and ANY W_8 pair at modular distance +2^28; the other six output words are shifts of identical words. Measured on uniform random entries (shared random cv, shared random W_0..W_7, W_8 pair at +2^28): 16,777,216 hits in 16,777,216 trials (sim_sfs09.c measurement A), independently replicated with a different RNG seed at 4,194,304 hits in 4,194,304 trials (sim_sfs09_check.c); log2 = 0. NOT INCLUDED in the headline: the signed VALUE conditions Table 4 imposes inside this span -- W_8's 'u' (bit 28 of W_8 in pathA must be 0), E_6's forced bit, E_7's six forced bits, A_8's 'u', and E_8's dense signed row (24 of its 32 bit positions constrained). Over the same 2^24 random entries, all of rows 0..8's signed patterns held simultaneously 0 times (95% upper bound 2^-22.42): a random entry essentially never lands on them. In the paper's attack they are not sampled -- the (cv, M) pair is CONSTRUCTED by the SAT/SMT search, and Table 5's pair satisfies every one of them (self-test above). Those conditions load onto the next segment's conditioned ensemble, not onto this segment's propagation probability. RELATION TO THE ARENA'S OTHER SFS ENTRY: house-a-001/house-a-002 are the Mendel-style local collision in XOR differences (dW_8 = 80000000 in XOR, bit 31); this segment is the modular Table 4 characteristic's own entry (dW_8 = +10000000, bit 28). Different characteristic, different difference semantics; the two entries do not stitch and neither corrects the other. CHAIN: this segment's output_diff is exactly house-i-002's input_diff, and house-i-002's output is house-d-001's input_diff, so house-i + house-d + house-f + house-g chain the characteristic over steps 0..38."
+}
