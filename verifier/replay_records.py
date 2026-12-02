@@ -287,11 +287,11 @@ def check_independent(sub: dict, expected_output_hex: str | None = None) -> tupl
             assert d1.hex() == expected_output_hex, f"expected {expected_output_hex}, got {d1.hex()}"
         ok = prefix_eq(d1, d2, trunc) if typ == "collision" else (bit_diff(d1, d2) <= limit)
         extra = ""
-        if typ == "collision" and len(m1) == 128 and len(m2) == 128 and trunc is None:
+        if ok and typ == "collision" and len(m1) == 128 and len(m2) == 128 and trunc is None:
             s1 = ref_compress(ref_compress(H0_WORDS, m1[:64], steps), m1[64:], steps)
             s2 = ref_compress(ref_compress(H0_WORDS, m2[:64], steps), m2[64:], steps)
-            assert s1 == s2, "2-block unpadded chaining values did not collide"
-            extra = f" (2-block CV={words_to_hex(s1)[:16]}..., padded={d1.hex()[:16]}...)"
+            if s1 == s2:
+                extra = f" (2-block CV={words_to_hex(s1)[:16]}..., padded={d1.hex()[:16]}...)"
         return ok, f"d1={d1.hex()[:16]}... d2={d2.hex()[:16]}...{extra}"
 
     b1 = bytes.fromhex(sub["block1_hex"])

@@ -9,11 +9,27 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+from replay_records import check_independent
+
 HERE = Path(__file__).resolve().parent
 REPLAY_PY = HERE / "replay_records.py"
 
 
 class TestReplayRecords(unittest.TestCase):
+    def test_non_colliding_two_block_messages_return_failed_verdict(self):
+        submission = {
+            "type": "collision",
+            "mode": "hash",
+            "iv_mode": "standard",
+            "steps": 64,
+            "msg1_hex": (b"a" * 128).hex(),
+            "msg2_hex": (b"b" * 128).hex(),
+        }
+
+        passed, _ = check_independent(submission)
+
+        self.assertFalse(passed)
+
     def test_replay_records_json_and_text(self):
         proc_json = subprocess.run(
             [sys.executable, str(REPLAY_PY), "--json"],
