@@ -196,6 +196,30 @@ PUBLISHED_RECORDS = [
         },
     },
     {
+        "id": "li2026-39-sfs",
+        "name": "Li et al. (ePrint preprint, Table 23) — 39-step semi-free-start collision",
+        "source": "https://eprint.iacr.org/2026/1120",
+        "expected_output_hex": "f42bbd820f057a39267fcb51e202bc2581e4ed41d74409dd3247beb6ec7ed559",
+        "submission": {
+            "type": "collision",
+            "mode": "compression",
+            "iv_mode": "semi_free_start",
+            "steps": 39,
+            "iv_hex": words_to_hex([
+                0xB21E3E63, 0xD12DEEF2, 0x71A28861, 0x1C40A0D4,
+                0x15BB07FB, 0xB326F54C, 0x020B80DD, 0x0E6446C1,
+            ]),
+            "block1_hex": words_to_hex([
+                0x5EE50E16, 0xB5A4F02B, 0xA58B289E, 0xF713DE5D, 0x3B96D2DB, 0x215DA7E2, 0x3674669A, 0x2CA65D8D,
+                0xE99C40E3, 0x172E9A20, 0x02E88746, 0x07021C8F, 0xE8C6E622, 0xB06304C1, 0x43660040, 0x4891771F,
+            ]),
+            "block2_hex": words_to_hex([
+                0x5EE50E16, 0xB5A4F02B, 0xA58B289E, 0xF713DE5D, 0x3B96D2DB, 0x215DA7E2, 0x3674669A, 0x2CA65D8D,
+                0xA99C40E3, 0x1FAE8A20, 0x42E88746, 0x01003FBB, 0xE8D6FE22, 0xB06304C1, 0x43660040, 0x4891771F,
+            ]),
+        },
+    },
+    {
         "id": "eurocrypt2024-39-sfs-pair1",
         "name": "Li, Liu & Wang (EUROCRYPT 2024, Table 5) — 39-step semi-free-start collision (pair 1)",
         "source": "github.com/Peace9911/sha_2_attack/blob/main/verify_result/sha256_39_SFS.txt",
