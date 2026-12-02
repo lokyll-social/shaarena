@@ -1,6 +1,6 @@
 {
- "generated_ts": 1796199723.9351106,
- "checked_ts": 1796199723.1473393,
+ "generated_ts": 1796200324.0635912,
+ "checked_ts": 1796200323.2646422,
  "fleet_status": "live",
  "job": "The 32-step hunt \u2014 extend the practical SHA-256 collision from 31 to 32 steps (desk-001 / desk-004)",
  "fleet": [
@@ -8,22 +8,22 @@
    "instance": "Layer A \u2014 control",
    "task": "Modular-difference trail (Table 6): force the step-31 word difference to zero",
    "status": "running",
-   "etime": "01:42:03",
-   "elapsed_s": 6042,
-   "conflicts": 1188646,
-   "decisions": 2495350,
-   "restarts": 132942,
+   "etime": "01:52:03",
+   "elapsed_s": 6644,
+   "conflicts": 1025161,
+   "decisions": 1977239,
+   "restarts": 107583,
    "result": null
   },
   {
    "instance": "Layer B",
    "task": "Signed-pattern trail (Table 6): same target, pattern-constrained differences",
    "status": "running",
-   "etime": "01:42:03",
-   "elapsed_s": 6057,
-   "conflicts": 379079,
-   "decisions": 901699,
-   "restarts": 61659,
+   "etime": "01:52:03",
+   "elapsed_s": 6658,
+   "conflicts": 358024,
+   "decisions": 819121,
+   "restarts": 43279,
    "result": null
   },
   {
