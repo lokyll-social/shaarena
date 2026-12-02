@@ -1,6 +1,6 @@
 {
- "generated_ts": 1796244724.415557,
- "checked_ts": 1796244723.372379,
+ "generated_ts": 1796245323.1928144,
+ "checked_ts": 1796245322.1397285,
  "fleet_status": "live",
  "job": "The 32-step hunt \u2014 land the arena's first practical 32-step SHA-256 collision (desk-001 / desk-004); the world practical record stands at 35 steps (CRYPTO 2026)",
  "fleet": [
@@ -8,22 +8,22 @@
    "instance": "Layer A \u2014 control",
    "task": "Modular-difference trail (Table 6): force the step-31 word difference to zero",
    "status": "running",
-   "etime": "04:46:55",
-   "elapsed_s": 17696,
-   "conflicts": 627407,
-   "decisions": 1201111,
-   "restarts": 58976,
+   "etime": "04:56:54",
+   "elapsed_s": 18310,
+   "conflicts": 647958,
+   "decisions": 1354451,
+   "restarts": 66876,
    "result": null
   },
   {
    "instance": "Layer B",
    "task": "Signed-pattern trail (Table 6): same target, pattern-constrained differences",
    "status": "running",
-   "etime": "04:46:55",
-   "elapsed_s": 17777,
-   "conflicts": 286906,
-   "decisions": 765097,
-   "restarts": 46164,
+   "etime": "04:56:54",
+   "elapsed_s": 18379,
+   "conflicts": 384856,
+   "decisions": 829532,
+   "restarts": 51542,
    "result": null
   },
   {
