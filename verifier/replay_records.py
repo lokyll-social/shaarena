@@ -123,6 +123,31 @@ PUBLISHED_RECORDS = [
         },
     },
     {
+        "id": "li2026-36-std-hash",
+        "name": "Li et al. (ePrint preprint, Table 2) — 36-step standard-IV hash collision",
+        "source": "https://eprint.iacr.org/2026/1120",
+        # Table 2 prints the state after two blocks. This digest includes FIPS padding.
+        "expected_output_hex": "8d9e66ce99054955116d31541b6516677cdde6349d01d45c2067dc49561f8e39",
+        "submission": {
+            "type": "collision",
+            "mode": "hash",
+            "iv_mode": "standard",
+            "steps": 36,
+            "msg1_hex": (
+                "d7c6ac053be3567b33c02b263a6dfd82ed46810e8dacae353e00458426d29992"
+                "39cff6590acc22238e77b3b0cc7f4bba9ff3abea17606f86ce693676c3bc18aa"
+                "09abc4250e8b812185808046fadb1bca394268e3b9dfbd34ae15684574169a81"
+                "1ea03337a3210f1679b8201791059d1097294bab65ceec9c89c67ae2ac5eb7f9"
+            ),
+            "msg2_hex": (
+                "d7c6ac053be3567b33c02b263a6dfd82ed46810e8dacae353e00458426d29992"
+                "39cff6590acc22238e77b3b0cc7f4bba9ff3abea17606f86ce693676c3bc18aa"
+                "09abc4250e8b812185808046fadb1bca394268e399dfbd34aa55604554169a81"
+                "1fa123bda329031679b8201791059d1097294bab618ee49ca9c67ae2ac5eb7f9"
+            ),
+        },
+    },
+    {
         "id": "crypto2026-35-std-hash",
         "name": "Li, Liu, Wang & Shi (CRYPTO 2026, Table 3) — 35-step standard-IV hash collision",
         "source": "https://eprint.iacr.org/2026/1080",
