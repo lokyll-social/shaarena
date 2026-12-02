@@ -1,0 +1,74 @@
+{
+ "generated_ts": 1796186448.00362,
+ "checked_ts": 1796186447.203454,
+ "fleet_status": "live",
+ "job": "The 32-step hunt \u2014 extend the practical SHA-256 collision from 31 to 32 steps (desk-001 / desk-004)",
+ "fleet": [
+  {
+   "instance": "Layer A \u2014 control",
+   "task": "Modular-difference trail (Table 6): force the step-31 word difference to zero",
+   "status": "running",
+   "etime": "05:41",
+   "elapsed_s": 301,
+   "conflicts": 621270,
+   "decisions": 1180112,
+   "restarts": 55762,
+   "result": null
+  },
+  {
+   "instance": "Layer B",
+   "task": "Signed-pattern trail (Table 6): same target, pattern-constrained differences",
+   "status": "running",
+   "etime": "05:41",
+   "elapsed_s": 302,
+   "conflicts": 270710,
+   "decisions": 734326,
+   "restarts": 38047,
+   "result": null
+  },
+  {
+   "instance": "Layer A \u00b7 seed 101",
+   "task": "Layer A trail, parallel search order (seed 101)",
+   "status": "running",
+   "etime": "05:40",
+   "elapsed_s": 302,
+   "conflicts": 455641,
+   "decisions": 1020306,
+   "restarts": 49201,
+   "result": null
+  },
+  {
+   "instance": "Layer A \u00b7 seed 202",
+   "task": "Layer A trail, parallel search order (seed 202)",
+   "status": "running",
+   "etime": "05:40",
+   "elapsed_s": 301,
+   "conflicts": 683452,
+   "decisions": 1319781,
+   "restarts": 75974,
+   "result": null
+  },
+  {
+   "instance": "Layer C \u00b7 ignition 0-8",
+   "task": "Direct instance search: published ignition steps 0-8, everything after free",
+   "status": "running",
+   "etime": "05:40",
+   "elapsed_s": 305,
+   "conflicts": 135003,
+   "decisions": 733507,
+   "restarts": 11780,
+   "result": null
+  },
+  {
+   "instance": "Layer C \u00b7 ignition 0-11",
+   "task": "Direct instance search: published ignition steps 0-11, everything after free",
+   "status": "running",
+   "etime": "05:40",
+   "elapsed_s": 314,
+   "conflicts": 135001,
+   "decisions": 703528,
+   "restarts": 22607,
+   "result": null
+  }
+ ]
+}
