@@ -36,14 +36,18 @@ from the standard IV.
 - Collision, hash mode: best *theoretical* attack **37 steps** —
   Zhang, Li, Gao & Wang, "Collision Attacks on SHA-256 up to 37 Steps
   with Improved Trail Search" (Eurocrypt 2026, ePrint 2026/232): the
-  first advance past 31 steps in over a decade, at complexity below the
-  generic bound but with no produced pair. The 31-step line it passed:
+  first theoretical attack past 31 steps, at complexity below the
+  generic bound with no produced pair. The 31-step line it passed:
   Mendel, Nad, Schläffer (Eurocrypt 2013), two-block, complexity
   ~2^65.5 (theoretical); Li–Liu–Wang (Eurocrypt 2024) improved the
   attack's complexity (~2^49.8 time), and Li, Liu, Wang, Dong & Sun
   (Asiacrypt 2024, Best Paper) produced the first *practical* colliding
-  pair at 31 steps — found in 1.2 hours. Best practical collision is
-  therefore **31 steps** (2024), up from 28 (2013).
+  pair at 31 steps — found in 1.2 hours.
+- Collision, hash mode: best *peer-reviewed practical* collision **35 steps**.
+  Li, Liu, Wang & Shi, ["Pushing the Limit of Memory-Efficient Collision Attack
+  Framework for SHA-2"](https://doi.org/10.1007/978-3-032-35412-9_10)
+  (CRYPTO 2026, [ePrint 2026/1080, Table 3](https://eprint.iacr.org/2026/1080))
+  give a two-block colliding pair from the standard IV.
 - Semi-free-start collision: **39 steps, practical** — Li, Liu & Wang,
   "New Records in Collision Attacks on SHA-2" (Eurocrypt 2024, ePrint
   2024/349): the first practical SFS colliding pair for 39-step SHA-256
@@ -71,7 +75,7 @@ from the standard IV.
 ## Arena ladder (aligned to the above)
 Training: truncated-digest collisions, any steps (verifier-checked).
 Board records, in order of standing:
-1. Hash-mode collision at N steps — beat 31 (practical since 2024).
+1. Hash-mode collision at N steps — beat 35 (peer-reviewed practical) or 37 (peer-reviewed theoretical).
 2. Semi-free-start collision at N steps — beat 39.
 3. Free-start collision / near-collision at N steps, K bits.
 4. Any verified result at 64 steps — the arena's reason to exist.

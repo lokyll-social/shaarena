@@ -25,7 +25,12 @@ class TestReplayRecords(unittest.TestCase):
         data = json.loads(proc_json.stdout)
         self.assertEqual(data["failures"], 0)
         self.assertGreaterEqual(len(data["board_submissions"]), 2)
-        self.assertEqual(len(data["published_records"]), 6)
+        self.assertEqual(len(data["published_records"]), 7)
+        record = next(r for r in data["published_records"] if r["id"] == "crypto2026-35-std-hash")
+        self.assertTrue(record["passed"])
+        expected = "8b32c7f0ffa0e0f8a218eecb9470f7e0b0da05ccd061b20b37107cb618c51c5d"
+        for verdict in record["verifiers"].values():
+            self.assertIn(expected, verdict["stdout"])
 
         proc_txt = subprocess.run(
             [sys.executable, str(REPLAY_PY)],

@@ -99,6 +99,31 @@ def bit_diff(d1: bytes, d2: bytes) -> int:
 
 PUBLISHED_RECORDS = [
     {
+        "id": "crypto2026-35-std-hash",
+        "name": "Li, Liu, Wang & Shi (CRYPTO 2026, Table 3) — 35-step standard-IV hash collision",
+        "source": "https://eprint.iacr.org/2026/1080",
+        # Table 3 prints the state after two blocks. This digest includes FIPS padding.
+        "expected_output_hex": "8b32c7f0ffa0e0f8a218eecb9470f7e0b0da05ccd061b20b37107cb618c51c5d",
+        "submission": {
+            "type": "collision",
+            "mode": "hash",
+            "iv_mode": "standard",
+            "steps": 35,
+            "msg1_hex": (
+                "a8850273c0f4a5045d3ad7b56e5f5026535cc256e92ef7a5436f70df7d7e236a"
+                "cadc14e8d59ac1916874f1ba6b83960df6dfe9de6a013df2f856b739237894e8"
+                "c0008214ae65f3bfe93c006a5f195aa9a4d6cd0f21811cecea897317db9ec665"
+                "6ec172185100da8a0912e57ba96b205445f2222c4d12f88ad2701ecc140976d1"
+            ),
+            "msg2_hex": (
+                "a8850273c0f4a5045d3ad7b56e5f5026535cc256e92ef7a5436f70df7d7e236a"
+                "cadc14e8d59ac1916874f1ba6b83960df6dfe9de6a013df2f856b739237894e8"
+                "c0008214ae65f3bfe93c006a5f195aa984d6cd0f25c114ecca897317da9fd6ef"
+                "6ec97e185100da8a0912e57ba96b205441b22a2c6d12f88ad2701ecc140976d1"
+            ),
+        },
+    },
+    {
         "id": "asiacrypt2024-31-std-hash",
         "name": "Li, Liu, Wang, Dong & Sun (ASIACRYPT 2024) — 31-step standard-IV hash collision",
         "source": "github.com/Peace9911/sha_2_attack/blob/main/verify_result/sha256_31_Collision.txt",
@@ -258,6 +283,8 @@ def check_independent(sub: dict, expected_output_hex: str | None = None) -> tupl
         assert m1 != m2, "identical messages"
         d1 = ref_hash(m1, steps)
         d2 = ref_hash(m2, steps)
+        if expected_output_hex is not None:
+            assert d1.hex() == expected_output_hex, f"expected {expected_output_hex}, got {d1.hex()}"
         ok = prefix_eq(d1, d2, trunc) if typ == "collision" else (bit_diff(d1, d2) <= limit)
         extra = ""
         if typ == "collision" and len(m1) == 128 and len(m2) == 128 and trunc is None:
