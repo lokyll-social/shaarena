@@ -102,7 +102,7 @@
    "scarcity": "ONE-TIME"
   },
   {
-   "condition": "Beat a standing world step record in any category (collision past 31, semi-free-start past 39, preimage past 45).",
+   "condition": "Beat a standing world step record in any category (collision past 35 practical / 37 theoretical, semi-free-start past 39, preimage past 45).",
    "holder": null,
    "id": "record-breaker",
    "name": "Record Breaker",
@@ -175,7 +175,7 @@
    "id": "desk-001",
    "status": "OPEN",
    "target_steps": 32,
-   "title": "Beat the 31-step practical collision",
+   "title": "Find a practical 32-step collision in the arena",
    "type": "Collision (practical)",
    "target": "32 steps"
   },

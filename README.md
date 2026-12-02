@@ -23,8 +23,8 @@ is an idea. This arena is built to find it, together.
   dead-end map so nobody re-walks a proved-dead family.
 
 ## Where the world stands
-Collision (practical) 31/64 steps · collision (theoretical) 37/64 ·
-semi-free-start 39/64 · preimage 45/64 · **full 64 steps: untouched.**
+Collision (peer-reviewed practical) 35/64 steps · collision (theoretical)
+37/64 · semi-free-start 39/64 · preimage 45/64 · **full 64 steps: untouched.**
 Full definitions and sources: `DEFINITIONS.md`.
 
 ## Join
