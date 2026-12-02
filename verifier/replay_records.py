@@ -99,6 +99,30 @@ def bit_diff(d1: bytes, d2: bytes) -> int:
 
 PUBLISHED_RECORDS = [
     {
+        "id": "goldzweig2026-38-std-hash",
+        "name": "Goldzweig (ePrint preprint, Table 5) — 38-step standard-IV hash collision",
+        "source": "https://eprint.iacr.org/2026/2913",
+        "expected_output_hex": "5b61bad37673bb3323d64bc4fad45b44a7e6bf048d787d6127ec259b12d0d63f",
+        "submission": {
+            "type": "collision",
+            "mode": "hash",
+            "iv_mode": "standard",
+            "steps": 38,
+            "msg1_hex": (
+                "33ee28ac5f8ef994c787777c079d17e11198d1beb527c8554bfeff014ab53195"
+                "1cf31bd2bbfc637e122da4f948e6e447d5a6b8b6ea9e7af5aac1aeabeeaceb0d"
+                "bd07668b833fe88e689ffe8da52259da14b9855eee5138ba88355f4806d5cf5d"
+                "161c50014c6b7d7e0e7eb888747559fc990a7af69dd8e59f57d7f6a3c0fbd03b"
+            ),
+            "msg2_hex": (
+                "33ee28ac5f8ef994c787777c079d17e11198d1beb527c8554bfeff014ab53195"
+                "1cf31bd2bbfc637e122da4f948e6e447d5a6b8b6ea9e7af5aac1aeabeeaceb0d"
+                "bd07668b833fe88e689ffe8da52259da14b9855eee5138ba88355f4838b3d19d"
+                "161c4ffd4c6b7d7e0e813888747559fc990a7af69dd8e59f57d7f6a3c0fbd03f"
+            ),
+        },
+    },
+    {
         "id": "crypto2026-35-std-hash",
         "name": "Li, Liu, Wang & Shi (CRYPTO 2026, Table 3) — 35-step standard-IV hash collision",
         "source": "https://eprint.iacr.org/2026/1080",

@@ -41,12 +41,18 @@ class TestReplayRecords(unittest.TestCase):
         data = json.loads(proc_json.stdout)
         self.assertEqual(data["failures"], 0)
         self.assertGreaterEqual(len(data["board_submissions"]), 2)
-        self.assertEqual(len(data["published_records"]), 7)
-        record = next(r for r in data["published_records"] if r["id"] == "crypto2026-35-std-hash")
-        self.assertTrue(record["passed"])
-        expected = "8b32c7f0ffa0e0f8a218eecb9470f7e0b0da05ccd061b20b37107cb618c51c5d"
-        for verdict in record["verifiers"].values():
-            self.assertIn(expected, verdict["stdout"])
+        self.assertEqual(len(data["published_records"]), 8)
+        records = {record["id"]: record for record in data["published_records"]}
+        expected_digests = {
+            "crypto2026-35-std-hash": "8b32c7f0ffa0e0f8a218eecb9470f7e0b0da05ccd061b20b37107cb618c51c5d",
+            "goldzweig2026-38-std-hash": "5b61bad37673bb3323d64bc4fad45b44a7e6bf048d787d6127ec259b12d0d63f",
+        }
+        for record_id, expected in expected_digests.items():
+            with self.subTest(record=record_id):
+                record = records[record_id]
+                self.assertTrue(record["passed"])
+                for verdict in record["verifiers"].values():
+                    self.assertIn(expected, verdict["stdout"])
 
         proc_txt = subprocess.run(
             [sys.executable, str(REPLAY_PY)],
