@@ -33,6 +33,6 @@ jobs:
       - name: Build Go verifier
         run: cd verifier-go && go build -o verify-go .
       - name: Full test suite (Python + Go cross-tests)
-        run: python3 verifier/test_verify.py
+        run: python3 -m unittest discover -s verifier -v
       - name: Adversarial probes
         run: python3 gate/adversarial_probes.py
