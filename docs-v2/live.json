@@ -1,7 +1,7 @@
 {
  "generated_ts": 1796254922.4931004,
- "checked_ts": 1796254921.7186291,
- "fleet_status": "live",
+ "checked_ts": 1796255522.1531346,
+ "fleet_status": "stale",
  "job": "The 32-step hunt \u2014 land the arena's first practical 32-step SHA-256 collision (desk-001 / desk-004); the world practical record stands at 35 steps (CRYPTO 2026)",
  "fleet": [
   {
