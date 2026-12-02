@@ -1,7 +1,7 @@
 {
  "generated_ts": 1796188325.8977551,
- "checked_ts": 1796188325.1165087,
- "fleet_status": "live",
+ "checked_ts": 1796188921.6094887,
+ "fleet_status": "stale",
  "job": "The 32-step hunt \u2014 extend the practical SHA-256 collision from 31 to 32 steps (desk-001 / desk-004)",
  "fleet": [
   {
