@@ -80,7 +80,7 @@
    "file": "rpinho-31-step-collision.json",
    "iv_mode": "standard",
    "mode": "hash",
-   "note": "SAT-reproduced 31-step collision — a NEW pair (the published Asiacrypt 2024 pair was blocked from the search). Full 256-bit digest ee246b54…, verified by both verifiers. A reproduction at the standing record, not a new record.",
+   "note": "SAT-reproduced 31-step collision — a NEW pair (the published Asiacrypt 2024 pair was blocked from the search). Full 256-bit digest ee246b54…, verified by both verifiers. Independent reproduction of the former 31-step practical record.",
    "steps": 31
   },
   {
