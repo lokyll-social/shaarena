@@ -246,7 +246,7 @@
   {
    "date": "2026-12-01",
    "title": "Records corrected: theoretical collision 37 steps, preimage 45",
-   "text": "The standing theoretical collision record is 37 steps (Zhang, Li, Gao & Wang, Eurocrypt 2026) — the first advance past 31 in over a decade — and the preimage record is 45 steps (Khovratovich, Rechberger & Savelieva, FSE 2012). Free-start baselines are now listed (43/52 steps theoretical, FSE 2012; 40 steps practical on truncated SHA-224, Eurocrypt 2024). The practical collision record is unchanged: 31 steps, so a concrete colliding pair at 32 remains a world first."
+   "text": "This update listed the theoretical collision record at 37 steps (Zhang, Li, Gao & Wang, Eurocrypt 2026) — the first advance past 31 in over a decade — and the preimage record at 45 steps (Khovratovich, Rechberger & Savelieva, FSE 2012). This update also listed free-start baselines (43/52 steps theoretical, FSE 2012; 40 steps practical on truncated SHA-224, Eurocrypt 2024). This update left the board's practical collision record at 31 steps. The December 2 correction raised it to 35, so a 32-step pair is now an arena milestone."
   },
   {
    "date": "2026-11-30",
