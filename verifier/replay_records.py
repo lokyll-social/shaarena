@@ -290,6 +290,68 @@ PUBLISHED_RECORDS = [
         },
     },
     {
+        "id": "eurocrypt2013-28-std-hash",
+        "name": "Mendel, Nad & Schläffer (EUROCRYPT 2013, Table 6) — 28-step standard-IV hash collision",
+        "source": "https://eprint.iacr.org/2015/350",
+        "expected_output_hex": "fb8a9468ed7f09c8f0a5e6341142b293b6512044bd9acb5d148283ece7d90068",
+        "submission": {
+            "type": "collision",
+            "mode": "hash",
+            "iv_mode": "standard",
+            "steps": 28,
+            "msg1_hex": (
+                "14c48440b3c3277fad69812dc3d4dffa7eae690b7f9fe027832aece89a489458"
+                "1607a45cdb81bdc88786e031d8f2280172b6be5e45a2652ff3fbb17a2ce70f52"
+            ),
+            "msg2_hex": (
+                "14c48440b3c3277fad69812dc3d4dffa7eae690b7f9fe027832aece89a489458"
+                "e6b2f4fcd759b9308786e031d8f2280172b6be5e47e26dbff3fbb17a2ce70f52"
+            ),
+        },
+    },
+    {
+        "id": "eurocrypt2013-31-sfs",
+        "name": "Mendel, Nad & Schläffer (EUROCRYPT 2013, Table 7) — 31-step semi-free-start collision",
+        "source": "https://eprint.iacr.org/2015/350",
+        "expected_output_hex": "6ff5a9a79d01415812938ebbdbf8dc7629fb2c4cb48b053e1c4377a9e21554c1",
+        "submission": {
+            "type": "collision",
+            "mode": "compression",
+            "iv_mode": "semi_free_start",
+            "steps": 31,
+            "iv_hex": "532f13f56a28c3c0e301fab50000000000000000000000000000000000000000",
+            "block1_hex": (
+                "d55c884ffaf18f34b772b323af46235b3d8bd87bdd3e82712661848802d189d0"
+                "1883a4af4f99167b271b11c781b8363db27e389d2155a5338b8113484a8da291"
+            ),
+            "block2_hex": (
+                "d55c884ffaf18f34b772b323af46235b3d8bd87b523f9273eeb902ae36ff3d98"
+                "108477b04f989677271b11c781b8363db27e389d2155a5338b8113484a8da291"
+            ),
+        },
+    },
+    {
+        "id": "eurocrypt2013-38-sfs",
+        "name": "Mendel, Nad & Schläffer (EUROCRYPT 2013, Table 8) — 38-step semi-free-start collision",
+        "source": "https://eprint.iacr.org/2015/350",
+        "expected_output_hex": "9312c19ed18b19ebd9c3c91f36c4e5894ab410cb692af67472cfd4278e5a0d0a",
+        "submission": {
+            "type": "collision",
+            "mode": "compression",
+            "iv_mode": "semi_free_start",
+            "steps": 38,
+            "iv_hex": "ba75b4acc3c9fd45fce04f3a6d620fdb42559d01b0a0cd10729ca9bcb284a572",
+            "block1_hex": (
+                "4f5267f88f8ec13b22371c6156836f2b459501d18078899e98947e614015ef31"
+                "06e98ffc4babda4a278094473bf9f3be7b3b74e1065f711d6c6ead5ea1781d54"
+            ),
+            "block2_hex": (
+                "4f5267f88f8ec13b22371c6156836f2b459501d18078899e98947e617e73f1f1"
+                "06e990004babda4a277f14473bf9f3be7b3b74e1065f711d6c6ead5ea1781d50"
+            ),
+        },
+    },
+    {
         "id": "eurocrypt2013-28-sfs",
         "name": "Mendel, Nad & Schlaeffer (EUROCRYPT 2013) / Waterloo SAT — 28-step compression collision",
         "source": "github.com/nahiyan/cryptanalysis/blob/master/semi-free-start/sha256.py",
