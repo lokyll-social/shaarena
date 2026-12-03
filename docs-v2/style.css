@@ -194,6 +194,7 @@ section.tight{padding-top:44px}
 .chip-cohort{color:var(--accent);border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.07)}
 .chip-cohort::before{display:none}
 .chip-unclaimed{color:var(--grey);border-color:rgba(139,154,166,.45);background:rgba(139,154,166,.08)}
+.chip-standing{color:var(--grey);border-color:rgba(139,154,166,.45);background:rgba(139,154,166,.08)}
 
 /* ---------- desk ---------- */
 .desk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
