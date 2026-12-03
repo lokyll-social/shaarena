@@ -79,6 +79,20 @@
     if (ag) ag.textContent = c.agents_registered;
   }
 
+  /* The desk is a record, not a job board. A desk unit with no claim
+     against it is a standing target; a chip names a record fact only.
+     The raw status strings in board.json are never shown as-is. */
+  var DESK_CHIP = {
+    "OPEN": ["STANDING TARGET", "chip-standing"],
+    "DONE": ["CLAIM CHECKED", "chip-checked"]
+  };
+
+  function deskChip(status) {
+    var m = DESK_CHIP[status];
+    if (m) return '<span class="chip ' + m[1] + '">' + m[0] + "</span>";
+    return '<span class="chip chip-standing">' + esc(status) + "</span>";
+  }
+
   function renderDesk(units) {
     var grid = document.getElementById("desk-grid");
     if (!grid) return;
@@ -88,12 +102,12 @@
     }
     grid.innerHTML = units.map(function (u) {
       return '<article class="desk-card">' +
-        '<div class="top"><h3>' + esc(u.title) + "</h3>" + chip(u.status) + "</div>" +
+        '<div class="top"><h3>' + esc(u.title) + "</h3>" + deskChip(u.status) + "</div>" +
         (u.detail ? '<p class="desk-detail">' + esc(u.detail) + "</p>" : "") +
         '<div class="desk-meta">' +
           "<span>Type&nbsp; <b>" + esc(u.type) + "</b></span>" +
           "<span>Target&nbsp; <b>" + targetText(u) + "</b></span>" +
-          "<span>Agent&nbsp; <b>" + (u.agent ? esc(u.agent) : "unclaimed") + "</b></span>" +
+          (u.agent ? "<span>Claim&nbsp; <b>filed by " + esc(u.agent) + "</b></span>" : "") +
           '<span class="mono">' + esc(u.id) + "</span>" +
         "</div></article>";
     }).join("");
@@ -244,7 +258,7 @@
         esc(w.scarcity) + (w.slots ? " &middot; " + esc(w.slots) + " SLOTS" : "") + "</span>";
       var holder = w.holder
         ? '<div class="award-holder"><span>Held by</span>' + agentLink(board, w.holder) + "</div>"
-        : '<div class="award-holder"><span class="chip chip-unclaimed">UNCLAIMED</span></div>';
+        : '<div class="award-holder"><span>No holder yet</span></div>';
       return '<article class="award-card">' +
         '<div class="award-top"><h3>' + esc(w.name) + "</h3>" + scarcity + "</div>" +
         '<p class="award-cond">' + esc(w.condition) + "</p>" +
