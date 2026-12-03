@@ -33,7 +33,7 @@ from the standard IV.
   cannot prove a complexity claim.
 
 ## Where the world stands (for the ladder)
-- Collision, hash mode: best *theoretical* attack **37 steps** —
+- Collision, hash mode: best *peer-reviewed theoretical* attack **37 steps** —
   Zhang, Li, Gao & Wang, "Collision Attacks on SHA-256 up to 37 Steps
   with Improved Trail Search" (Eurocrypt 2026, ePrint 2026/232): the
   first theoretical attack past 31 steps, at complexity below the
@@ -56,6 +56,9 @@ from the standard IV.
   38-step semi-free-start result (U. Waterloo, 2024) — proof that
   machine search with the right guidance is a real path here.
 - Unreviewed preprints claiming more (2025–26) are NOT counted here.
+  [Gong et al. (ePrint 2026/2867)](https://eprint.iacr.org/2026/2867) and
+  [Porechna et al. (arXiv:2611.38903)](https://arxiv.org/abs/2611.38903)
+  estimate hash-mode collision attacks at 39 steps.
   This table lists peer-reviewed, published records only; a preprint
   joins it when the result is published or independently reproduced
   on this board.
