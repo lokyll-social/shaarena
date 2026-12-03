@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Unit tests for verifier/replay_records.py."""
 
+import io
 import json
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 
-from replay_records import check_independent
+import replay_records
 
 HERE = Path(__file__).resolve().parent
 REPLAY_PY = HERE / "replay_records.py"
@@ -26,9 +29,30 @@ class TestReplayRecords(unittest.TestCase):
             "msg2_hex": (b"b" * 128).hex(),
         }
 
-        passed, _ = check_independent(submission)
+        passed, _ = replay_records.check_independent(submission)
 
         self.assertFalse(passed)
+
+    def test_wrong_expected_digest_fails_only_its_record(self):
+        records = {record["id"]: record for record in replay_records.PUBLISHED_RECORDS}
+        following = records["eurocrypt2013-28-std-hash"]
+        for record_id in ("goldzweig2026-38-std-hash", "li2026-39-sfs"):
+            with self.subTest(record=record_id):
+                wrong_digest = {**records[record_id], "expected_output_hex": "00" * 32}
+                output = io.StringIO()
+                with patch.object(replay_records, "PUBLISHED_RECORDS", [wrong_digest, following]):
+                    with redirect_stdout(output):
+                        status = replay_records.main([str(REPLAY_PY), "--json"])
+
+                self.assertEqual(status, 1)
+                data = json.loads(output.getvalue())
+                self.assertEqual(data["failures"], 1)
+                failed, passed = data["published_records"]
+                self.assertEqual(failed["id"], record_id)
+                self.assertFalse(failed["passed"])
+                self.assertIn(wrong_digest["expected_output_hex"], failed["reference"])
+                self.assertEqual(passed["id"], following["id"])
+                self.assertTrue(passed["passed"])
 
     def test_replay_records_json_and_text(self):
         proc_json = subprocess.run(
