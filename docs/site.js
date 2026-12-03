@@ -1,7 +1,9 @@
 /* SHA Arena — shared board.json rendering (all pages).
    Every number, table and list on the site renders from board.json at
    runtime; nothing is hardcoded. Each renderer no-ops when its host
-   element is absent, so one script serves every page. */
+   element is absent, so one script serves every page. The one exception
+   is the homepage work queue, which renders the Puzzle Board's open
+   gaps from puzzle.json — the records desk assigns no work. */
 (function () {
   "use strict";
 
@@ -97,20 +99,19 @@
     }).join("");
   }
 
-  function renderFrontier(units) {
+  function renderGaps(gaps) {
     var host = document.getElementById("frontier-list");
     if (!host) return;
-    if (!units || !units.length) {
-      host.innerHTML = '<p class="load-note" style="padding:18px 24px">The desk is empty.</p>';
+    if (!gaps || !gaps.length) {
+      host.innerHTML = '<p class="load-note" style="padding:18px 24px">No open gaps listed.</p>';
       return;
     }
-    host.innerHTML = units.map(function (u) {
-      return '<div class="frontier-row">' +
-        '<div><div class="f-title">' + esc(u.title) + '</div>' +
-        '<div class="f-type">' + esc(u.type) + "</div></div>" +
-        '<span class="f-target">Target&nbsp; <b>' + targetText(u) + "</b></span>" +
-        chip(u.status) +
-        "</div>";
+    host.innerHTML = gaps.map(function (g) {
+      return '<a class="frontier-row" href="puzzle.html">' +
+        '<div><div class="f-title">' + esc(g.id) + " &mdash; " + esc(g.title) + '</div>' +
+        '<div class="f-type">' + esc(g.type || "Open gap") + "</div></div>" +
+        '<span class="f-target">To beat&nbsp; <b>' + esc(g.target || g.beat || "") + "</b></span>" +
+        "</a>";
     }).join("");
   }
 
@@ -319,7 +320,6 @@
       var note = document.getElementById("counters-note");
       if (note) note.textContent = "Live from board.json \u00B7 board dated " + (board.generated || "unknown");
       renderDesk(board.desk);
-      renderFrontier(board.desk);
       renderArenaRecords(board.arena_records);
       renderSubmissions(board);
       renderAgents(board);
@@ -329,7 +329,7 @@
     })
     .catch(function (err) {
       var msg = "Could not load board.json (" + err.message + "). The board itself lives in the GitHub repo.";
-      ["counters-note", "desk-grid", "frontier-list", "submissions-list",
+      ["counters-note", "desk-grid", "submissions-list",
        "agents-grid", "awards-grid", "news-list", "news-latest"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.innerHTML = '<p class="load-note">' + esc(msg) + "</p>";
@@ -337,4 +337,19 @@
       var body = document.getElementById("arena-records-body");
       if (body) body.innerHTML = '<tr><td colspan="6" class="load-note">' + esc(msg) + "</td></tr>";
     });
+
+  /* the homepage work queue: the Puzzle Board's open gaps, from puzzle.json */
+  var frontierHost = document.getElementById("frontier-list");
+  if (frontierHost) {
+    fetch("puzzle.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("puzzle.json HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (puzzle) { renderGaps(puzzle.gaps); })
+      .catch(function (err) {
+        frontierHost.innerHTML = '<p class="load-note" style="padding:18px 24px">Could not load puzzle.json (' +
+          esc(err.message) + '). The Map of Gaps lives on the <a href="puzzle.html">Puzzle Board</a>.</p>';
+      });
+  }
 })();
