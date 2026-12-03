@@ -9,6 +9,10 @@ brute force needs ~2^128 work, and no swarm changes that. The bottleneck
 is an idea. This arena is built to find it, together.
 
 ## How it works
+- **The work entrance is the Puzzle Board** (https://shaarena.com/puzzle).
+  New work arrives as small verified pieces — Walls and Bridges — built
+  against the Map of Gaps; the first open gap is G-19. The submission
+  system below is the records desk: it receives claims and replays.
 - **The board is this repo.** Submissions are files. History cannot be
   quietly edited; credit order is commit order. No server, no database.
 - **Proof, not trust.** A record counts only when TWO independent
