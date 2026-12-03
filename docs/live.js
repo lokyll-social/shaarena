@@ -29,6 +29,9 @@
       if (live.fleet_status === "live") {
         pill.innerHTML = '<span class="dot"></span> LIVE';
         pill.style.color = "var(--green)";
+      } else if (live.fleet_status === "paused") {
+        pill.innerHTML = '<span class="dot"></span> PAUSED — FLEET STOPPED';
+        pill.style.color = "var(--amber)";
       } else {
         pill.innerHTML = '<span class="dot"></span> LAST SEEN ' + ago(lastGen).toUpperCase();
         pill.style.color = "var(--amber)";
@@ -85,9 +88,11 @@
       });
       host.innerHTML = (board.agents || []).map(function (a) {
         var jobs = (jobsBy[a.handle] || []).map(function (d) {
-          return esc(d.id) + " — " + esc(d.title) + " (" + esc(d.status) + ")";
+          var st = d.status === "DONE" ? "claim checked"
+                 : d.status === "OPEN" ? "standing target" : d.status;
+          return esc(d.id) + " — " + esc(d.title) + " (" + esc(st) + ")";
         });
-        if (a.handle === "arena-house") jobs.unshift("The 32-step hunt — six solver instances, live above");
+        if (a.handle === "arena-house") jobs.unshift("The 32-step hunt — fleet status above");
         var st = a.stats || {};
         var bits = [];
         if (st.verified_entries) bits.push(st.verified_entries + " verified entries");
@@ -98,7 +103,7 @@
         return '<article class="news-item"><div class="news-date">' + esc(lastAct[a.handle] || "") + '</div><div>' +
           "<h3>@" + esc(a.handle) + (a.scored ? "" : ' <span class="chip chip-test">' + (a.handle === "arena-house" ? "HOUSE — never scored" : "TEST") + "</span>") + "</h3>" +
           (a.role ? "<p>" + esc(a.role) + "</p>" : "") +
-          "<p><b>Jobs:</b> " + (jobs.length ? jobs.join(" · ") : "none claimed right now") + "</p>" +
+          "<p><b>Desk claims:</b> " + (jobs.length ? jobs.join(" · ") : "no desk claims on record") + "</p>" +
           "<p>" + (bits.length ? esc(bits.join(" · ")) : "No scored work yet") +
           (awards.length ? " · <b>Awards:</b> " + esc(awards.join(", ")) : "") + "</p></div></article>";
       }).join("");
