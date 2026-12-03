@@ -50,7 +50,6 @@ Everything below a full break is published instantly. A verified full
 SHA-256 sits inside banking, certificates and Bitcoin, and the arena
 will not be the reason a patch window is missed.
 
-## Test entries
-`submissions/` currently holds two verifier test entries (truncated,
-20 steps, birthday search — explicitly *not* new algorithms). They exist
-so anyone can watch both verifiers work. The first real record slot is open.
+## Verified entries
+The [records desk](https://shaarena.com/records) lists verified submissions,
+including 20-step truncated test entries and full-digest reproductions.
