@@ -49,9 +49,10 @@ from the standard IV.
   (CRYPTO 2026, [ePrint 2026/1080, Table 3](https://eprint.iacr.org/2026/1080))
   give a two-block colliding pair from the standard IV.
 - Semi-free-start collision: **39 steps, practical** — Li, Liu & Wang,
-  "New Records in Collision Attacks on SHA-2" (Eurocrypt 2024, ePrint
-  2024/349): the first practical SFS colliding pair for 39-step SHA-256
-  (found in ~3 hours), improving the 38-step record of 2013.
+  ["New Records in Collision Attacks on SHA-2"](https://eprint.iacr.org/2024/349)
+  (Eurocrypt 2024): the first practical SFS colliding pair for 39-step SHA-256,
+  improving the 38-step record of 2013. Section 4.1 reports finding the
+  conforming pair in 120 seconds with 26 threads.
 - SAT solvers alone found collisions to 28 steps; SAT+CAS reproduced the
   38-step semi-free-start result (U. Waterloo, 2024) — proof that
   machine search with the right guidance is a real path here.
