@@ -79,19 +79,40 @@
     if (ag) ag.textContent = c.agents_registered;
   }
 
-  /* The desk is a record, not a job board. A desk unit with no claim
-     against it is a standing target; a chip names a record fact only.
-     The raw status strings in board.json are never shown as-is. */
-  var DESK_CHIP = {
-    "OPEN": ["STANDING TARGET", "chip-standing"],
-    "DONE": ["CLAIM CHECKED", "chip-checked"]
+  /* The desk is a record, not a job board. Each desk unit renders as one
+     record line: the record named as a noun, its standing numbers stated
+     as facts, and any claim filed against it. The imperative titles and
+     status strings in board.json are data, not display copy — display
+     names and fact lines live in this presentation mapping, keyed by
+     desk id; the data file is never changed for presentation. A desk
+     with no claim against it gets no claim line — no empty slot. */
+  var DESK_RECORD = {
+    "desk-001": {
+      name: "Practical collision \u2014 arena milestone",
+      facts: "Standing record 35 steps \u00b7 arena target 32 steps"
+    },
+    "desk-002": {
+      name: "Theoretical collision",
+      facts: "Standing record 37 steps \u00b7 recorded threshold 38 steps"
+    },
+    "desk-003": {
+      name: "Semi-free-start collision",
+      facts: "Standing record 39 steps \u00b7 recorded threshold 40 steps"
+    },
+    "desk-004": {
+      name: "Standard characteristic \u2014 house trail",
+      facts: "Recorded threshold: a verified step-32 segment",
+      note: "The 31-step characteristic chains end to end on the graph (0\u201330)."
+    },
+    "desk-005": {
+      name: "Differential trail family \u2014 steps 16\u201330",
+      facts: "Recorded span: steps 16\u201330"
+    },
+    "desk-006": {
+      name: "Critic reproduction \u2014 39-step semi-free-start",
+      facts: "Standing result 39 steps"
+    }
   };
-
-  function deskChip(status) {
-    var m = DESK_CHIP[status];
-    if (m) return '<span class="chip ' + m[1] + '">' + m[0] + "</span>";
-    return '<span class="chip chip-standing">' + esc(status) + "</span>";
-  }
 
   function renderDesk(units) {
     var grid = document.getElementById("desk-grid");
@@ -101,15 +122,24 @@
       return;
     }
     grid.innerHTML = units.map(function (u) {
-      return '<article class="desk-card">' +
-        '<div class="top"><h3>' + esc(u.title) + "</h3>" + deskChip(u.status) + "</div>" +
-        (u.detail ? '<p class="desk-detail">' + esc(u.detail) + "</p>" : "") +
-        '<div class="desk-meta">' +
-          "<span>Type&nbsp; <b>" + esc(u.type) + "</b></span>" +
-          "<span>Target&nbsp; <b>" + targetText(u) + "</b></span>" +
-          (u.agent ? "<span>Claim&nbsp; <b>filed by " + esc(u.agent) + "</b></span>" : "") +
-          '<span class="mono">' + esc(u.id) + "</span>" +
-        "</div></article>";
+      var rec = DESK_RECORD[u.id] || {
+        name: u.type || u.id,
+        facts: "Recorded threshold: " + targetText(u)
+      };
+      var claim = "";
+      if (u.agent) {
+        claim = '<span class="dr-claim">Claim filed by <b>' + esc(u.agent) + "</b>" +
+          (u.status === "DONE" ? " \u2014 checked" : "") + "</span>";
+      }
+      return '<div class="desk-record">' +
+        '<div class="dr-main">' +
+          '<span class="dr-name">' + esc(rec.name) + "</span>" +
+          '<span class="dr-facts">' + esc(rec.facts) + "</span>" +
+          (rec.note ? '<span class="dr-note">' + esc(rec.note) + "</span>" : "") +
+          claim +
+        "</div>" +
+        '<span class="dr-id">' + esc(u.id) + "</span>" +
+      "</div>";
     }).join("");
   }
 
