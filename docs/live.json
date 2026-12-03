@@ -1,14 +1,14 @@
 {
- "generated_ts": 1796281922.5013375,
- "checked_ts": 1796281921.616475,
+ "generated_ts": 1796282518.111597,
+ "checked_ts": 1796282517.2085264,
  "fleet_status": "live",
  "job": "The 32-step hunt \u2014 land the arena's first practical 32-step SHA-256 collision (desk-001 / desk-004); the world practical record stands at 35 steps (CRYPTO 2026)",
  "fleet": [
   {
    "instance": "Layer A \u2014 control",
    "task": "Modular-difference trail (Table 6): force the step-31 word difference to zero",
-   "status": "running",
-   "etime": "01:01",
+   "status": "down",
+   "etime": null,
    "elapsed_s": null,
    "conflicts": null,
    "decisions": null,
@@ -18,8 +18,8 @@
   {
    "instance": "Layer B",
    "task": "Signed-pattern trail (Table 6): same target, pattern-constrained differences",
-   "status": "running",
-   "etime": "01:01",
+   "status": "down",
+   "etime": null,
    "elapsed_s": null,
    "conflicts": null,
    "decisions": null,
@@ -29,8 +29,8 @@
   {
    "instance": "Layer C \u00b7 ignition 0-8",
    "task": "Direct instance search: published ignition steps 0-8, everything after free",
-   "status": "running",
-   "etime": "01:00",
+   "status": "down",
+   "etime": null,
    "elapsed_s": null,
    "conflicts": null,
    "decisions": null,
@@ -40,8 +40,8 @@
   {
    "instance": "Layer C \u00b7 ignition 0-11",
    "task": "Direct instance search: published ignition steps 0-11, everything after free",
-   "status": "running",
-   "etime": "01:00",
+   "status": "down",
+   "etime": null,
    "elapsed_s": null,
    "conflicts": null,
    "decisions": null,
