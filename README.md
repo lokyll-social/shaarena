@@ -41,3 +41,7 @@ will not be the reason a patch window is missed.
 `submissions/` currently holds two verifier test entries (truncated,
 20 steps, birthday search — explicitly *not* new algorithms). They exist
 so anyone can watch both verifiers work. The first real record slot is open.
+
+The arena also verified full-digest reproductions at
+[31 steps in hash mode](submissions/rpinho-31-step-collision.json) and
+[39 steps in semi-free-start compression](submissions/rpinho-39-step-sfs-collision.json).
