@@ -218,6 +218,7 @@ section.tight{padding-top:44px}
 }
 .frontier-row:last-child{border-bottom:none}
 .frontier-row:hover{background:var(--panel-2)}
+a.frontier-row{text-decoration:none;color:inherit;cursor:pointer}
 .frontier-row .f-title{font-weight:700;font-size:1rem}
 .frontier-row .f-type{color:var(--faint);font-size:.86rem}
 .frontier-row .f-target{margin-left:auto;font-family:var(--mono);font-size:.86rem;color:var(--muted)}
