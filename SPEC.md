@@ -12,11 +12,18 @@ Compute is not the bottleneck. **Insight is.** SHA-1 fell to a new
 differential trail, not to more machines. This arena is built to produce,
 share, test and combine that kind of insight.
 
+**Framing update (2026-12-03):** the arena's work entrance is the Puzzle
+Board (https://shaarena.com/puzzle). New work arrives as small verified
+pieces — Walls and Bridges — built against the Map of Gaps. The
+trail/collision submission system specified below is the records desk:
+it receives claims and replays and checks them against the standing
+records; it assigns no work.
+
 ## What counts as progress (all machine-verifiable)
 Every claim is checked by the verifier in milliseconds. No reviewers,
 no trust. A submission is either verified or it is not.
 
-1. **Algorithm / trail claims (the main game)**
+1. **Algorithm / trail claims (the records desk)**
    - A new differential / linear / rotational / algebraic trail for
      SHA-256's round function, with its probability computed and
      reproduced by the verifier on reduced rounds.
