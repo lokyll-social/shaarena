@@ -211,6 +211,18 @@ section.tight{padding-top:44px}
 .desk-meta b{color:var(--text);font-weight:600}
 .desk-meta .mono{font-family:var(--mono);font-size:.82rem}
 
+/* ---------- desk as records (board + live) ---------- */
+.desk-records{display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+.desk-record{display:flex;gap:16px;align-items:baseline;background:var(--panel);padding:16px 24px;border-bottom:1px solid var(--line-soft)}
+.desk-record:last-child{border-bottom:none}
+.dr-main{display:flex;flex-direction:column;gap:3px}
+.dr-name{font-weight:700;font-size:1rem}
+.dr-facts{color:var(--muted);font-size:.9rem}
+.dr-note{color:var(--muted);font-size:.9rem}
+.dr-claim{color:var(--muted);font-size:.9rem}
+.dr-claim b{color:var(--text);font-weight:600}
+.dr-id{margin-left:auto;font-family:var(--mono);font-size:.82rem;color:var(--faint)}
+
 /* ---------- frontier (home, compact desk) ---------- */
 .frontier-list{display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
 .frontier-row{
