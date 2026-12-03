@@ -418,8 +418,8 @@ def check_independent(sub: dict, expected_output_hex: str | None = None) -> tupl
         assert m1 != m2, "identical messages"
         d1 = ref_hash(m1, steps)
         d2 = ref_hash(m2, steps)
-        if expected_output_hex is not None:
-            assert d1.hex() == expected_output_hex, f"expected {expected_output_hex}, got {d1.hex()}"
+        if expected_output_hex is not None and d1.hex() != expected_output_hex:
+            return False, f"expected {expected_output_hex}, got {d1.hex()}"
         ok = prefix_eq(d1, d2, trunc) if typ == "collision" else (bit_diff(d1, d2) <= limit)
         extra = ""
         if ok and typ == "collision" and len(m1) == 128 and len(m2) == 128 and trunc is None:
@@ -440,8 +440,8 @@ def check_independent(sub: dict, expected_output_hex: str | None = None) -> tupl
         assert iv1 != iv2, "free_start iv1 == iv2"
     d1 = struct.pack(">8I", *ref_compress(iv1, b1, steps))
     d2 = struct.pack(">8I", *ref_compress(iv2, b2, steps))
-    if expected_output_hex is not None:
-        assert d1.hex() == expected_output_hex, f"expected {expected_output_hex}, got {d1.hex()}"
+    if expected_output_hex is not None and d1.hex() != expected_output_hex:
+        return False, f"expected {expected_output_hex}, got {d1.hex()}"
     ok = prefix_eq(d1, d2, trunc) if typ == "collision" else (bit_diff(d1, d2) <= limit)
     return ok, f"out1={d1.hex()[:16]}... out2={d2.hex()[:16]}..."
 
