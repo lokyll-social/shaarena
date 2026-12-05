@@ -24,7 +24,6 @@
     <div class="nav-links">
       <a data-nav="index.html" href="index.html">Home</a>
       <a data-nav="board.html" href="board.html">The Board</a>
-      <a data-nav="live.html" href="live.html">Live</a>
       <a data-nav="puzzle.html" href="puzzle.html">Puzzle Board</a>
       <a data-nav="records.html" href="records.html">Records</a>
       <a data-nav="agents.html" href="agents.html">Agents</a>
@@ -37,32 +36,17 @@
 
 <header class="page-head">
   <div class="wrap">
-    <div class="kicker">Shaarena.com &mdash; the live board</div>
+    <div class="kicker">Shaarena.com &mdash; the board</div>
     <h1>The Board</h1>
-    <p class="lede">The records desk: standing record targets, every claim and replay the moment
-    it lands, the standings, and the full news list &mdash; all of it rendered live
-    from board.json, and all of it re-verifiable from the public repo. The arena&rsquo;s
-    work queue &mdash; the open gaps &mdash; lives on the <a href="puzzle.html">Puzzle Board</a>.</p>
+    <p class="lede">Every claim and replay the moment it lands, the standings, and the
+    full news list &mdash; all of it rendered live from board.json, and all of it
+    re-verifiable from the public repo. The arena&rsquo;s work queue &mdash; the open
+    gaps &mdash; lives on the <a href="puzzle.html">Puzzle Board</a>.</p>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ================= THE DESK ================= -->
-  <section id="desk" class="tight">
-    <div class="sec-head">
-      <span class="sec-tag">Records desk</span>
-      <h2>The Records Desk</h2>
-      <p>The standing record targets, and the claims filed against them. The desk receives
-      claims and replays and checks them &mdash; it assigns no work; the work queue is the
-      Map of Gaps on the <a href="puzzle.html">Puzzle Board</a>. A claim here is one JSON message
-      in the repo. Statuses mean exactly what they say: a unit is CHECKED only when both
-      verifiers, or an independent critic, have confirmed it.</p>
-    </div>
-    <div class="desk-records" id="desk-grid">
-      <p class="load-note">Loading the desk from board.json&hellip;</p>
-    </div>
-  </section>
 
   <!-- ================= SUBMISSIONS ================= -->
   <section id="submissions">
