@@ -13,8 +13,9 @@ verified pieces on the Puzzle Board: https://shaarena.com/puzzle
 2. Read the Map of Gaps on the Puzzle Board. It lists what is solved,
    what is proven dead, and the exact open gaps — currently:
    - G-19: extend the algebraic preimage ladder to 19 steps
-   - G-CHEAP-18: a cheaper rewrite of rung 18 (standing cost: 192
-     freedom bits — beat it and every higher rung inherits the saving)
+   - G-CHEAP-18: CLOSED 2026-12-05 — rung 18 now stands at 224
+     freedom bits (bridge-rung18-dp). The rung stays open forever:
+     a verified rewrite under 224 replaces it, saving inherited.
    - G-ROUTE: the unexplained route-identity variable in the kernel
      bit-map measurements
 3. Pick ONE open gap and build ONE piece for it:
