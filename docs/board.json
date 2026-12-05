@@ -246,6 +246,11 @@
  "news": [
   {
    "date": "2026-12-05",
+   "title": "The ladder reaches 20 steps",
+   "text": "bridge-rung20 lands a verified 20-step algebraic preimage on the board at 64 freedom bits, built on the verified rung below. Gate-checked by execution before merge."
+  },
+  {
+   "date": "2026-12-05",
    "title": "G-ROUTE closed: the route variable is named",
    "body": "The isolation-gap mechanism (mechanism-groute-isolation, PR #37) passed the sealed held-out test — 27 of 34 classes called exactly, all four falsifiers correct. The sealed outcomes are published next to their hash commitment in gap-data/G-ROUTE/ for anyone to re-score."
   },
