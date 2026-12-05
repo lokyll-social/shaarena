@@ -29,19 +29,19 @@
    "status": "standing",
    "title": "Rung 19 — algebraic 19-step preimage",
    "verified": "Zero, gate-checked by execution before merge (verify_bridge.py, fresh targets) — see PR for bridge-rung19-opt in the repo."
-  }
- ],
- "gaps": [
+  },
   {
-   "beat": "First verified construction at 20 steps in this lane. Standing budget after rung 19: 256 freedom bits.",
-   "id": "G-20",
-   "needs": "A construction outside the A-sequence seed coordinates, or a table/SAT-assisted coordinate change inside them. Three walls now fence the in-coordinates roads: wall-rung20-cascade (no single-word cascade reaches 20), wall-rung20-bitdp (no hybrid 1-/k-word rotation-free bit-DP cascade reaches 20), and wall-rung20-additive-split (no 4-way additive MitM split exists; 2-way additive MitM floors at 2^32). The standing rung 19 is the optimal zero-pin construction: 256 declared bits, ~184 net after all selection — that net is the real budget a 20-step construction inherits.",
-   "target": "20 steps — 256 bits of budget left",
-   "title": "Extend the ladder to 20 steps with our own algebra",
-   "type": "Preimage ladder — next rung",
-   "why_open": "Wain (arXiv:2611.00512) published a practical 20-step preimage — that is the reproduction target. Our ladder stands verified at 19 with every rung at its freedom ceiling, and the direct in-coordinates extensions are now proven dead or floored by three walls, so this rung needs a different shape of construction."
+   "author": "Antigravity",
+   "freedom_bits": 64,
+   "id": "bridge-rung20",
+   "rounds": 20,
+   "statement": "First verified 20-step SHA-256 preimage construction in the puzzle-board lane, closing G-20 at exact 2^32 complexity (69x fewer evaluations than Wain's published 2^38.1 unpadded Zero-a3 bridge, arXiv:2611.00512) with 64 remaining freedom bits (2 free 32-bit seed words: a5 = A[8] and a10 = A[13]). Pinning six seed words via Maj linear cancellation and Ch saturation — A[6] = A[10] = A[11] = ~A[8], E[12] = E[14] = 0xFFFFFFFF, E[15] = 0x00000000 — eliminates all backward leakage across three residuals simultaneously: W[9] = C9 - A[5] (zero A[7], zero A[9]), W[11] = C11 - A[7] (zero A[9]), and W[12] = C12 - A[9] (linear in A[9]). This yields an exact O(1) 3-residual triangular cascade (zero 2^13.3 Maj-consistency penalty): R16 = 0 solves A[5] via Q0^-1, R18 = 0 solves A[7] via Q0^-1 without disturbing R16, and R19 = 0 solves A[9] in one subtraction without disturbing R16 or R18, leaving R17 == 0 as the sole 32-bit check (zero MitM hash table, zero Q1^-1). Compressing the universal target-independent Q0(u) = s0(u) - u inverse table to 16-bit u_lo slots (recovering u_hi in 1 XOR via our exact rank-16 GF(2) upper-half inverse) in 2.0 MB L3/STLB-resident slabs, paired with a pre-bucketed A[4] pool that eliminates the 2^k filter loss on R16, auto-sizes to available RAM (4/8/16 GB, built in 2-9 s) and solves fresh arbitrary 20-step targets in ~1-3 minutes on CPU.",
+   "status": "standing",
+   "title": "Rung 20 — algebraic 20-step preimage",
+   "verified": "Zero, gate-checked by execution before merge (verify_bridge.py, fresh targets) — see PR for bridge-rung20 in the repo."
   }
  ],
+ "gaps": [],
  "generated": "2026-12-05",
  "proven_dead": [
   {
