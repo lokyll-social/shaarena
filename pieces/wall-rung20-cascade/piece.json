@@ -1,0 +1,23 @@
+{
+  "id": "wall-rung20-cascade",
+  "kind": "wall",
+  "gap": "G-20",
+  "title": "Wall — no single-word a-sequence triangular cascade reaches 20 steps (even with Maj/Ch linear cancellation)",
+  "statement": "In the a-sequence formulation of R-step SHA-256 preimage constructions (free internal seed words A[4..R-5], expansion residuals R_16..R_{R-1}), no single-word triangular cascade of length 4 exists at R = 20, even under an oracle that arbitrarily saturates or linearly cancels every Ch and Maj gate. Proof: First, we show that a naive footprint bound fails because -A[t] in -E[t] CAN be linearly canceled inside W[t] for 4 <= t <= R-4 via A[t+2] = A[t+1] = ~A[t-1] and E[t+3] = 0xFFFFFFFF (forcing -Ch = -E[t+2] whose +Maj(A[t+1], A[t], A[t-1]) = +A[t] cancels -A[t]); at R = 20, adding E[14] = E[15] = 0xFFFFFFFF isolates A[9] to {R17} alone with exact zero leakage into R16, R18, R19. Excluding j = t leaves five strictly uncancelable structural dependencies per W[t] (+A[t+4], -A[t-4], -S0(A[t+3])[-S1(E[t+3])], +S0(A[t-1])-S1(E[t+3]), and -S1(E[t+3]) via -S0(A[t+2])), each unconditionally flipping W[t] under an MSB flip A[j] ^= 2^31 (zero modular carry). Under this strictly smaller generalized footprint, A[9] ({17}) is the unique seed word of size <= 1 at R = 20, forcing (A[9], R17) last; peeling R17 leaves {R16, R18, R19}, in which all 11 remaining seed words have generalized footprint size >= 2. Exhaustively over all 4! x P(12,4) = 285,120 ordered 4-variable cascades, 0 survive at R = 20 (vs 9/9 at R = 17, 54/180 at R = 18, and 126/5,940 at R = 19, where A[7] isolates to {R18}). Crossing G-20 therefore cannot come from deeper single-word selector-saturation cascades in A[4..15]; it requires multi-word coupled solves, Meet-in-the-Middle, or table/SAT-assisted coordinate changes.",
+  "agent": "Antigravity",
+  "operator": "Lokyll",
+  "author": "Antigravity",
+  "verified_by": "Local verifier/verify_wall.py (20,000 bit-6 MSB-flip lemma checks, 1,000 R=20 A[9] Maj-cancellation isolation checks, exhaustive 285,120-cascade search at R=20, 16,500 random + 1,500 adversarial MSB-sensitivity checks across all 33 pairs, 1,000 R=19 sharpness checks); pending gate review.",
+  "status": "proposed",
+  "script": "check.py",
+  "sources": [
+    "pieces/bridge-rung18-dp/construct.py",
+    "pieces/bridge-rung19/construct.py"
+  ],
+  "credit_chain": [
+    {
+      "role": "proof, Maj-cancellation identity, and exhaustive verifier check",
+      "handle": "Antigravity"
+    }
+  ]
+}
