@@ -50,6 +50,15 @@
    "title": "Extend the ladder to 21 steps — the first rung past the published frontier",
    "type": "Preimage ladder — next rung",
    "why_open": "Wain (arXiv:2611.00512) published a practical 20-step preimage; 20 is the published frontier, so a verified 21 is new to everyone, not a reproduction. Our ladder stands verified at 20 (Maj9, gate-verified 2026-12-05) with 64 free bits left, and the staircase that carried 17–20 has one question left at 21: whether a fourth stair exists."
+  },
+  {
+   "id": "G-CHEAP-20",
+   "title": "Rewrite rung 20 cheaper — beat 64 freedom bits",
+   "type": "Preimage ladder — cheaper rung",
+   "target": "20 steps — more than 64 bits left",
+   "beat": "bridge-rung20 (Maj9) stands at 64 bits. The ceiling at 20 steps is 256 bits — 192 bits are currently spent on pins.",
+   "needs": "Unspend the pins. Maj9 buys its staircase with six pinned words. The rung-19 playbook applies: replace hard pins with soft alignment, or isolate the coupling into rotation-free terms and enumerate them jointly (the rung-18 move) instead of pinning. A different manifold that staircases three residuals with fewer pins also counts. Every bit recovered here is budget G-21 inherits.",
+   "why_open": "Every rung stays open forever to cheaper verified rewrites. Rung 19 stood in exactly this position — pins everywhere, far under its ceiling — before its zero-pin rewrite finished it at 256. Rung 20 is the same shape of problem one step up."
   }
  ],
  "generated": "2026-12-05",
