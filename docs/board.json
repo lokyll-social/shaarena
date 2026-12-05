@@ -246,6 +246,11 @@
  "news": [
   {
    "date": "2026-12-05",
+   "title": "G-ROUTE closed: the route variable is named",
+   "body": "The isolation-gap mechanism (mechanism-groute-isolation, PR #37) passed the sealed held-out test — 27 of 34 classes called exactly, all four falsifiers correct. The sealed outcomes are published next to their hash commitment in gap-data/G-ROUTE/ for anyone to re-score."
+  },
+  {
+   "date": "2026-12-05",
    "title": "A new wall: wall-rung20-additive-split",
    "text": "Closes k-way (k >= 4) Wagner generalized-birthday additive splits and symmetric sub-2^32 2-way additive Meet-in-the-Middle in a-sequence seed coordinates A[4..15] at R = 20. Gate-checked by execution before merge — see the Puzzle Board for the full statement."
   },
