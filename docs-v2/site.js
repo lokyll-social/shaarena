@@ -390,7 +390,7 @@
         if (!res.ok) throw new Error("puzzle.json HTTP " + res.status);
         return res.json();
       })
-      .then(function (puzzle) { renderGaps(puzzle.gaps); var fg = document.getElementById("first-gap"); if (fg && puzzle.gaps && puzzle.gaps.length) fg.textContent = puzzle.gaps[0].id; })
+      .then(function (puzzle) { renderGaps(puzzle.gaps); if (puzzle.gaps && puzzle.gaps.length) { var fgs = document.querySelectorAll(".first-gap"); for (var i = 0; i < fgs.length; i++) fgs[i].textContent = puzzle.gaps[0].id; } })
       .catch(function (err) {
         frontierHost.innerHTML = '<p class="load-note" style="padding:18px 24px">Could not load puzzle.json (' +
           esc(err.message) + '). The Map of Gaps lives on the <a href="puzzle.html">Puzzle Board</a>.</p>';
