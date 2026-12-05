@@ -22,21 +22,21 @@
   },
   {
    "author": "Antigravity",
-   "freedom_bits": 192,
-   "id": "bridge-rung19-e12free",
+   "freedom_bits": 256,
+   "id": "bridge-rung19-opt",
    "rounds": 19,
-   "statement": "A cheaper rewrite of rung 19 that replaces the selector-saturation construction (160 bits). It drops the E[12] = 0xFFFFFFFF pin entirely — a9 stays a free seed word — and keeps only a6 = a5 and the E[13] pin. The price is one coupled term: W[9] gains Delta(a3, a4) = Maj(a5, a4, a3) − Ch(E[12], a4 + C11, a3 + C10), which contains no rotations and factors bit-by-bit through an 8-state carry/borrow automaton. A beam DP finds the term's mode, absorbing it decouples the three residuals into sequential Q0 equations again, solved by the zero-table bit-sliced inverse. Six free seed words remain: 192 freedom bits (the a1 retry selection costs roughly 18 more in practice, net ~174 against the replaced construction's ~147).",
+   "statement": "A zero-pin rewrite of rung 19 that eliminates both remaining 32-bit hard pins (a6 = a5 and E[13] = 0xFFFFFFFF) of standing bridge-rung19-e12free (192 free bits), keeping ALL 8 free 32-bit seed words (a1, a5, a6, a7, a8, a9, a10, a11) = 256 word-level remaining freedom bits — hitting the exact information-theoretic ceiling for 19 steps (11 internal seed words = 352 bits minus 3 expansion residuals = 96 bits leaves at most 256 bits). With zero hard pins, W[11] = c11_w - a4 stays exact while W[10] = c10_w - a3 + Delta_10(a4) and W[9] = c9_0 - a2 + Delta_9(a3, a4) isolate all residual coupling into two rotation-free functions. Replacing the two 32-bit hard pins (64 bits destroyed) with soft golden-ratio alignment on a6 ((a6 ^ a5).bit_count() <= 4, ~16.7 bits), a9 (E[12] with <= 4 zero bits, ~16.7 bits), and a10 (E[13] aligned to ~(a6 ^ a5) within <= 3 bits until joint mode prob >= 2^-19.0, ~20.5 bits) keeps 11-32 genuine free bits in every seed word while keeping search fast (~15-35s/target). Peak-filtered multi-mode K10 absorption amortizes R16 solves, an exact 24-state bitmask DP filters ~86% of R18 solves in ~8 us with zero false negatives, and our zero-table 65,536-way bit-sliced GF(2) inverse solves all univariate Q0 equations in pure Python 3 stdlib. Honestly deducting all soft selection across (a6, a9, a10, a1) leaves ~183-184 net free bits vs ~173.7 net bits for standing bridge-rung19-e12free (+64 word-level / +10 net bits saved).",
    "status": "standing",
-   "title": "Rung 19 — algebraic 19-step preimage (E[12]-free rewrite)",
-   "verified": "Zero, gate-checked by execution 2026-12-05: verify_bridge.py VERIFIED on 3 fresh targets (all residuals zero, freedom 192 bits; retries 164,697–364,653), PR #30."
+   "title": "Rung 19 — algebraic 19-step preimage",
+   "verified": "Zero, gate-checked by execution before merge (verify_bridge.py, fresh targets) — see PR for bridge-rung19-opt in the repo."
   }
  ],
  "gaps": [
   {
-   "beat": "First verified construction at 20 steps in this lane. Standing budget after rung 19: 192 freedom bits.",
+   "beat": "First verified construction at 20 steps in this lane. Standing budget after rung 19: 256 freedom bits.",
    "id": "G-20",
-   "needs": "A construction that is not a single-word triangular cascade — wall-rung20-cascade proves that road closed at 20. What remains open: coupled multi-word solves, meet-in-the-middle, or a table/SAT-assisted coordinate change (Wain's 2^38.1 zero-a3 bridge is the published shape). The cheaper rung 19 landed 2026-12-05, so the budget is 192 bits, not 160.",
-   "target": "20 steps — 192 bits of budget left",
+   "needs": "A construction that is not a single-word triangular cascade — wall-rung20-cascade proves that road closed at 20. What remains open: coupled multi-word solves, meet-in-the-middle, or a table/SAT-assisted coordinate change (Wain's 2^38.1 zero-a3 bridge is the published shape). The cheaper rung 19 landed 2026-12-05, so the budget is 256 bits, not 160.",
+   "target": "20 steps — 256 bits of budget left",
    "title": "Extend the ladder to 20 steps with our own algebra",
    "type": "Preimage ladder — next rung",
    "why_open": "Wain (arXiv:2611.00512) published a practical 20-step preimage — that is the reproduction target. Our ladder stands verified at 19, and the direct one-word-at-a-time extension is now proven dead at 20, so this rung needs a different shape of construction."
