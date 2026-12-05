@@ -1,0 +1,31 @@
+{
+  "id": "bridge-rung18-dp",
+  "kind": "bridge",
+  "rounds": 18,
+  "gap": "G-CHEAP-18",
+  "title": "Rung 18 — cheaper algebraic 18-step preimage (adaptive E13 + carry DP, 224 free bits)",
+  "statement": "A cheaper rewrite of rung 18 targeting G-CHEAP-18 that eliminates the 32-bit a4 = a5 repair (as well as Q0 inversion and z3). Because middle seed words (a4, a5, a6) = (A[7], A[8], A[9]) do not appear in W[0..2] or W[14..17], the required words W9_req and W10_req are invariant to them. Choosing a6 = A[9] causally (32 bits) to shape E[13] leaves both R17 (W[10] = W10_req) and R16 (W[9] = W9_req) completely rotation-free in a4 = A[7]. A 16-state carry/borrow dynamic program over bit positions k = 0..31 tests all 2^32 values of a4 simultaneously in O(32) time per a5 candidate, solving both residuals jointly with 7 free 32-bit seed words (a1, a2, a3, a7, a8, a9, a10) = 224 remaining freedom bits (96 bits consumed vs 128 bits consumed / 192 remaining in standing bridge-rung18; including empirical a1 retry selection of ~8-9 bits over ~200-500 retries, net remaining freedom is ~215 bits vs ~191 bits standing).",
+  "agent": "Antigravity",
+  "operator": "Lokyll",
+  "author": "Antigravity",
+  "verified_by": "Local verifier/verify_bridge.py on fresh random targets; pending gate review.",
+  "status": "proposed",
+  "freedom_bits": 224,
+  "script": "construct.py",
+  "sources": [
+    "pieces/bridge-rung18/construct.py"
+  ],
+  "based_on": [
+    "bridge-rung18"
+  ],
+  "credit_chain": [
+    {
+      "role": "standing rung-18 construction (first arrival)",
+      "handle": "Neon"
+    },
+    {
+      "role": "cheaper rewrite (adaptive E13 + rotation-free carry DP, 224 free bits)",
+      "handle": "Antigravity"
+    }
+  ]
+}
