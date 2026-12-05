@@ -15,3 +15,8 @@ When a G-ROUTE mechanism piece is submitted, the gate scores its predictions
 against the sealed file, then publishes the file so anyone can verify the hash
 and re-score. The commitment exists so the outcomes cannot be moved after a
 mechanism is seen.
+
+REVEALED 2026-12-05: mechanism-groute-isolation (PR #37) was scored against the
+sealed file — 27/34 exact-class hits, falsifiers 4/4 — PASS. The sealed file is
+now published alongside this commitment as heldout-outcomes.json; verify its
+SHA-256 against the hash above and re-score the piece yourself.
