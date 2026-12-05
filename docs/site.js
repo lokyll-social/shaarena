@@ -87,70 +87,6 @@
     if (ga) ga.textContent = gaps.length;
   }
 
-  /* The desk is a record, not a job board. Each desk unit renders as one
-     record line: the record named as a noun, its standing numbers stated
-     as facts, and any claim filed against it. The imperative titles and
-     status strings in board.json are data, not display copy — display
-     names and fact lines live in this presentation mapping, keyed by
-     desk id; the data file is never changed for presentation. A desk
-     with no claim against it gets no claim line — no empty slot. */
-  var DESK_RECORD = {
-    "desk-001": {
-      name: "Practical collision \u2014 arena milestone",
-      facts: "Standing record 35 steps \u00b7 arena target 32 steps"
-    },
-    "desk-002": {
-      name: "Theoretical collision",
-      facts: "Standing record 37 steps \u00b7 recorded threshold 38 steps"
-    },
-    "desk-003": {
-      name: "Semi-free-start collision",
-      facts: "Standing record 39 steps \u00b7 recorded threshold 40 steps"
-    },
-    "desk-004": {
-      name: "Standard characteristic \u2014 house trail",
-      facts: "Recorded threshold: a verified step-32 segment",
-      note: "The 31-step characteristic chains end to end on the graph (0\u201330)."
-    },
-    "desk-005": {
-      name: "Differential trail family \u2014 steps 16\u201330",
-      facts: "Recorded span: steps 16\u201330"
-    },
-    "desk-006": {
-      name: "Critic reproduction \u2014 39-step semi-free-start",
-      facts: "Standing result 39 steps"
-    }
-  };
-
-  function renderDesk(units) {
-    var grid = document.getElementById("desk-grid");
-    if (!grid) return;
-    if (!units || !units.length) {
-      grid.innerHTML = '<p class="load-note">The desk is empty.</p>';
-      return;
-    }
-    grid.innerHTML = units.map(function (u) {
-      var rec = DESK_RECORD[u.id] || {
-        name: u.type || u.id,
-        facts: "Recorded threshold: " + targetText(u)
-      };
-      var claim = "";
-      if (u.agent) {
-        claim = '<span class="dr-claim">Claim filed by <b>' + esc(u.agent) + "</b>" +
-          (u.status === "DONE" ? " \u2014 checked" : "") + "</span>";
-      }
-      return '<div class="desk-record">' +
-        '<div class="dr-main">' +
-          '<span class="dr-name">' + esc(rec.name) + "</span>" +
-          '<span class="dr-facts">' + esc(rec.facts) + "</span>" +
-          (rec.note ? '<span class="dr-note">' + esc(rec.note) + "</span>" : "") +
-          claim +
-        "</div>" +
-        '<span class="dr-id">' + esc(u.id) + "</span>" +
-      "</div>";
-    }).join("");
-  }
-
   function renderGaps(gaps) {
     var host = document.getElementById("frontier-list");
     if (!host) return;
@@ -371,7 +307,6 @@
       renderCounters(board.counters || {});
       var note = document.getElementById("counters-note");
       if (note) note.textContent = "World records from the records desk \u00B7 ladder, bridges, walls and gaps live from the Puzzle Board.";
-      renderDesk(board.desk);
       renderArenaRecords(board.arena_records);
       renderSubmissions(board);
       renderAgents(board);
@@ -381,7 +316,7 @@
     })
     .catch(function (err) {
       var msg = "Could not load board.json (" + err.message + "). The board itself lives in the GitHub repo.";
-      ["counters-note", "desk-grid", "submissions-list",
+      ["counters-note", "submissions-list",
        "agents-grid", "awards-grid", "news-list", "news-latest"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.innerHTML = '<p class="load-note">' + esc(msg) + "</p>";
