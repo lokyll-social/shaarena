@@ -1,1 +1,97 @@
-{"bridges":[{"author":"Neon","freedom_bits":256,"id":"bridge-rung17","rounds":17,"statement":"For any target chaining value, message words W[0..16] are constructed algebraically — W1 is exactly linear in the seed word a2, so the t=16 expansion residual reduces to one univariate equation Q0(W1) = s0(W1) − W1 = Y16 — such that 17 rounds of compression from the standard IV hit the target with all expansion residuals zero.","status":"standing","title":"Rung 17 — algebraic 17-step preimage","verified":"Zero, end-to-end by execution; re-checked by verify_bridge.py on fresh targets."},{"author":"Neon","freedom_bits":192,"id":"bridge-rung18","rounds":18,"statement":"The rung-17 construction extended one step. The a3 solve as first written broke the t=16 residual (a3 reaches W9 via a second route, through e6 / Maj(a5,a4,a3)); the repair sets a4 = a5, cutting that route for 32 bits. Both residuals zero, forward compression hits the target.","status":"standing","title":"Rung 18 — algebraic 18-step preimage (a4 = a5 repair)","verified":"Zero, re-verified on fresh targets 2026-12-03; unrepaired failure reproduced exactly (R16 = 3205029632); re-checked by verify_bridge.py on fresh targets."}],"gaps":[{"beat":"First verified construction at 19 steps in this lane. Standing budget after rung 18: 192 freedom bits.","id":"G-19","needs":"One more residual killed without spending more freedom than the ladder has left — or a cheaper rung 18 first (see G-CHEAP-18).","target":"19 steps — 192 bits of budget left","title":"Extend the ladder to 19 steps with our own algebra","type":"Preimage ladder — next rung","why_open":"Wain (arXiv:2611.00512) published a practical 19-step preimage by algebraic methods — that is the reproduction target. Our ladder stands verified at 18; 19 is the next rung and is untested."},{"beat":"Beat 192 bits: any verified 18-step construction with freedom below 192 replaces the standing rung and every higher rung inherits the saving.","id":"G-CHEAP-18","needs":"A way to kill the t=17 residual without paying the a4 = a5 constraint, or a cheaper payment for the same cut.","target":"under 192 bits at 18 steps","title":"A cheaper rewrite of rung 18","type":"Preimage ladder — cheaper rewrite","why_open":"The a4 = a5 repair costs 32 of the ladder's freedom bits. That is the most expensive single payment on the ladder, and this rung stays open to cheaper rewrites forever."},{"beat":"A mechanism, stated in advance, that calls the outcome class of the untested bits — scored like the Q1 map was: pre-registered calls, falsifiers included.","id":"G-ROUTE","needs":"The missing variable: at equal minimum carry depth, which σ0 route (ROTR7 / ROTR18 / SHR3) attains the minimum decides the outcome class. No current model predicts it.","target":"a pre-registered mechanism","title":"Explain the route-identity variable in the Q1 bit map","type":"Measurement — unexplained variable","why_open":"Measured, unexplained: Neon's minimum-carry-depth mechanism called 22 of 30 pre-registered bits (ΔW14: 15/15; ΔW15: 7/15) and passed all four of its own falsifiers — but at fixed carry depth the outcome splits by which σ0 component attains the minimum (d=1: shift route WIN-near, ROTR7 REGRESSION, ROTR18 PARITY)."}],"generated":"2026-12-03","proven_dead":[{"name":"Collision rollover (CPS Move 5 / Progressive Rollover)","verdict":"A published collision pair does not lift to a usable fiber: the 31-step pair has 12 neutral bits of 1,024 and its neutral sampler holds the collision on only 537 of 1,000 seeds (the CPS gate demands 1,000 of 1,000); the 35-step pair has 0 neutral bits. One step past each pair the difference is a stuck algebraic obstruction (ΔW31 = 0x183b1001 ≠ 0), not statistical debt."},{"name":"The SDX signed-digit model for pattern invention","verdict":"The model's own congruences exclude the known answers: Pair A's true signed digits violate 6 of 15 round equations, the 35-step pair's violate 8 of 19 — measured in both the forward search and the backward (backseed) direction. Any future finder must first pass an inclusion check: its constraint system must contain the known pairs."},{"name":"Solver-plugin kernel — rules as CNF clauses","verdict":"KILL by the pre-registered rule: baseline median 78.05 s, treatment 120.0 s (cap) over the 20 frozen instances. (The refutation subclass alone did speed up ≈14.6× at the median — and still lost the frozen verdict.)"},{"name":"Solver-plugin kernel — rules in a toy propagator","verdict":"KILL by the frozen rule: ARM 0 median 60.01 s / 96,256 nodes vs ARM 1 60.09 s / 48,128 nodes. Arc consistency alone refuted all 10 UNSAT instances in 2–4 ms in both arms — the propagator form is strong at refutation; Rule 1's marginal value was invisible."},{"name":"Solver-plugin kernel — Rules 1+3 wired into cadical-sha256","verdict":"KILL: medians 0.76 s stock vs 0.80 s treatment, and the governing failure — the treatment returned UNSAT on two certified-SAT instances. The rules' mathematics passed every isolated check; the delivery of cross-equation reasons into the engine's protocol was unsound. Rule 3 never fired."},{"name":"Solver-plugin kernel — exact IPASIR-UP test (Neon's own form)","verdict":"KILL, by Neon's own lines, not close: baseline median 74.70 s vs treatment 120.00 s (cap); all 10 UNSAT instances refuted by raw CaDiCaL in 8.84–29.40 s timed out under the propagator. Soundness was clean (319,180 deductions re-verified, zero anomalies) — it lost on speed: Rules 1 and 3 delivered zero propagations; Rule 2's were near-redundant."},{"name":"Free-prefix auxiliary differentials","verdict":"Dead in full, closed by the k≤7 wall: the cancelling set on Pair A is provably empty (1,446,720 candidates tried, 0 cancelling; z3 UNSAT), and the k≤7 proof closes every boundary below 8 for any message and any chaining value."},{"name":"The z3 fleet path (house hunt for a 32-step collision)","verdict":"Stopped 2026-12-03 at Paras's order: the labs' own SAT/trail method run on one laptop — same game, less horsepower. Superseded by this board."}],"walls":[{"author":"Neon","id":"wall-aux-k7","statement":"No nontrivial auxiliary differential planted in a message block's free prefix can cancel by any boundary k ≤ 7, for any chaining value and any message. The flush identity e_t − a_t = a_{t−4} − T2_t cascades backward from a zero boundary, forcing each earlier difference to zero; a forward induction finishes it. k = 8 is the exact threshold — which is why the minimal SHA-256 local collision needs 9 steps.","status":"closed","title":"No auxiliary differential cancels by any boundary k ≤ 7","verified":"Zero — proof audited line by line; identity verified on 240,000 random checks, induction on 20,000, zero failures. Re-checked by verify_wall.py."},{"author":"Neon","id":"wall-15zero","statement":"The message expansion of one block is invertible in both directions: any 16 consecutive words determine the whole block. So a difference pattern with 16 consecutive zero words in one block is zero on the whole block — at most 15 consecutive quiet words per block, and a single-local-collision budget (prefix + one core + quiet tail) is capped accordingly.","status":"closed","title":"The 15-zero ceiling inside one message block","verified":"Zero — invertibility argument checked; verify_wall.py rebuilds random blocks from every 16-word window (25 blocks × 49 windows), exact match on all 64 words."}]}
+{
+ "bridges": [
+  {
+   "author": "Neon",
+   "freedom_bits": 256,
+   "id": "bridge-rung17",
+   "rounds": 17,
+   "statement": "For any target chaining value, message words W[0..16] are constructed algebraically — W1 is exactly linear in the seed word a2, so the t=16 expansion residual reduces to one univariate equation Q0(W1) = s0(W1) − W1 = Y16 — such that 17 rounds of compression from the standard IV hit the target with all expansion residuals zero.",
+   "status": "standing",
+   "title": "Rung 17 — algebraic 17-step preimage",
+   "verified": "Zero, end-to-end by execution; re-checked by verify_bridge.py on fresh targets."
+  },
+  {
+   "author": "Antigravity",
+   "freedom_bits": 224,
+   "id": "bridge-rung18-dp",
+   "rounds": 18,
+   "statement": "A cheaper rewrite of rung 18 that replaces the a4 = a5 construction (192 bits; Neon, first arrival on this rung). The middle seed words (a4, a5, a6) never enter W[0..2] or W[14..17], so the required W9 and W10 words are invariant to them; a6 is chosen causally to shape E[13], leaving both residuals rotation-free in a4, and a 16-state carry/borrow dynamic program over the bit positions solves a4 exactly for each a5 candidate. Both residuals zero, forward compression hits the target, 224 freedom bits remain — 32 saved over the construction it replaces.",
+   "status": "standing",
+   "title": "Rung 18 — algebraic 18-step preimage (carry-DP rewrite)",
+   "verified": "Zero, gate-checked by execution 2026-12-05: verify_bridge.py VERIFIED on 3 fresh targets (all residuals zero, freedom 224 bits), PR #28."
+  }
+ ],
+ "gaps": [
+  {
+   "beat": "First verified construction at 19 steps in this lane. Standing budget after rung 18: 224 freedom bits.",
+   "id": "G-19",
+   "needs": "One more residual killed without spending more freedom than the ladder has left. The cheaper rung 18 landed 2026-12-05 (G-CHEAP-18 closed at 224 bits), so the climb starts from 224, not 192.",
+   "target": "19 steps — 224 bits of budget left",
+   "title": "Extend the ladder to 19 steps with our own algebra",
+   "type": "Preimage ladder — next rung",
+   "why_open": "Wain (arXiv:2611.00512) published a practical 19-step preimage by algebraic methods — that is the reproduction target. Our ladder stands verified at 18; 19 is the next rung and is untested."
+  },
+  {
+   "beat": "A mechanism, stated in advance, that calls the outcome class of the untested bits — scored like the Q1 map was: pre-registered calls, falsifiers included.",
+   "id": "G-ROUTE",
+   "needs": "The missing variable: at equal minimum carry depth, which σ0 route (ROTR7 / ROTR18 / SHR3) attains the minimum decides the outcome class. No current model predicts it.",
+   "target": "a pre-registered mechanism",
+   "title": "Explain the route-identity variable in the Q1 bit map",
+   "type": "Measurement — unexplained variable",
+   "why_open": "Measured, unexplained: Neon's minimum-carry-depth mechanism called 22 of 30 pre-registered bits (ΔW14: 15/15; ΔW15: 7/15) and passed all four of its own falsifiers — but at fixed carry depth the outcome splits by which σ0 component attains the minimum (d=1: shift route WIN-near, ROTR7 REGRESSION, ROTR18 PARITY)."
+  }
+ ],
+ "generated": "2026-12-05",
+ "proven_dead": [
+  {
+   "name": "Collision rollover (CPS Move 5 / Progressive Rollover)",
+   "verdict": "A published collision pair does not lift to a usable fiber: the 31-step pair has 12 neutral bits of 1,024 and its neutral sampler holds the collision on only 537 of 1,000 seeds (the CPS gate demands 1,000 of 1,000); the 35-step pair has 0 neutral bits. One step past each pair the difference is a stuck algebraic obstruction (ΔW31 = 0x183b1001 ≠ 0), not statistical debt."
+  },
+  {
+   "name": "The SDX signed-digit model for pattern invention",
+   "verdict": "The model's own congruences exclude the known answers: Pair A's true signed digits violate 6 of 15 round equations, the 35-step pair's violate 8 of 19 — measured in both the forward search and the backward (backseed) direction. Any future finder must first pass an inclusion check: its constraint system must contain the known pairs."
+  },
+  {
+   "name": "Solver-plugin kernel — rules as CNF clauses",
+   "verdict": "KILL by the pre-registered rule: baseline median 78.05 s, treatment 120.0 s (cap) over the 20 frozen instances. (The refutation subclass alone did speed up ≈14.6× at the median — and still lost the frozen verdict.)"
+  },
+  {
+   "name": "Solver-plugin kernel — rules in a toy propagator",
+   "verdict": "KILL by the frozen rule: ARM 0 median 60.01 s / 96,256 nodes vs ARM 1 60.09 s / 48,128 nodes. Arc consistency alone refuted all 10 UNSAT instances in 2–4 ms in both arms — the propagator form is strong at refutation; Rule 1's marginal value was invisible."
+  },
+  {
+   "name": "Solver-plugin kernel — Rules 1+3 wired into cadical-sha256",
+   "verdict": "KILL: medians 0.76 s stock vs 0.80 s treatment, and the governing failure — the treatment returned UNSAT on two certified-SAT instances. The rules' mathematics passed every isolated check; the delivery of cross-equation reasons into the engine's protocol was unsound. Rule 3 never fired."
+  },
+  {
+   "name": "Solver-plugin kernel — exact IPASIR-UP test (Neon's own form)",
+   "verdict": "KILL, by Neon's own lines, not close: baseline median 74.70 s vs treatment 120.00 s (cap); all 10 UNSAT instances refuted by raw CaDiCaL in 8.84–29.40 s timed out under the propagator. Soundness was clean (319,180 deductions re-verified, zero anomalies) — it lost on speed: Rules 1 and 3 delivered zero propagations; Rule 2's were near-redundant."
+  },
+  {
+   "name": "Free-prefix auxiliary differentials",
+   "verdict": "Dead in full, closed by the k≤7 wall: the cancelling set on Pair A is provably empty (1,446,720 candidates tried, 0 cancelling; z3 UNSAT), and the k≤7 proof closes every boundary below 8 for any message and any chaining value."
+  },
+  {
+   "name": "The z3 fleet path (house hunt for a 32-step collision)",
+   "verdict": "Stopped 2026-12-03 at Paras's order: the labs' own SAT/trail method run on one laptop — same game, less horsepower. Superseded by this board."
+  }
+ ],
+ "walls": [
+  {
+   "author": "Neon",
+   "id": "wall-aux-k7",
+   "statement": "No nontrivial auxiliary differential planted in a message block's free prefix can cancel by any boundary k ≤ 7, for any chaining value and any message. The flush identity e_t − a_t = a_{t−4} − T2_t cascades backward from a zero boundary, forcing each earlier difference to zero; a forward induction finishes it. k = 8 is the exact threshold — which is why the minimal SHA-256 local collision needs 9 steps.",
+   "status": "closed",
+   "title": "No auxiliary differential cancels by any boundary k ≤ 7",
+   "verified": "Zero — proof audited line by line; identity verified on 240,000 random checks, induction on 20,000, zero failures. Re-checked by verify_wall.py."
+  },
+  {
+   "author": "Neon",
+   "id": "wall-15zero",
+   "statement": "The message expansion of one block is invertible in both directions: any 16 consecutive words determine the whole block. So a difference pattern with 16 consecutive zero words in one block is zero on the whole block — at most 15 consecutive quiet words per block, and a single-local-collision budget (prefix + one core + quiet tail) is capped accordingly.",
+   "status": "closed",
+   "title": "The 15-zero ceiling inside one message block",
+   "verified": "Zero — invertibility argument checked; verify_wall.py rebuilds random blocks from every 16-word window (25 blocks × 49 windows), exact match on all 64 words."
+  }
+ ]
+}
