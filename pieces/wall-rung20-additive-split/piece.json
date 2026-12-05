@@ -1,0 +1,30 @@
+{
+  "id": "wall-rung20-additive-split",
+  "kind": "wall",
+  "gap": "G-20",
+  "title": "Wall — additive MitM obstruction at 20 steps (K4/K7 coupling cliques, no 4-way Wagner split, and 2-way 2^32 floor)",
+  "statement": "Closes k-way (k >= 4) Wagner generalized-birthday additive splits and symmetric sub-2^32 2-way additive Meet-in-the-Middle in a-sequence seed coordinates A[4..15] at R = 20. Proof: Three unmaskable nonlinear coupling primitives across R16..R19 — (P1) shared wrapped words W[t] inside s0/s1, (P2) shared S1(E[t+3]) in used W[t], and (P3) selector-branch coupling inside Ch(E[t+3], E[t+2], E[t+1]) — force Left A[4..7] into a complete 4-clique K4 (6/6 edges, verified 600/600 via nonzero mixed second differences) and Right A[9..15] into a complete 7-clique K7 (21/21 edges, verified 2,100/2,100). The maximum independent set size is 3 ({A[4], A[8], A[15]} and {A[5], A[8], A[15]}), proving ZERO 4-way additive splits exist and that any 3-way additive partition holds at most 4 words (128 bits total for 128 bits of residuals, costing >= 2^64 generically). Positively, pinning just 4 words (A[8] = A[9] = 0, E[12] = 0 via A[12], E[13] = 0xFFFFFFFF via A[13]) achieves an exact 100% 2-way additive split of all four residuals R16..R19 between Left A[4..7] (128 bits) and Right {A[10], A[11], A[14], A[15]} (128 bits), strictly generalizing Wain's 6-pin Zero-a3 bridge (verified 1,000/1,000). However, exhaustively over all four 3-residual subsets S subset {16..19}, no 2-way split admits fast 3-residual cascades on both Left <= A[4..7] and Right <= A[10..15] (drop R16/R17/R19 have 0 cascades on at least one side; drop R18 forces nonlinear A[7] in R19 on the Left and pin-induced A[10] leakage into W[17], R17, R19 on the Right, verified 500/500), explaining the exact 2^32 floor of 2-way additive MitM at 20 steps.",
+  "agent": "Antigravity",
+  "operator": "Lokyll",
+  "author": "Antigravity",
+  "verified_by": "Local verifier/verify_wall.py (exact P1-P3 coupling graph K4/K7 and max-k=3 proof, 2,700 mixed second-difference clique checks, 1,000 exact 4-pin 2-way additive split checks, exhaustive 3-residual Left/Right cascade check + 500 drop_R18 pin-coupling checks); pending gate review.",
+  "status": "proposed",
+  "script": "check.py",
+  "sources": [
+    "pieces/wall-rung20-cascade/check.py",
+    "pieces/bridge-rung19-opt/construct.py"
+  ],
+  "based_on": [
+    "wall-rung20-cascade"
+  ],
+  "credit_chain": [
+    {
+      "role": "single-word R=20 cascade wall",
+      "handle": "Antigravity"
+    },
+    {
+      "role": "K4/K7 coupling-clique theorem, 4-pin additive split witness, and 2-way MitM obstruction",
+      "handle": "Antigravity"
+    }
+  ]
+}
