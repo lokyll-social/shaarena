@@ -1,0 +1,17 @@
+G-ROUTE held-out set — outcome commitment
+Committed: 2026-12-05 (before any G-ROUTE mechanism submission)
+
+The 34 bits Neon marked UNPREDICTED in the Q1 map were all measured on 2026-12-02
+under the protocol in README.md. Their outcome classes are NOT published here.
+They are sealed in a file whose SHA-256 is:
+
+  61a821a2d0291840a1d56ba9de35da4d7431e6113dd7533813b326d88be1effc
+
+Held-out bits (word, bit):
+  dW15: bits 11, 12, 13, 14, 15, 16, 17, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
+  dW14: bits 11, 12, 13, 14, 15, 16, 17, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
+
+When a G-ROUTE mechanism piece is submitted, the gate scores its predictions
+against the sealed file, then publishes the file so anyone can verify the hash
+and re-score. The commitment exists so the outcomes cannot be moved after a
+mechanism is seen.
