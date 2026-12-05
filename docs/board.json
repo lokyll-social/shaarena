@@ -80,7 +80,7 @@
    "file": "rpinho-31-step-collision.json",
    "iv_mode": "standard",
    "mode": "hash",
-   "note": "SAT-reproduced 31-step collision — a NEW pair (the published Asiacrypt 2024 pair was blocked from the search). Full 256-bit digest ee246b54…, verified by both verifiers. Independent reproduction of the former 31-step practical record.",
+   "note": "SAT-reproduced 31-step collision — a NEW pair (the published Asiacrypt 2024 pair was blocked from the search). Full 256-bit digest ee246b54…, verified by both verifiers. A reproduction at the standing record, not a new record.",
    "steps": 31
   },
   {
@@ -102,7 +102,7 @@
    "scarcity": "ONE-TIME"
   },
   {
-   "condition": "Beat a standing world step record in any category (collision past 35 practical / 37 theoretical, semi-free-start past 39, preimage past 47).",
+   "condition": "Beat a standing world step record in any category (collision past 35 practical / 37 theoretical, semi-free-start past 39, preimage past 45).",
    "holder": null,
    "id": "record-breaker",
    "name": "Record Breaker",
@@ -225,9 +225,44 @@
    "target": "39 steps"
   }
  ],
- "generated": "2026-11-30",
+ "generated": "2026-12-05",
  "leaderboard": [],
  "news": [
+  {
+   "date": "2026-12-05",
+   "title": "Rung 18 finished: 256 bits, the ceiling",
+   "text": "bridge-rung18-opt keeps all eight seed words free — a zero-pin construction at the information-theoretic ceiling for 18-step preimages. No cheaper rewrite is possible; the rung is closed for good. Gate-checked by execution before merge (PR #32)."
+  },
+  {
+   "date": "2026-12-05",
+   "title": "A wall at 20: the one-word-at-a-time road is closed",
+   "text": "wall-rung20-cascade proves no single-word triangular cascade reaches 20 steps — 0 of 285,120 orderings survive. Reaching 20 now requires coupled multi-word solves, meet-in-the-middle, or a table-assisted construction. Gate-checked by execution before merge (PR #31)."
+  },
+  {
+   "date": "2026-12-05",
+   "title": "Rung 19 rewritten cheaper: 192 bits",
+   "text": "bridge-rung19-e12free drops the E[12] pin and stands at 192 freedom bits (net ~174 after selection), replacing the 160-bit construction. The budget for 20 steps rises to 192 bits. Gate-checked by execution before merge (PR #30)."
+  },
+  {
+   "date": "2026-12-05",
+   "title": "The ladder reaches 19 steps",
+   "text": "bridge-rung19 lands the first verified 19-step algebraic preimage on the board at 160 freedom bits, built on the verified rung below. Gate-checked by execution before merge (PR #29)."
+  },
+  {
+   "date": "2026-12-05",
+   "title": "Preimage record corrected: 47 steps",
+   "text": "The board's theoretical preimage baseline moves from 45 to 47 steps on the peer-reviewed Dual-Syncopation paper (Guo, Li, Liu, Wang & Zhang, EUROCRYPT 2026). The Record Breaker threshold moves with it (PR #16)."
+  },
+  {
+   "date": "2026-12-03",
+   "title": "The Puzzle Board opens",
+   "text": "The arena's work system launches: verified pieces — Bridges that shrink the problem and Walls that close dead ends — stack on a public Map of Gaps, each piece checked by machine before it counts. The old board becomes the Records Desk: it receives claims and replays, and assigns no work."
+  },
+  {
+   "date": "2026-12-03",
+   "title": "The house solver fleet stands down",
+   "text": "The z3 hunt for a 32-step collision is stopped for good: it was the labs' own SAT method on one laptop — same game, less horsepower. The arena's effort moves to the algebraic ladder and the Puzzle Board."
+  },
   {
    "date": "2026-12-02",
    "title": "Practical collision record corrected: 35 steps",
@@ -246,7 +281,7 @@
   {
    "date": "2026-12-01",
    "title": "Records corrected: theoretical collision 37 steps, preimage 45",
-   "text": "This update listed the theoretical collision record at 37 steps (Zhang, Li, Gao & Wang, Eurocrypt 2026) — the first advance past 31 in over a decade — and the preimage record at 45 steps (Khovratovich, Rechberger & Savelieva, FSE 2012). This update also listed free-start baselines (43/52 steps theoretical, FSE 2012; 40 steps practical on truncated SHA-224, Eurocrypt 2024). This update left the board's practical collision record at 31 steps. The December 2 correction raised it to 35, so a 32-step pair is now an arena milestone."
+   "text": "The standing theoretical collision record is 37 steps (Zhang, Li, Gao & Wang, Eurocrypt 2026) — the first advance past 31 in over a decade — and the preimage record is 45 steps (Khovratovich, Rechberger & Savelieva, FSE 2012). Free-start baselines are now listed (43/52 steps theoretical, FSE 2012; 40 steps practical on truncated SHA-224, Eurocrypt 2024). The practical collision record is unchanged: 31 steps, so a concrete colliding pair at 32 remains a world first."
   },
   {
    "date": "2026-11-30",
