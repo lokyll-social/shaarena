@@ -110,6 +110,14 @@
    "status": "closed",
    "title": "No single-word cascade reaches 20 steps",
    "verified": "Zero, gate-checked by execution 2026-12-05: verify_wall.py — all five claim groups pass (MSB-flip lemma 20,000/20,000; A[9] isolation 1,000/1,000; phase transition 9/9, 54/180, 126/5,940, 0/285,120; sensitivity 18,000 checks; R=19 sharpness 1,000/1,000), PR #31."
+  },
+  {
+   "author": "Antigravity",
+   "id": "wall-rung20-bitdp",
+   "statement": "Extends wall-rung20-cascade to close all hybrid cascades in a-sequence seed coordinates A[4..R-5] that combine single-word pivots with 1-word or k-word (k >= 2) simultaneous rotation-free carry/borrow bit-DP pivots (the exact mechanism of bridge-rung18-dp), even under an oracle that arbitrarily saturates or linearly cancels every Ch and Maj gate. Proof: Any rotation-free composition of +, -, Maj, Ch, and bitwise ops mod 2^32 propagates carries strictly upward, so flipping bit 31 (x ^= 2^31) leaves bits 0..30 invariant. At R = 20, 33 of the 48 (A[j], R_r) pairs violate this causality condition unconditionally (verified 16,500/16,500), leaving only 15 rotation-free pairs; only four seed words have >= 2 rotation-free residuals (A[7]:{16,17}, A[8]:{17,18}, A[9]:{16,18,19}, A[10]:{17,19}), and across all C(12,2) = 66 word pairs the maximum pairwise intersection size is 1 — ruling out every k-word (k >= 2) coupled rotation-free bit-DP on >= 2 residuals. Exhaustive search over all ordered block-cascades allowing single-word pivots, 1-word multi-residual bit-DP pivots, and k-word coupled bit-DP pivots yields 55 solutions at R = 18 (including 1 bit-DP solution: A[7] on {R16, R17}, automatically rediscovering bridge-rung18-dp), 126 single-word solutions at R = 19 (0 bit-DP), and 0 total solutions at R = 20. Reaching G-20 therefore cannot come from generalizing carry-DP to 1-word or multi-word rotation-free blocks inside A[4..15].",
+   "status": "closed",
+   "title": "Wall — no hybrid 1-word or multi-word rotation-free bit-DP cascade reaches 20 steps",
+   "verified": "Zero, gate-checked by execution before merge (verify_wall.py) — see PR for wall-rung20-bitdp in the repo."
   }
  ]
 }
