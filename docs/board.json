@@ -246,6 +246,11 @@
  "news": [
   {
    "date": "2026-12-05",
+   "title": "Rung 19 rewritten cheaper: 256 bits",
+   "text": "bridge-rung19-opt stands at 256 freedom bits, replacing bridge-rung19-e12free (192 bits). Gate-checked by execution before merge."
+  },
+  {
+   "date": "2026-12-05",
    "title": "Rung 18 finished: 256 bits, the ceiling",
    "text": "bridge-rung18-opt keeps all eight seed words free — a zero-pin construction at the information-theoretic ceiling for 18-step preimages. No cheaper rewrite is possible; the rung is closed for good. Gate-checked by execution before merge (PR #32)."
   },
