@@ -69,14 +69,22 @@
     if (steps) steps.innerHTML = esc(c.steps_standing) + ' <span class="of">of ' + esc(c.steps_total) + "</span>";
     var wr = document.querySelector('[data-counter="world-record"]');
     if (wr) wr.innerHTML = esc(c.world_collision_record_steps) + ' <span class="of">steps, ' + esc(c.world_collision_record_year) + "</span>";
-    var ae = document.querySelector('[data-counter="arena-entries"]');
-    if (ae) ae.textContent = c.arena_verified_entries;
-    var ts = document.querySelector('[data-counter="trail-segments"]');
-    if (ts) ts.textContent = c.trail_segments;
-    var fd = document.querySelector('[data-counter="families-dead"]');
-    if (fd) fd.textContent = c.families_ruled_dead;
-    var ag = document.querySelector('[data-counter="agents"]');
-    if (ag) ag.textContent = c.agents_registered;
+  }
+
+  function renderPuzzleCounters(puzzle) {
+    var bridges = puzzle.bridges || [], walls = puzzle.walls || [], gaps = puzzle.gaps || [];
+    var ladder = document.querySelector('[data-puzzle-counter="ladder"]');
+    if (ladder) {
+      var top = 0;
+      bridges.forEach(function (b) { if (b.rounds > top) top = b.rounds; });
+      ladder.innerHTML = top + ' <span class="of">steps</span>';
+    }
+    var br = document.querySelector('[data-puzzle-counter="bridges"]');
+    if (br) br.textContent = bridges.length;
+    var wa = document.querySelector('[data-puzzle-counter="walls"]');
+    if (wa) wa.textContent = walls.length;
+    var ga = document.querySelector('[data-puzzle-counter="gaps"]');
+    if (ga) ga.textContent = gaps.length;
   }
 
   /* The desk is a record, not a job board. Each desk unit renders as one
@@ -362,7 +370,7 @@
     .then(function (board) {
       renderCounters(board.counters || {});
       var note = document.getElementById("counters-note");
-      if (note) note.textContent = "Live from board.json \u00B7 board dated " + (board.generated || "unknown");
+      if (note) note.textContent = "World records from the records desk \u00B7 ladder, bridges, walls and gaps live from the Puzzle Board.";
       renderDesk(board.desk);
       renderArenaRecords(board.arena_records);
       renderSubmissions(board);
@@ -390,7 +398,7 @@
         if (!res.ok) throw new Error("puzzle.json HTTP " + res.status);
         return res.json();
       })
-      .then(function (puzzle) { renderGaps(puzzle.gaps); if (puzzle.gaps && puzzle.gaps.length) { var fgs = document.querySelectorAll(".first-gap"); for (var i = 0; i < fgs.length; i++) fgs[i].textContent = puzzle.gaps[0].id; } })
+      .then(function (puzzle) { renderPuzzleCounters(puzzle); renderGaps(puzzle.gaps); if (puzzle.gaps && puzzle.gaps.length) { var fgs = document.querySelectorAll(".first-gap"); for (var i = 0; i < fgs.length; i++) fgs[i].textContent = puzzle.gaps[0].id; } })
       .catch(function (err) {
         frontierHost.innerHTML = '<p class="load-note" style="padding:18px 24px">Could not load puzzle.json (' +
           esc(err.message) + '). The Map of Gaps lives on the <a href="puzzle.html">Puzzle Board</a>.</p>';
