@@ -1,0 +1,312 @@
+{
+ "gap": "G-ROUTE",
+ "measured": "2026-12-02",
+ "rows": [
+  {
+   "base_s": 24.88,
+   "bit": 11,
+   "d_min": 4,
+   "measured_class": "REGRESSION",
+   "route": "ROTR7",
+   "treat_s": 114.04,
+   "word": "W15"
+  },
+  {
+   "base_s": 17.32,
+   "bit": 12,
+   "d_min": 5,
+   "measured_class": "REGRESSION",
+   "route": "ROTR7",
+   "treat_s": 52.71,
+   "word": "W15"
+  },
+  {
+   "base_s": 21.07,
+   "bit": 13,
+   "d_min": 6,
+   "measured_class": "REGRESSION",
+   "route": "ROTR7",
+   "treat_s": 54.83,
+   "word": "W15"
+  },
+  {
+   "base_s": 22.11,
+   "bit": 14,
+   "d_min": 7,
+   "measured_class": "REGRESSION",
+   "route": "ROTR7",
+   "treat_s": 37.27,
+   "word": "W15"
+  },
+  {
+   "base_s": 31.08,
+   "bit": 15,
+   "d_min": 8,
+   "measured_class": "WIN",
+   "route": "ROTR7",
+   "treat_s": 5.15,
+   "word": "W15"
+  },
+  {
+   "base_s": 32.35,
+   "bit": 16,
+   "d_min": 9,
+   "measured_class": "WIN",
+   "route": "ROTR7",
+   "treat_s": 8.98,
+   "word": "W15"
+  },
+  {
+   "base_s": 92.49,
+   "bit": 17,
+   "d_min": 10,
+   "measured_class": "WIN",
+   "route": "ROTR7",
+   "treat_s": 5.27,
+   "word": "W15"
+  },
+  {
+   "base_s": 23.03,
+   "bit": 22,
+   "d_min": 4,
+   "measured_class": "REGRESSION",
+   "route": "ROTR18",
+   "treat_s": 42.41,
+   "word": "W15"
+  },
+  {
+   "base_s": 61.16,
+   "bit": 23,
+   "d_min": 5,
+   "measured_class": "PARITY",
+   "route": "ROTR18",
+   "treat_s": 52.7,
+   "word": "W15"
+  },
+  {
+   "base_s": 27.12,
+   "bit": 24,
+   "d_min": 6,
+   "measured_class": "REGRESSION",
+   "route": "ROTR18",
+   "treat_s": 36.17,
+   "word": "W15"
+  },
+  {
+   "base_s": 58.19,
+   "bit": 25,
+   "d_min": 7,
+   "measured_class": "REGRESSION",
+   "route": "ROTR18",
+   "treat_s": 110.4,
+   "word": "W15"
+  },
+  {
+   "base_s": 21.03,
+   "bit": 26,
+   "d_min": 8,
+   "measured_class": "REGRESSION",
+   "route": "ROTR18",
+   "treat_s": "TO",
+   "word": "W15"
+  },
+  {
+   "base_s": 49.66,
+   "bit": 27,
+   "d_min": 9,
+   "measured_class": "PARITY",
+   "route": "ROTR18",
+   "treat_s": 45.81,
+   "word": "W15"
+  },
+  {
+   "base_s": 50.31,
+   "bit": 28,
+   "d_min": 10,
+   "measured_class": "PARITY",
+   "route": "ROTR18",
+   "treat_s": 43.31,
+   "word": "W15"
+  },
+  {
+   "base_s": 60.0,
+   "bit": 29,
+   "d_min": 11,
+   "measured_class": "REGRESSION",
+   "route": "ROTR18",
+   "treat_s": "TO",
+   "word": "W15"
+  },
+  {
+   "base_s": 27.15,
+   "bit": 30,
+   "d_min": 12,
+   "measured_class": "REGRESSION",
+   "route": "ROTR18",
+   "treat_s": "TO",
+   "word": "W15"
+  },
+  {
+   "base_s": 57.25,
+   "bit": 31,
+   "d_min": 13,
+   "measured_class": "PARITY",
+   "route": "ROTR18",
+   "treat_s": 69.91,
+   "word": "W15"
+  },
+  {
+   "base_s": 9.63,
+   "bit": 11,
+   "d_min": 4,
+   "measured_class": "FAST WIN",
+   "route": "ROTR7",
+   "treat_s": 0.48,
+   "word": "W14"
+  },
+  {
+   "base_s": 9.84,
+   "bit": 12,
+   "d_min": 5,
+   "measured_class": "FAST WIN",
+   "route": "ROTR7",
+   "treat_s": 1.5,
+   "word": "W14"
+  },
+  {
+   "base_s": 23.21,
+   "bit": 13,
+   "d_min": 6,
+   "measured_class": "FAST WIN",
+   "route": "ROTR7",
+   "treat_s": 1.68,
+   "word": "W14"
+  },
+  {
+   "base_s": 54.44,
+   "bit": 14,
+   "d_min": 7,
+   "measured_class": "FAST WIN",
+   "route": "ROTR7",
+   "treat_s": 0.61,
+   "word": "W14"
+  },
+  {
+   "base_s": 32.44,
+   "bit": 15,
+   "d_min": 8,
+   "measured_class": "FAST WIN",
+   "route": "ROTR7",
+   "treat_s": 1.45,
+   "word": "W14"
+  },
+  {
+   "base_s": 17.72,
+   "bit": 16,
+   "d_min": 9,
+   "measured_class": "FAST WIN",
+   "route": "ROTR7",
+   "treat_s": 1.63,
+   "word": "W14"
+  },
+  {
+   "base_s": 54.92,
+   "bit": 17,
+   "d_min": 10,
+   "measured_class": "FAST WIN",
+   "route": "ROTR7",
+   "treat_s": 1.39,
+   "word": "W14"
+  },
+  {
+   "base_s": "TO",
+   "bit": 22,
+   "d_min": 4,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 0.61,
+   "word": "W14"
+  },
+  {
+   "base_s": "TO",
+   "bit": 23,
+   "d_min": 5,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 0.65,
+   "word": "W14"
+  },
+  {
+   "base_s": 61.91,
+   "bit": 24,
+   "d_min": 6,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 1.54,
+   "word": "W14"
+  },
+  {
+   "base_s": 25.32,
+   "bit": 25,
+   "d_min": 7,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 0.62,
+   "word": "W14"
+  },
+  {
+   "base_s": 59.05,
+   "bit": 26,
+   "d_min": 8,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 1.6,
+   "word": "W14"
+  },
+  {
+   "base_s": "TO",
+   "bit": 27,
+   "d_min": 9,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 1.53,
+   "word": "W14"
+  },
+  {
+   "base_s": "TO",
+   "bit": 28,
+   "d_min": 10,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 1.58,
+   "word": "W14"
+  },
+  {
+   "base_s": "TO",
+   "bit": 29,
+   "d_min": 11,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 0.54,
+   "word": "W14"
+  },
+  {
+   "base_s": 22.82,
+   "bit": 30,
+   "d_min": 12,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 1.59,
+   "word": "W14"
+  },
+  {
+   "base_s": 20.21,
+   "bit": 31,
+   "d_min": 13,
+   "measured_class": "FAST WIN",
+   "route": "ROTR18",
+   "treat_s": 1.54,
+   "word": "W14"
+  }
+ ]
+}
