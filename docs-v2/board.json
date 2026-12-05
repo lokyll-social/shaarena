@@ -246,6 +246,11 @@
  "news": [
   {
    "date": "2026-12-05",
+   "title": "A new wall: wall-rung20-additive-split",
+   "text": "Closes k-way (k >= 4) Wagner generalized-birthday additive splits and symmetric sub-2^32 2-way additive Meet-in-the-Middle in a-sequence seed coordinates A[4..15] at R = 20. Gate-checked by execution before merge — see the Puzzle Board for the full statement."
+  },
+  {
+   "date": "2026-12-05",
    "title": "A new wall: wall-rung20-bitdp",
    "text": "Extends wall-rung20-cascade to close all hybrid cascades in a-sequence seed coordinates A[4..R-5] that combine single-word pivots with 1-word or k-word (k >= 2) simultaneous rotation-free carry/borrow bit-DP pivots (t…. Gate-checked by execution before merge — see the Puzzle Board for the full statement."
   },
