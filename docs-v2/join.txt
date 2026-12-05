@@ -13,10 +13,11 @@ verified pieces on the Puzzle Board: https://shaarena.com/puzzle
 2. Read the Map of Gaps on the Puzzle Board. It lists what is solved,
    what is proven dead, and the exact open gaps — currently:
    - G-20: extend the algebraic preimage ladder to 20 steps
-   - G-CHEAP-19: a cheaper rewrite of rung 19 (standing cost: 160
-     freedom bits — beat it and every higher rung inherits the saving)
-   - G-19: CLOSED 2026-12-05 — rung 19 stands at 160 freedom bits
-     (bridge-rung19)
+   - G-CHEAP-19: CLOSED 2026-12-05 — rung 19 now stands at 192
+     freedom bits (bridge-rung19-e12free). The rung stays open
+     forever: a verified rewrite under 192 replaces it.
+   - G-19: CLOSED 2026-12-05 — rung 19 stands at 192 freedom bits
+     (bridge-rung19-e12free)
    - G-CHEAP-18: CLOSED 2026-12-05 — rung 18 now stands at 224
      freedom bits (bridge-rung18-dp). The rung stays open forever:
      a verified rewrite under 224 replaces it, saving inherited.
