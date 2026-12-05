@@ -1,0 +1,1196 @@
+{
+  "piece_id": "mechanism-groute-isolation",
+  "gap": "G-ROUTE",
+  "commitment_sha256": "61a821a2d0291840a1d56ba9de35da4d7431e6113dd7533813b326d88be1effc",
+  "rule": "Enumerate clean Rule-3 expansion channels (t in 16..30 outside window, all other words quiet in Pair A). For each channel, compute carry depth d0 = T[0], second-bit isolation gap gap10 = inf (if len(T)==1 DIRECT) else T[1]-T[0], and net margin M = inf (if DIRECT or d0==0) else gap10 - 2*d0. Map M=inf -> FAST WIN, M>=11 -> WIN, 8<=M<=10 -> PARITY, M<=7 -> REGRESSION; take the strongest (fastest) clean channel.",
+  "heldout_count": 34,
+  "falsifiers": [
+    {
+      "word": "W15",
+      "bit": 14,
+      "predicted_class": "REGRESSION",
+      "d_min": 7,
+      "attaining_route": "ROTR7",
+      "governing_entry": "sigma0",
+      "governing_gap10": 4,
+      "governing_margin": -10,
+      "rationale": "Deep ROTR7 4-bit close-pair trap (d0=7, gap10=4, M=-10) must regress"
+    },
+    {
+      "word": "W15",
+      "bit": 30,
+      "predicted_class": "REGRESSION",
+      "d_min": 12,
+      "attaining_route": "ROTR18",
+      "governing_entry": "sigma0",
+      "governing_gap10": 11,
+      "governing_margin": -13,
+      "rationale": "Deep ROTR18 carry chain (d0=12, gap10=11, M=-13) adjacent to k=0..2 must regress"
+    },
+    {
+      "word": "W14",
+      "bit": 14,
+      "predicted_class": "FAST WIN",
+      "d_min": 7,
+      "attaining_route": "ROTR7",
+      "governing_entry": "DIRECT",
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "rationale": "Matched-bit contrast with W15[14]: t=30 DIRECT channel (gap10=inf) must fast-win despite t=29 ROTR7 d0=7"
+    },
+    {
+      "word": "W14",
+      "bit": 15,
+      "predicted_class": "FAST WIN",
+      "d_min": 8,
+      "attaining_route": "ROTR7",
+      "governing_entry": "DIRECT",
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "rationale": "Interior W14 bit (below measured k=18..21): t=30 DIRECT channel (gap10=inf) must fast-win despite t=29 ROTR7 d0=8"
+    }
+  ],
+  "by_key": {
+    "W15:11": "REGRESSION",
+    "W15:12": "REGRESSION",
+    "W15:13": "REGRESSION",
+    "W15:14": "REGRESSION",
+    "W15:15": "REGRESSION",
+    "W15:16": "REGRESSION",
+    "W15:17": "REGRESSION",
+    "W15:22": "REGRESSION",
+    "W15:23": "REGRESSION",
+    "W15:24": "REGRESSION",
+    "W15:25": "REGRESSION",
+    "W15:26": "REGRESSION",
+    "W15:27": "REGRESSION",
+    "W15:28": "REGRESSION",
+    "W15:29": "REGRESSION",
+    "W15:30": "REGRESSION",
+    "W15:31": "REGRESSION",
+    "W14:11": "FAST WIN",
+    "W14:12": "FAST WIN",
+    "W14:13": "FAST WIN",
+    "W14:14": "FAST WIN",
+    "W14:15": "FAST WIN",
+    "W14:16": "FAST WIN",
+    "W14:17": "FAST WIN",
+    "W14:22": "FAST WIN",
+    "W14:23": "FAST WIN",
+    "W14:24": "FAST WIN",
+    "W14:25": "FAST WIN",
+    "W14:26": "FAST WIN",
+    "W14:27": "FAST WIN",
+    "W14:28": "FAST WIN",
+    "W14:29": "FAST WIN",
+    "W14:30": "FAST WIN",
+    "W14:31": "FAST WIN"
+  },
+  "predictions": [
+    {
+      "word": "W15",
+      "bit": 11,
+      "d_min": 4,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 4,
+      "governing_gap10": 4,
+      "governing_margin": -4,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 4,
+          "image_bits": [
+            4,
+            8,
+            25
+          ],
+          "gap10": 4,
+          "margin": -4,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 12,
+      "d_min": 5,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 5,
+      "governing_gap10": 4,
+      "governing_margin": -6,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 5,
+          "image_bits": [
+            5,
+            9,
+            26
+          ],
+          "gap10": 4,
+          "margin": -6,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 13,
+      "d_min": 6,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 6,
+      "governing_gap10": 4,
+      "governing_margin": -8,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 6,
+          "image_bits": [
+            6,
+            10,
+            27
+          ],
+          "gap10": 4,
+          "margin": -8,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 14,
+      "d_min": 7,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 7,
+      "governing_gap10": 4,
+      "governing_margin": -10,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 7,
+          "image_bits": [
+            7,
+            11,
+            28
+          ],
+          "gap10": 4,
+          "margin": -10,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 15,
+      "d_min": 8,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 8,
+      "governing_gap10": 4,
+      "governing_margin": -12,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 8,
+          "image_bits": [
+            8,
+            12,
+            29
+          ],
+          "gap10": 4,
+          "margin": -12,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 16,
+      "d_min": 9,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 9,
+      "governing_gap10": 4,
+      "governing_margin": -14,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 9,
+          "image_bits": [
+            9,
+            13,
+            30
+          ],
+          "gap10": 4,
+          "margin": -14,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 17,
+      "d_min": 10,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 10,
+      "governing_gap10": 4,
+      "governing_margin": -16,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 10,
+          "image_bits": [
+            10,
+            14,
+            31
+          ],
+          "gap10": 4,
+          "margin": -16,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 22,
+      "d_min": 4,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 4,
+      "governing_gap10": 11,
+      "governing_margin": 3,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 4,
+          "image_bits": [
+            4,
+            15,
+            19
+          ],
+          "gap10": 11,
+          "margin": 3,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 23,
+      "d_min": 5,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 5,
+      "governing_gap10": 11,
+      "governing_margin": 1,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 5,
+          "image_bits": [
+            5,
+            16,
+            20
+          ],
+          "gap10": 11,
+          "margin": 1,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 24,
+      "d_min": 6,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 6,
+      "governing_gap10": 11,
+      "governing_margin": -1,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 6,
+          "image_bits": [
+            6,
+            17,
+            21
+          ],
+          "gap10": 11,
+          "margin": -1,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 25,
+      "d_min": 7,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 7,
+      "governing_gap10": 11,
+      "governing_margin": -3,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 7,
+          "image_bits": [
+            7,
+            18,
+            22
+          ],
+          "gap10": 11,
+          "margin": -3,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 26,
+      "d_min": 8,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 8,
+      "governing_gap10": 11,
+      "governing_margin": -5,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 8,
+          "image_bits": [
+            8,
+            19,
+            23
+          ],
+          "gap10": 11,
+          "margin": -5,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 27,
+      "d_min": 9,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 9,
+      "governing_gap10": 11,
+      "governing_margin": -7,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 9,
+          "image_bits": [
+            9,
+            20,
+            24
+          ],
+          "gap10": 11,
+          "margin": -7,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 28,
+      "d_min": 10,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 10,
+      "governing_gap10": 11,
+      "governing_margin": -9,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 10,
+          "image_bits": [
+            10,
+            21,
+            25
+          ],
+          "gap10": 11,
+          "margin": -9,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 29,
+      "d_min": 11,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 11,
+      "governing_gap10": 11,
+      "governing_margin": -11,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 11,
+          "image_bits": [
+            11,
+            22,
+            26
+          ],
+          "gap10": 11,
+          "margin": -11,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 30,
+      "d_min": 12,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 12,
+      "governing_gap10": 11,
+      "governing_margin": -13,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 12,
+          "image_bits": [
+            12,
+            23,
+            27
+          ],
+          "gap10": 11,
+          "margin": -13,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W15",
+      "bit": 31,
+      "d_min": 13,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "sigma0",
+      "governing_d0": 13,
+      "governing_gap10": 11,
+      "governing_margin": -15,
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "sigma0",
+          "d0": 13,
+          "image_bits": [
+            13,
+            24,
+            28
+          ],
+          "gap10": 11,
+          "margin": -15,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "REGRESSION"
+    },
+    {
+      "word": "W14",
+      "bit": 11,
+      "d_min": 4,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 11,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 11,
+          "image_bits": [
+            11
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 4,
+          "image_bits": [
+            4,
+            8,
+            25
+          ],
+          "gap10": 4,
+          "margin": -4,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 12,
+      "d_min": 5,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 12,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 12,
+          "image_bits": [
+            12
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 5,
+          "image_bits": [
+            5,
+            9,
+            26
+          ],
+          "gap10": 4,
+          "margin": -6,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 13,
+      "d_min": 6,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 13,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 13,
+          "image_bits": [
+            13
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 6,
+          "image_bits": [
+            6,
+            10,
+            27
+          ],
+          "gap10": 4,
+          "margin": -8,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 14,
+      "d_min": 7,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 14,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 14,
+          "image_bits": [
+            14
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 7,
+          "image_bits": [
+            7,
+            11,
+            28
+          ],
+          "gap10": 4,
+          "margin": -10,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 15,
+      "d_min": 8,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 15,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 15,
+          "image_bits": [
+            15
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 8,
+          "image_bits": [
+            8,
+            12,
+            29
+          ],
+          "gap10": 4,
+          "margin": -12,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 16,
+      "d_min": 9,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 16,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 16,
+          "image_bits": [
+            16
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 9,
+          "image_bits": [
+            9,
+            13,
+            30
+          ],
+          "gap10": 4,
+          "margin": -14,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 17,
+      "d_min": 10,
+      "attaining_route": "ROTR7",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 17,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 17,
+          "image_bits": [
+            17
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 10,
+          "image_bits": [
+            10,
+            14,
+            31
+          ],
+          "gap10": 4,
+          "margin": -16,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 22,
+      "d_min": 4,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 22,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 22,
+          "image_bits": [
+            22
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 4,
+          "image_bits": [
+            4,
+            15,
+            19
+          ],
+          "gap10": 11,
+          "margin": 3,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 23,
+      "d_min": 5,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 23,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 23,
+          "image_bits": [
+            23
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 5,
+          "image_bits": [
+            5,
+            16,
+            20
+          ],
+          "gap10": 11,
+          "margin": 1,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 24,
+      "d_min": 6,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 24,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 24,
+          "image_bits": [
+            24
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 6,
+          "image_bits": [
+            6,
+            17,
+            21
+          ],
+          "gap10": 11,
+          "margin": -1,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 25,
+      "d_min": 7,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 25,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 25,
+          "image_bits": [
+            25
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 7,
+          "image_bits": [
+            7,
+            18,
+            22
+          ],
+          "gap10": 11,
+          "margin": -3,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 26,
+      "d_min": 8,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 26,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 26,
+          "image_bits": [
+            26
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 8,
+          "image_bits": [
+            8,
+            19,
+            23
+          ],
+          "gap10": 11,
+          "margin": -5,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 27,
+      "d_min": 9,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 27,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 27,
+          "image_bits": [
+            27
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 9,
+          "image_bits": [
+            9,
+            20,
+            24
+          ],
+          "gap10": 11,
+          "margin": -7,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 28,
+      "d_min": 10,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 28,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 28,
+          "image_bits": [
+            28
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 10,
+          "image_bits": [
+            10,
+            21,
+            25
+          ],
+          "gap10": 11,
+          "margin": -9,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 29,
+      "d_min": 11,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 29,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 29,
+          "image_bits": [
+            29
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 11,
+          "image_bits": [
+            11,
+            22,
+            26
+          ],
+          "gap10": 11,
+          "margin": -11,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 30,
+      "d_min": 12,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 30,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 30,
+          "image_bits": [
+            30
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 12,
+          "image_bits": [
+            12,
+            23,
+            27
+          ],
+          "gap10": 11,
+          "margin": -13,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    },
+    {
+      "word": "W14",
+      "bit": 31,
+      "d_min": 13,
+      "attaining_route": "ROTR18",
+      "governing_round": 30,
+      "governing_entry": "DIRECT",
+      "governing_d0": 31,
+      "governing_gap10": "inf",
+      "governing_margin": "inf",
+      "clean_channels": [
+        {
+          "round": 30,
+          "entry": "DIRECT",
+          "d0": 31,
+          "image_bits": [
+            31
+          ],
+          "gap10": "inf",
+          "margin": "inf",
+          "channel_class": "FAST WIN"
+        },
+        {
+          "round": 29,
+          "entry": "sigma0",
+          "d0": 13,
+          "image_bits": [
+            13,
+            24,
+            28
+          ],
+          "gap10": 11,
+          "margin": -15,
+          "channel_class": "REGRESSION"
+        }
+      ],
+      "predicted_class": "FAST WIN"
+    }
+  ]
+}
