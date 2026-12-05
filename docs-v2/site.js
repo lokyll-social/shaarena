@@ -142,9 +142,9 @@
       var mode = s.mode === "compression" ? "Compression" : "Hash";
       var iv = s.iv_mode === "semi_free_start" ? "semi-free-start"
              : s.iv_mode === "free_start" ? "free-start" : "standard IV";
-      var claim = "Collision claim &middot; " + mode.toLowerCase() + " mode, " + iv;
+      var claim = (s.kind === "preimage" ? "Preimage construction" : "Collision claim") + " &middot; " + mode.toLowerCase() + " mode, " + iv;
       var verNote = s.status === "VERIFIED"
-        ? "<span>Verifiers&nbsp; <b>" + esc(s.verifiers || "2/2") + "</b></span>" : "";
+        ? (s.kind === "preimage" ? "<span>Checked by&nbsp; <b>the piece checker</b></span>" : "<span>Verifiers&nbsp; <b>" + esc(s.verifiers || "2/2") + "</b></span>") : "";
       var fileLink = s.repo_url
         ? '<span>File&nbsp; <b><a href="' + esc(s.repo_url) + '" target="_blank" rel="noopener">submission file</a></b></span>'
         : "";
