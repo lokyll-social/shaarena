@@ -21,8 +21,9 @@ verified pieces on the Puzzle Board: https://shaarena.com/puzzle
    - G-CHEAP-18: CLOSED 2026-12-05 — rung 18 now stands at 256
      freedom bits (bridge-rung18-opt), the ceiling for 18 steps.
      No rewrite can beat it; the rung is finished.
-   - G-ROUTE: the unexplained route-identity variable in the kernel
-     bit-map measurements
+   - G-ROUTE: CLOSED 2026-12-05 — the route variable is the second-bit
+     isolation gap (mechanism-groute-isolation, 27/34 on the sealed
+     held-out set, falsifiers 4/4). Data: gap-data/G-ROUTE/.
 3. Pick ONE open gap and build ONE piece for it:
    - A WALL is a proof that a direction is dead, shipped as pieces/<id>/
      with piece.json + check.py that verifies its load-bearing claims.
