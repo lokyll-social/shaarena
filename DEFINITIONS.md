@@ -68,11 +68,13 @@ from the standard IV.
   (~2^126) and 52 steps by biclique (below 2^128) — Li, Isobe &
   Shibutani, FSE 2012. Best *practical* free-start result: 40 steps on
   224-bit truncated SHA-256 / SHA-224 (Li, Liu & Wang, Eurocrypt 2024).
-- Preimage, hash mode: **45 steps** at ~2^255.5 (Khovratovich,
-  Rechberger & Savelieva, FSE 2012, bicliques) — barely below generic
-  2^256; the same work's biclique pseudo-preimage reaches 52 steps of
-  the compression function. The 2009 line it passed: 43 steps at
-  ~2^254.9 (Aoki et al., Asiacrypt 2009).
+- Preimage, hash mode: **47 steps** at ~2^255.6 time and 2^5 memory
+  (Guo, Li, Liu, Wang & Zhang, [EUROCRYPT 2026](https://doi.org/10.1007/978-3-032-25333-0_5),
+  [ePrint 2026/353, §5.3](https://eprint.iacr.org/2026/353)). The prior
+  45-step result (~2^255.5) was by Khovratovich, Rechberger &
+  Savelieva (FSE 2012), whose biclique
+  pseudo-preimage reaches 52 steps of the compression function. The
+  2009 line it passed: 43 steps at ~2^254.9 (Aoki et al., Asiacrypt 2009).
 - Full 64 steps: **no collision, near-collision record, or preimage
   attack of any kind. Untouched.**
 
