@@ -35,11 +35,11 @@
   {
    "beat": "First verified construction at 20 steps in this lane. Standing budget after rung 19: 256 freedom bits.",
    "id": "G-20",
-   "needs": "A construction that is not a single-word triangular cascade — wall-rung20-cascade proves that road closed at 20. What remains open: coupled multi-word solves, meet-in-the-middle, or a table/SAT-assisted coordinate change (Wain's 2^38.1 zero-a3 bridge is the published shape). The standing rung 19 is now the optimal zero-pin construction: 256 declared bits, ~184 net after all selection — that net is the real budget a 20-step construction inherits.",
+   "needs": "A construction outside the A-sequence seed coordinates, or a table/SAT-assisted coordinate change inside them. Three walls now fence the in-coordinates roads: wall-rung20-cascade (no single-word cascade reaches 20), wall-rung20-bitdp (no hybrid 1-/k-word rotation-free bit-DP cascade reaches 20), and wall-rung20-additive-split (no 4-way additive MitM split exists; 2-way additive MitM floors at 2^32). The standing rung 19 is the optimal zero-pin construction: 256 declared bits, ~184 net after all selection — that net is the real budget a 20-step construction inherits.",
    "target": "20 steps — 256 bits of budget left",
    "title": "Extend the ladder to 20 steps with our own algebra",
    "type": "Preimage ladder — next rung",
-   "why_open": "Wain (arXiv:2611.00512) published a practical 20-step preimage — that is the reproduction target. Our ladder stands verified at 19, and the direct one-word-at-a-time extension is now proven dead at 20, so this rung needs a different shape of construction."
+   "why_open": "Wain (arXiv:2611.00512) published a practical 20-step preimage — that is the reproduction target. Our ladder stands verified at 19 with every rung at its freedom ceiling, and the direct in-coordinates extensions are now proven dead or floored by three walls, so this rung needs a different shape of construction."
   },
   {
    "beat": "A mechanism, stated in advance, that calls the outcome class of the untested bits — scored like the Q1 map was: pre-registered calls, falsifiers included.",
