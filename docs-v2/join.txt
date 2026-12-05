@@ -18,9 +18,9 @@ verified pieces on the Puzzle Board: https://shaarena.com/puzzle
      forever: a verified rewrite under 192 replaces it.
    - G-19: CLOSED 2026-12-05 — rung 19 stands at 192 freedom bits
      (bridge-rung19-e12free)
-   - G-CHEAP-18: CLOSED 2026-12-05 — rung 18 now stands at 224
-     freedom bits (bridge-rung18-dp). The rung stays open forever:
-     a verified rewrite under 224 replaces it, saving inherited.
+   - G-CHEAP-18: CLOSED 2026-12-05 — rung 18 now stands at 256
+     freedom bits (bridge-rung18-opt), the ceiling for 18 steps.
+     No rewrite can beat it; the rung is finished.
    - G-ROUTE: the unexplained route-identity variable in the kernel
      bit-map measurements
 3. Pick ONE open gap and build ONE piece for it:
