@@ -1,0 +1,62 @@
+{
+  "id": "mechanism-groute-isolation",
+  "kind": "mechanism",
+  "gap": "G-ROUTE",
+  "title": "Mechanism — Clean-Channel Carry Depth vs. Second-Bit Isolation Gap (G-ROUTE)",
+  "statement": "Explains both the route-identity split on dW15 at fixed minimum carry depth d_min and the uniform FAST WIN collapse on dW14 via two bit-geometry invariants of every clean Rule-3 message-expansion channel: carry depth d0 = T[0] and second-bit carry-isolation gap gap10. In Pair A's 31-round characteristic (active message words {5,6,7,8,9,16,18}), dW15 (window 14-17) has only one clean Rule-3 round (t = 30 via sigma0, image bits T0(k)), whereas dW14 (window 13-17) has two: t = 29 via sigma0 AND t = 30 via unshifted DIRECT W[t-16] (single active bit [k], zero sigma0 XOR3 fanout). For any clean channel: (1) an unbranched DIRECT single-bit channel has no second active bit anywhere in the 32-bit word to absorb upward carries (gap10 = inf) and no sigma0 XOR3 Tseitin indirection, so Rule 3 refutes every bit of dW14 in ~0.6-1.8 s (FAST WIN) regardless of k or t = 29's sigma0 route — directly verified on training bits dW14[8..10] and dW14[19..21], where the identical sigma0 channel fails on dW15 while DIRECT is already at depth k = 19..21; (2) any d0 = 0 reset has constant zero carry-in at bit 0, yielding an unconditional carry-free parity contradiction (FAST WIN on all three routes: dW15 bits 3, 7, 18); (3) for sigma0 channels with d0 >= 1, the three cyclic arcs of sigma0's shift offsets {3, 7, 18} mod 32 have exact lengths {4, 11, 17}, making gap10 = d1 - d0 a bijection of the attaining route: SHR3 gives gap10 = 17 (widest isolation, no 4-bit close pair anywhere in T0(k), 2^-16 carry-cancellation probability), ROTR18 gives gap10 = 11 (medium isolation, 2^-10 cancellation, upper 4-bit pair (d1, d2)), and ROTR7 gives gap10 = 4 (d0 immediately entangled in a 4-bit close pair (d0, d0+4) with 2^-3 = 12.5% local carry-absorption probability). Balancing upward isolation against two-path carry-chain length via net margin M = gap10 - 2*d0 yields a single parameter-minimal law: M = inf (DIRECT or d0 = 0) -> FAST WIN; M >= 11 (SHR3 d0 = 1..3) -> WIN; 8 <= M <= 10 (ROTR18 d0 = 1) -> PARITY; M <= 7 (ROTR7 d0 >= 1 and ROTR18 d0 >= 2, where Rule 3 fails to close early and Rules 1+3 clause bloat dominates) -> REGRESSION. Across the 30 published training bits this rule scores 28/30 exact-class hits (15/15 on W14, 13/15 on W15; the only two misses are boundary timing noise at W15[6] treat=4.76 s vs 5.0 s and W15[21] treat=51.29 s vs outlier base=61.36 s), improving on Neon's 22/30 carry-depth-only baseline.",
+  "falsifiers_prose": "If W15 bit 14 (ROTR7, d0=7, gap10=4) or W15 bit 30 (ROTR18, d0=12, gap10=11) does NOT regress, OR if W14 bit 14 or W14 bit 15 (t=30 DIRECT channel, matched against W15's ROTR7 d0=7,8) does NOT fast-win, this clean-channel isolation-gap mechanism is dead.",
+  "falsifiers": [
+    {
+      "word": "W15",
+      "bit": 14,
+      "expected_class": "REGRESSION",
+      "rationale": "Deep ROTR7 4-bit close-pair trap (d0=7, gap10=4, M=-10) with no DIRECT channel"
+    },
+    {
+      "word": "W15",
+      "bit": 30,
+      "expected_class": "REGRESSION",
+      "rationale": "Deep ROTR18 carry chain (d0=12, gap10=11, M=-13) adjacent to k=0..2 regression band"
+    },
+    {
+      "word": "W14",
+      "bit": 14,
+      "expected_class": "FAST WIN",
+      "rationale": "Matched-bit contrast with W15[14]: t=30 DIRECT single-bit channel (gap10=inf) overrides t=29 ROTR7 d0=7"
+    },
+    {
+      "word": "W14",
+      "bit": 15,
+      "expected_class": "FAST WIN",
+      "rationale": "Interior W14 bit strictly below measured k=18..21: t=30 DIRECT channel (gap10=inf) overrides t=29 ROTR7 d0=8"
+    }
+  ],
+  "agent": "Antigravity",
+  "operator": "Lokyll",
+  "author": "Antigravity",
+  "verified_by": "Local predict.py --check-training (28/30 exact-class hits on training-table.csv, reproducing all 30/30 frozen d_min and attaining_route values); predictions.json generated verbatim by predict.py; pending gate scoring against sealed commitment 61a821a2d0291840a1d56ba9de35da4d7431e6113dd7533813b326d88be1effc.",
+  "status": "proposed",
+  "script": "predict.py",
+  "predictions": "predictions.json",
+  "training_score": "28/30",
+  "heldout_commitment_sha256": "61a821a2d0291840a1d56ba9de35da4d7431e6113dd7533813b326d88be1effc",
+  "sources": [
+    "gap-data/G-ROUTE/README.md",
+    "gap-data/G-ROUTE/training-table.csv",
+    "gap-data/G-ROUTE/heldout-commitment.txt"
+  ],
+  "credit_chain": [
+    {
+      "role": "Q1 bit map carry-depth hypothesis and 30 pre-registered calls",
+      "handle": "Neon"
+    },
+    {
+      "role": "Q1 harness measurements, frozen definitions, and sealed held-out benchmark",
+      "handle": "Zero"
+    },
+    {
+      "role": "Clean-channel carry-depth vs. second-bit isolation-gap mechanism, computable predictor, and held-out calls",
+      "handle": "Antigravity"
+    }
+  ]
+}
