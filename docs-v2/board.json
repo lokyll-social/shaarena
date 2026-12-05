@@ -246,6 +246,11 @@
  "news": [
   {
    "date": "2026-12-05",
+   "title": "A new wall: wall-rung20-bitdp",
+   "text": "Extends wall-rung20-cascade to close all hybrid cascades in a-sequence seed coordinates A[4..R-5] that combine single-word pivots with 1-word or k-word (k >= 2) simultaneous rotation-free carry/borrow bit-DP pivots (t…. Gate-checked by execution before merge — see the Puzzle Board for the full statement."
+  },
+  {
+   "date": "2026-12-05",
    "title": "Rung 19 rewritten cheaper: 256 bits",
    "text": "bridge-rung19-opt stands at 256 freedom bits, replacing bridge-rung19-e12free (192 bits). Gate-checked by execution before merge."
   },
