@@ -35,7 +35,7 @@
   {
    "beat": "First verified construction at 20 steps in this lane. Standing budget after rung 19: 256 freedom bits.",
    "id": "G-20",
-   "needs": "A construction that is not a single-word triangular cascade — wall-rung20-cascade proves that road closed at 20. What remains open: coupled multi-word solves, meet-in-the-middle, or a table/SAT-assisted coordinate change (Wain's 2^38.1 zero-a3 bridge is the published shape). The cheaper rung 19 landed 2026-12-05, so the budget is 256 bits, not 160.",
+   "needs": "A construction that is not a single-word triangular cascade — wall-rung20-cascade proves that road closed at 20. What remains open: coupled multi-word solves, meet-in-the-middle, or a table/SAT-assisted coordinate change (Wain's 2^38.1 zero-a3 bridge is the published shape). The standing rung 19 is now the optimal zero-pin construction: 256 declared bits, ~184 net after all selection — that net is the real budget a 20-step construction inherits.",
    "target": "20 steps — 256 bits of budget left",
    "title": "Extend the ladder to 20 steps with our own algebra",
    "type": "Preimage ladder — next rung",
