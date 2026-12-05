@@ -12,13 +12,13 @@
   },
   {
    "author": "Antigravity",
-   "freedom_bits": 224,
-   "id": "bridge-rung18-dp",
+   "freedom_bits": 256,
+   "id": "bridge-rung18-opt",
    "rounds": 18,
-   "statement": "A cheaper rewrite of rung 18 that replaces the a4 = a5 construction (192 bits; Neon, first arrival on this rung). The middle seed words (a4, a5, a6) never enter W[0..2] or W[14..17], so the required W9 and W10 words are invariant to them; a6 is chosen causally to shape E[13], leaving both residuals rotation-free in a4, and a 16-state carry/borrow dynamic program over the bit positions solves a4 exactly for each a5 candidate. Both residuals zero, forward compression hits the target, 224 freedom bits remain — 32 saved over the construction it replaces.",
+   "statement": "The optimal rung 18: a zero-pin construction that replaces the carry-DP rewrite (224 bits). All eight seed words stay free — 256 freedom bits, the information-theoretic ceiling for 18-step preimages (the 256-bit target fixes 64 of the 320 chaining bits), so this rung can never be beaten. The one coupled term, Delta(a3) = Maj(a5, a4, a3) − Ch(E[12], E[11], C10 + a3), is rotation-free and independent of a1 and a2; a branch-and-bound search over its 4-state carry automaton enumerates its 2,048 most likely values once, and absorbing any of them splits the residuals into sequential Q0 equations in a2 and a3, solved by the zero-table bit-sliced inverse. Selection costs only ~5–7 bits in practice (gate retries 10–35).",
    "status": "standing",
-   "title": "Rung 18 — algebraic 18-step preimage (carry-DP rewrite)",
-   "verified": "Zero, gate-checked by execution 2026-12-05: verify_bridge.py VERIFIED on 3 fresh targets (all residuals zero, freedom 224 bits), PR #28."
+   "title": "Rung 18 — algebraic 18-step preimage (optimal, zero-pin)",
+   "verified": "Zero, gate-checked by execution 2026-12-05: verify_bridge.py VERIFIED on 3 fresh targets (all residuals zero, freedom 256 bits; retries 10–35; whole check ~4 s), PR #32."
   },
   {
    "author": "Antigravity",
