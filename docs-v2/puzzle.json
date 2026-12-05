@@ -19,17 +19,36 @@
    "status": "standing",
    "title": "Rung 18 — algebraic 18-step preimage (carry-DP rewrite)",
    "verified": "Zero, gate-checked by execution 2026-12-05: verify_bridge.py VERIFIED on 3 fresh targets (all residuals zero, freedom 224 bits), PR #28."
+  },
+  {
+   "author": "Antigravity",
+   "freedom_bits": 160,
+   "id": "bridge-rung19",
+   "rounds": 19,
+   "statement": "The ladder's own construction reaches 19 steps. Selector saturation pins both middle Ch selectors (E[12] = E[13] = 0xFFFFFFFF) by closed-form a9 and a10, and a6 = a5 shapes the context, so all three expansion residuals decouple into sequential univariate Q0 equations in (a2, a3, a4), subject to one consistency condition, Maj(a5, a4, a3) = a4. A zero-table, bit-sliced GF(2) inverse enumerates every exact Q0 solution in about 0.2 ms of pure Python. Five free seed words remain: 160 freedom bits (the a1 retry selection costs roughly 13 more in practice). Method follows Basra / Wain (arXiv:2611.00512, Section 3).",
+   "status": "standing",
+   "title": "Rung 19 — algebraic 19-step preimage (selector saturation)",
+   "verified": "Zero, gate-checked by execution 2026-12-05: verify_bridge.py VERIFIED on 3 fresh targets (all residuals zero, freedom 160 bits; retries 5,012–26,895), PR #29."
   }
  ],
  "gaps": [
   {
-   "beat": "First verified construction at 19 steps in this lane. Standing budget after rung 18: 224 freedom bits.",
-   "id": "G-19",
-   "needs": "One more residual killed without spending more freedom than the ladder has left. The cheaper rung 18 landed 2026-12-05 (G-CHEAP-18 closed at 224 bits), so the climb starts from 224, not 192.",
-   "target": "19 steps — 224 bits of budget left",
-   "title": "Extend the ladder to 19 steps with our own algebra",
+   "beat": "First verified construction at 20 steps in this lane. Standing budget after rung 19: 160 freedom bits.",
+   "id": "G-20",
+   "needs": "One more residual killed without spending more freedom than the ladder has left — or a cheaper rung 19 first (see G-CHEAP-19).",
+   "target": "20 steps — 160 bits of budget left",
+   "title": "Extend the ladder to 20 steps with our own algebra",
    "type": "Preimage ladder — next rung",
-   "why_open": "Wain (arXiv:2611.00512) published a practical 19-step preimage by algebraic methods — that is the reproduction target. Our ladder stands verified at 18; 19 is the next rung and is untested."
+   "why_open": "Wain (arXiv:2611.00512) published a practical 20-step preimage at about 2^46.6 evaluations — that is the reproduction target. Our ladder stands verified at 19; 20 is the next rung and is untested."
+  },
+  {
+   "beat": "Beat 160 bits: any verified 19-step construction with freedom below 160 replaces the standing rung and every higher rung inherits the saving.",
+   "id": "G-CHEAP-19",
+   "needs": "A way to kill the t=18 residual without paying the a6 = a5 pin, a cheaper payment for the same cut, or a consistency condition that survives more often than Maj(a5, a4, a3) = a4.",
+   "target": "under 160 bits at 19 steps",
+   "title": "A cheaper rewrite of rung 19",
+   "type": "Preimage ladder — cheaper rewrite",
+   "why_open": "Rung 19 is the most expensive rung on the ladder: six constrained seed words (192 bits spent) plus roughly 13 bits of a1 retry selection in practice. This rung stays open to cheaper rewrites forever."
   },
   {
    "beat": "A mechanism, stated in advance, that calls the outcome class of the untested bits — scored like the Q1 map was: pre-registered calls, falsifiers included.",
