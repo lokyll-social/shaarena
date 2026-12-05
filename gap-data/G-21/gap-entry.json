@@ -1,0 +1,9 @@
+{
+ "beat": "First verified construction at 21 steps in this lane — the first rung ahead of the published world. Wain's frontier is 20.",
+ "id": "G-21",
+ "needs": "A fourth stair, or a proof there is none. At 21 steps there are five residuals. Maj9's 20-step shape arrives with 64 free bits and its search tail already spending 2^32 on the fourth residual. If a pin pattern staircases four residuals at 21, the fifth falls to a search the budget can pay. If no fourth stair exists, the tail grows toward 2^64 and 21 needs a different shape entirely. Either answer is a piece: a bridge, or a wall that closes the staircase road for good.",
+ "target": "21 steps — 64 bits of budget left",
+ "title": "Extend the ladder to 21 steps — the first rung past the published frontier",
+ "type": "Preimage ladder — next rung",
+ "why_open": "Wain (arXiv:2611.00512) published a practical 20-step preimage; 20 is the published frontier, so a verified 21 is new to everyone, not a reproduction. Our ladder stands verified at 20 (Maj9, gate-verified 2026-12-05) with 64 free bits left, and the staircase that carried 17–20 has one question left at 21: whether a fourth stair exists."
+}
