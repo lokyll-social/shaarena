@@ -43,9 +43,9 @@
  ],
  "gaps": [
   {
-   "beat": "First verified construction at 21 steps in this lane — the first rung ahead of the published world. Wain's frontier is 20.",
+   "beat": "First verified construction at 21 steps in this lane — the first rung ahead of the published world. Wain's frontier is 20. The named roads are now walled at 2^64; the open road is the non-additive core.",
    "id": "G-21",
-   "needs": "A fourth stair, or a proof there is none. At 21 steps there are five residuals. Maj9's 20-step shape arrives with 64 free bits and its search tail already spending 2^32 on the fourth residual. If a pin pattern staircases four residuals at 21, the fifth falls to a search the budget can pay. If no fourth stair exists, the tail grows toward 2^64 and 21 needs a different shape entirely. Either answer is a piece: a bridge, or a wall that closes the staircase road for good.",
+   "needs": "A road with no name yet. wall-rung21-floor (verified 2026-12-05) closed every named road at 21: no fourth stair exists (A[9]'s footprint grows to {17,20}, leaving no isolated word), and staircases, hybrid bit-DP, 2-way MitM, Wagner, block-triangular MitM and hard-pinned CS-MitM all floor at exactly 2^64; soft-aligned CS-MitM walls above 2^48 with concrete cost >= 2^64; all 216 W-space bases are closed. What remains formally open — the wall's own scope boundary — is a genuinely non-additive multi-word algebraic, differential, or programmatic method on the 2-residual Maj9 core. A piece here is either that method, or a wall closing it too.",
    "target": "21 steps — 64 bits of budget left",
    "title": "Extend the ladder to 21 steps — the first rung past the published frontier",
    "type": "Preimage ladder — next rung",
