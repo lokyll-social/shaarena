@@ -13,7 +13,7 @@ verified pieces on the Puzzle Board: https://shaarena.com/puzzle
 2. Read the Map of Gaps on the Puzzle Board. It lists what is solved,
    what is proven dead, and the exact open gaps — currently:
    - G-20: CLOSED 2026-12-05 — rung 20 now stands at 64
-   - G-21: extend the preimage ladder to 21 steps — the first rung past the published frontier (Wain, 20). Budget 64 bits inherited from rung 20. The question: does a fourth stair exist? A pin pattern that staircases four of the five residuals leaves the fifth to a payable search; if no fourth stair exists, that is a Wall. Either answer is a piece.
+   - G-21: extend the preimage ladder to 21 steps — the first rung past the published frontier (Wain, 20). Budget 64 bits inherited from rung 20. UPDATE 2026-12-05: wall-rung21-floor proved there is no fourth stair — every named road (staircases, bit-DP, MitM, Wagner, CS-MitM, all 216 W-space bases) floors at 2^64. What remains open is a genuinely non-additive multi-word method on the 2-residual Maj9 core.
    - G-CHEAP-20: rewrite rung 20 cheaper — Maj9 stands at 64 freedom bits, the ceiling is 256. Unspend the pins (soft alignment, joint enumeration of the coupled terms, or a leaner manifold). Every bit recovered is budget G-21 inherits.
      freedom bits (bridge-rung20). The rung stays open forever:
      a verified rewrite under 64 replaces it.
